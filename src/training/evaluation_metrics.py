@@ -1,6 +1,15 @@
-"""Ranking metrics and query-level bootstrap utilities."""
+"""
+evaluation_metrics.py — Chỉ số xếp hạng và bootstrap (CI95) dùng chung cho evaluate.py, V11 và các script t4_*.
+
+Đầu vào: mảng điểm/hạng NumPy (mỗi phần tử một query) và, với bootstrap theo cụm, mã cụm (group_id) của từng query.
+Đầu ra: dict chỉ số/CI thuần Python (float/int); không đọc hay ghi file, không có side effect.
+
+Bootstrap lấy mẫu theo từng khối hàng (chunk) để bộ nhớ không tăng theo n_bootstrap × số query.
+"""
 
 import numpy as np
+
+_MAX_CHUNK_ELEMS = 20_000_000   # trần số phần tử một khối chỉ số lấy mẫu (~160 MB với int64)
 
 
 def reciprocal_rank_at_k(retrieved: list[str], relevant: set[str], k: int) -> float:
@@ -12,6 +21,21 @@ def reciprocal_rank_at_k(retrieved: list[str], relevant: set[str], k: int) -> fl
     return 0.0
 
 
+def _bootstrap_mean_bounds(values: np.ndarray, n_bootstrap: int, seed: int) -> tuple[float, float]:
+    """CI95 phân vị của trung bình lấy mẫu có hoàn lại từng phần tử (dùng chung cho CI và hiệu có cặp)."""
+    if n_bootstrap < 1:
+        raise ValueError("n_bootstrap must be positive.")
+    n = values.size
+    rng = np.random.default_rng(seed)
+    chunk = max(1, min(n_bootstrap, _MAX_CHUNK_ELEMS // n))
+    means = np.empty(n_bootstrap, dtype=np.float64)
+    for s in range(0, n_bootstrap, chunk):
+        m = min(chunk, n_bootstrap - s)
+        means[s:s + m] = values[rng.integers(0, n, size=(m, n))].mean(axis=1)
+    low, high = np.percentile(means, [2.5, 97.5])
+    return float(low), float(high)
+
+
 def bootstrap_mean_ci(
     values: list[float],
     *,
@@ -21,16 +45,11 @@ def bootstrap_mean_ci(
     scores = np.asarray(values, dtype=np.float64)
     if scores.ndim != 1 or scores.size == 0:
         raise ValueError("Bootstrap CI requires a non-empty 1D score array.")
-    if n_bootstrap < 1:
-        raise ValueError("n_bootstrap must be positive.")
-    rng = np.random.default_rng(seed)
-    indices = rng.integers(0, scores.size, size=(n_bootstrap, scores.size))
-    means = scores[indices].mean(axis=1)
-    low, high = np.percentile(means, [2.5, 97.5])
+    low, high = _bootstrap_mean_bounds(scores, n_bootstrap, seed)
     return {
         "mean": float(scores.mean()),
-        "ci95_low": float(low),
-        "ci95_high": float(high),
+        "ci95_low": low,
+        "ci95_high": high,
         "n_queries": int(scores.size),
         "n_bootstrap": int(n_bootstrap),
         "seed": int(seed),
@@ -48,18 +67,12 @@ def paired_bootstrap_difference(
     b = np.asarray(scores_b, dtype=np.float64)
     if a.ndim != 1 or b.ndim != 1 or a.size == 0 or a.size != b.size:
         raise ValueError("Paired bootstrap requires equal, non-empty 1D score arrays.")
-    if n_bootstrap < 1:
-        raise ValueError("n_bootstrap must be positive.")
-
     differences = a - b
-    rng = np.random.default_rng(seed)
-    indices = rng.integers(0, differences.size, size=(n_bootstrap, differences.size))
-    means = differences[indices].mean(axis=1)
-    low, high = np.percentile(means, [2.5, 97.5])
+    low, high = _bootstrap_mean_bounds(differences, n_bootstrap, seed)
     return {
         "mean_difference": float(differences.mean()),
-        "ci95_low": float(low),
-        "ci95_high": float(high),
+        "ci95_low": low,
+        "ci95_high": high,
         "n_queries": int(differences.size),
         "n_bootstrap": int(n_bootstrap),
         "seed": int(seed),

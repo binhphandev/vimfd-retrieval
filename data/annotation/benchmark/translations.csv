@@ -1,0 +1,201 @@
+query_id,query_vi,query_en,model,num_beams,transformers
+Q001,quần lót nam polyamide ôm vừa,polyamide men's tights,vinai/vinai-translate-vi2en,4,4.57.6
+Q002,quần short màu xám vải bò,grey shorts jeans fabric cow,vinai/vinai-translate-vi2en,4,4.57.6
+Q003,ví nam da PU màu đen,black pu leather men wallet,vinai/vinai-translate-vi2en,4,4.57.6
+Q004,áo thun polyester dáng rộng phong cách năng động,Polyester T-shirt Wide Sleeve Dynamic Style,vinai/vinai-translate-vi2en,4,4.57.6
+Q005,áo sơ mi chất liệu bamboo,bamboo material shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q006,dép kẹp da bò màu đen,black cowhide flip - flops,vinai/vinai-translate-vi2en,4,4.57.6
+Q007,áo polo xanh tím than ôm sát thể thao,"Blue, purple, sports - hugging polo shirts.",vinai/vinai-translate-vi2en,4,4.57.6
+Q008,áo hoodie màu đen,black hoodie,vinai/vinai-translate-vi2en,4,4.57.6
+Q009,áo sơ mi denim xanh nhạt dáng ôm,Light blue denim shirt with a hug,vinai/vinai-translate-vi2en,4,4.57.6
+Q010,quần jeans cotton,cotton jeans,vinai/vinai-translate-vi2en,4,4.57.6
+Q011,áo polo cotton màu trắng,white cotton polo shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q012,blazer nam linen dáng rộng phong cách thanh lịch,Blazer men linen wide shape elegant style,vinai/vinai-translate-vi2en,4,4.57.6
+Q013,nón lưỡi trai xanh đen phong cách thể thao,sports style blue black baseball cap,vinai/vinai-translate-vi2en,4,4.57.6
+Q014,giày da PU mũi nhọn,pu leather pointed shoes,vinai/vinai-translate-vi2en,4,4.57.6
+Q015,áo khoác da phong cách thể thao,sport style leather jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q016,quần dài polyester màu xám đậm,dark grey polyester long pants,vinai/vinai-translate-vi2en,4,4.57.6
+Q017,quần jeans cotton dáng ôm,Cotton tight jeans,vinai/vinai-translate-vi2en,4,4.57.6
+Q018,ví nam da PU màu cà phê,men's purse pu leather coffee color,vinai/vinai-translate-vi2en,4,4.57.6
+Q019,quần short polyester,polyester shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q020,áo sơ mi cotton phong cách công sở,cotton office style shirts,vinai/vinai-translate-vi2en,4,4.57.6
+Q021,áo khoác phao polyester màu rêu,moss color polyester life jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q022,quần short cotton nâu dáng trên gối,Brown cotton shorts shaped on pillow,vinai/vinai-translate-vi2en,4,4.57.6
+Q023,áo ba lỗ màu xám chất co giãn,grey three - hole shirt elastic,vinai/vinai-translate-vi2en,4,4.57.6
+Q024,thắt lưng da PU màu đen,black pu leather belt,vinai/vinai-translate-vi2en,4,4.57.6
+Q025,quần jeans đen dáng ôm,"Black, hugging jeans.",vinai/vinai-translate-vi2en,4,4.57.6
+Q026,quần nam vải lyocell dáng thẳng,Men's Straight Lyocell Fabric Pants,vinai/vinai-translate-vi2en,4,4.57.6
+Q027,quần jean denim màu xám,grey denim jeans,vinai/vinai-translate-vi2en,4,4.57.6
+Q028,quần đùi thể thao poly màu đen,black poly sports shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q029,túi đeo chéo da bò màu đen,black cowhide crossbody bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q030,áo sơ mi cotton trắng phong cách tối giản,white cotton shirt minimalist style,vinai/vinai-translate-vi2en,4,4.57.6
+Q031,áo sơ mi nhung tăm nâu dáng rộng phong cách trẻ trung,"Broad brown corduroy shirt, youthful style.",vinai/vinai-translate-vi2en,4,4.57.6
+Q032,quần short thun co giãn màu đen,black elastic spandex shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q033,ví nam da bò màu đen,black cowhide men's wallet,vinai/vinai-translate-vi2en,4,4.57.6
+Q034,thắt lưng da bò màu nâu,brown cowhide belt,vinai/vinai-translate-vi2en,4,4.57.6
+Q035,áo sơ mi sợi tre,bamboo fiber shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q036,quần short denim màu xám,grey denim shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q037,balo du lịch màu đen,black travel backpack,vinai/vinai-translate-vi2en,4,4.57.6
+Q038,cà vạt polyester màu navy,polyester navy color tie,vinai/vinai-translate-vi2en,4,4.57.6
+Q039,túi tote da xanh tím than,blue purple charcoal leather tote bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q040,áo polo polyester màu nâu dáng tối giản,Brown polyester polo shirt minimalist design,vinai/vinai-translate-vi2en,4,4.57.6
+Q041,áo khoác dù màu đen phong cách năng động,black umbrella jacket dynamic style,vinai/vinai-translate-vi2en,4,4.57.6
+Q042,quần thể thao lót nỉ dáng ống đứng phong cách thể thao,sports pants lining felt vertical sleeve sports style,vinai/vinai-translate-vi2en,4,4.57.6
+Q043,áo polo màu đen phong cách trẻ trung,youthful style black polo shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q044,áo sơ mi màu cà phê vải gân phong cách cổ điển,coffee color shirt ribbed fabric classic style,vinai/vinai-translate-vi2en,4,4.57.6
+Q045,quần lót nam polyamide màu trắng,white polyamide men's panties,vinai/vinai-translate-vi2en,4,4.57.6
+Q046,áo khoác polyester màu đen,black polyester jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q047,ví nam màu đen da PU,black men's pu leather wallet,vinai/vinai-translate-vi2en,4,4.57.6
+Q048,dây lưng da bò màu nâu,brown cowhide belt,vinai/vinai-translate-vi2en,4,4.57.6
+Q049,áo thun cotton phong cách đường phố màu xám,grey street style cotton t-shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q050,áo khoác gió màu xanh dương dáng rộng,Blue windbreaker jacket with a wide fit.,vinai/vinai-translate-vi2en,4,4.57.6
+Q051,thắt lưng đàn hồi màu xanh,blue elastic belt,vinai/vinai-translate-vi2en,4,4.57.6
+Q052,quần nam vải lanh dáng rộng,Men's pants in loose linen,vinai/vinai-translate-vi2en,4,4.57.6
+Q053,áo thun nylon dáng suông phong cách nam tính,"Nylon T - shirt, casual, masculine style.",vinai/vinai-translate-vi2en,4,4.57.6
+Q054,ví nam da thật dáng dọc,Vertical Real Leather Mens Wallets,vinai/vinai-translate-vi2en,4,4.57.6
+Q055,áo sơ mi vải gai dầu dáng rộng phong cách trẻ trung,Wide hemp fabric shirt youthful style,vinai/vinai-translate-vi2en,4,4.57.6
+Q056,áo sơ mi dáng ôm vừa,Medium - fit shirts,vinai/vinai-translate-vi2en,4,4.57.6
+Q057,túi đeo bụng vải dù phong cách thể thao,sport style canvas umbrella belly bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q058,áo len acrylic màu đỏ,red acrylic sweater,vinai/vinai-translate-vi2en,4,4.57.6
+Q059,quần khaki cotton dáng ôm phong cách cổ điển,Classic style hugging cotton khaki pants,vinai/vinai-translate-vi2en,4,4.57.6
+Q060,giày thể thao màu đen đế dày,black sport shoes thick soles,vinai/vinai-translate-vi2en,4,4.57.6
+Q061,quần thun lạnh dáng suông phong cách thể thao,Cool sweatpants athletic style,vinai/vinai-translate-vi2en,4,4.57.6
+Q062,áo polo thun cá sấu màu trắng phong cách smart casual,"White crocodile polo shirt, smart casual style",vinai/vinai-translate-vi2en,4,4.57.6
+Q063,áo thun cotton dáng slim màu nâu phong cách basic,"Slim cotton t-shirt in brown, basic style",vinai/vinai-translate-vi2en,4,4.57.6
+Q064,áo sơ mi cotton trắng dáng suông,White cotton shirt with sleeves,vinai/vinai-translate-vi2en,4,4.57.6
+Q065,quần jeans dáng ống đứng phong cách thường ngày,"Vertical leg jeans, casual style.",vinai/vinai-translate-vi2en,4,4.57.6
+Q066,quần tây polyester dáng vừa ống đứng,Vertical leg polyester trousers,vinai/vinai-translate-vi2en,4,4.57.6
+Q067,quần short cotton,cotton shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q068,quần khaki cotton dáng ôm,Khaki cotton slim pants,vinai/vinai-translate-vi2en,4,4.57.6
+Q069,ví da thật dáng ngang,"Real leather wallet, horizontal.",vinai/vinai-translate-vi2en,4,4.57.6
+Q070,quần short khaki dáng vừa phong cách năng động,Khaki shorts fit dynamic style,vinai/vinai-translate-vi2en,4,4.57.6
+Q071,blazer polyester dáng ôm phong cách công sở,"Polyester blazer, business style hugging",vinai/vinai-translate-vi2en,4,4.57.6
+Q072,túi đeo bụng vải dù,umbrella fabric belly bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q073,balo da cừu màu đen phong cách đô thị,urban style black sheepskin backpack,vinai/vinai-translate-vi2en,4,4.57.6
+Q074,giày da PU màu đen,black pu leather shoes,vinai/vinai-translate-vi2en,4,4.57.6
+Q075,giày mule da bò màu đen,black cowhide mule shoes,vinai/vinai-translate-vi2en,4,4.57.6
+Q076,ví nam da thật,real leather men's wallet,vinai/vinai-translate-vi2en,4,4.57.6
+Q077,quần linen dáng rộng phong cách tối giản,"Loose, minimalist style linen pants.",vinai/vinai-translate-vi2en,4,4.57.6
+Q078,áo hoodie thun nỉ màu kem,cream color sweater hoodie,vinai/vinai-translate-vi2en,4,4.57.6
+Q079,quần lót nam màu vàng,yellow men's panties,vinai/vinai-translate-vi2en,4,4.57.6
+Q080,quần kaki màu be dáng vừa,Medium - sized beige khaki pants,vinai/vinai-translate-vi2en,4,4.57.6
+Q081,ví nam da PU màu xám,grey pu leather men's wallet,vinai/vinai-translate-vi2en,4,4.57.6
+Q082,quần jeans denim ống thẳng phong cách Hàn Quốc,straight tube denim jeans korean style,vinai/vinai-translate-vi2en,4,4.57.6
+Q083,quần bông dáng rộng phong cách thể thao,Sports - style loose fitting cotton pants,vinai/vinai-translate-vi2en,4,4.57.6
+Q084,cà vạt silk màu đen,black silk tie,vinai/vinai-translate-vi2en,4,4.57.6
+Q085,túi xách caro trắng đen,Caro Handbags White Black,vinai/vinai-translate-vi2en,4,4.57.6
+Q086,áo polo cotton dáng slim phong cách thanh lịch,slim cotton polo shirt elegant style,vinai/vinai-translate-vi2en,4,4.57.6
+Q087,cà vạt lụa màu đỏ đô,Big red silk tie.,vinai/vinai-translate-vi2en,4,4.57.6
+Q088,áo khoác jean phong cách Hàn Quốc,Korean style jeans jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q089,áo polo cotton dáng rộng phong cách trẻ trung,"Wide cotton polo shirt, youthful style",vinai/vinai-translate-vi2en,4,4.57.6
+Q090,áo khoác dù màu đen,black umbrella jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q091,dép da bò màu đen,black cowhide slippers,vinai/vinai-translate-vi2en,4,4.57.6
+Q092,áo thun màu xanh lá dáng rộng phong cách trẻ trung,"Green T-shirt, wide shape, youthful style.",vinai/vinai-translate-vi2en,4,4.57.6
+Q093,áo sơ mi cotton màu xanh phong cách công sở,blue cotton shirt office style,vinai/vinai-translate-vi2en,4,4.57.6
+Q094,quần jogger kaki màu rêu dáng năng động,khaki jogger pants moss color dynamism,vinai/vinai-translate-vi2en,4,4.57.6
+Q095,áo polo cotton đen dáng regular,Regular black cotton polo shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q096,áo sơ mi màu xanh phong cách công sở,blue shirt office style,vinai/vinai-translate-vi2en,4,4.57.6
+Q097,dép da màu đen,black leather slippers,vinai/vinai-translate-vi2en,4,4.57.6
+Q098,áo sơ mi polyester dáng slim phong cách basic,polyester slim shirt basic style,vinai/vinai-translate-vi2en,4,4.57.6
+Q099,áo sơ mi cotton màu tím dáng ôm phong cách trẻ trung,purple cotton shirt slim fit youthful style,vinai/vinai-translate-vi2en,4,4.57.6
+Q100,quần short denim,denim shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q101,áo khoác nhung nâu dáng rộng,Brown velvet broad jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q102,áo blazer polyester,Polyester Blazer,vinai/vinai-translate-vi2en,4,4.57.6
+Q103,áo sơ mi vải tre màu trắng,white color bamboo fabric shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q104,áo polo thun cá sấu màu rêu,Moss - colored crocodile polo shirt.,vinai/vinai-translate-vi2en,4,4.57.6
+Q105,blazer linen dáng ôm phong cách công sở,"Blazer linen, business style hug.",vinai/vinai-translate-vi2en,4,4.57.6
+Q106,áo khoác bóng chày phong cách đường phố,street style baseball jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q107,cà vạt polyester màu xám,polyester grey tie,vinai/vinai-translate-vi2en,4,4.57.6
+Q108,áo polo cotton cá sấu,Crocodile Cotton Polo Shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q109,ba lô màu đen phong cách tối giản,black backpack minimalist style,vinai/vinai-translate-vi2en,4,4.57.6
+Q110,cà vạt lụa tơ tằm,"Silk tie, silk...",vinai/vinai-translate-vi2en,4,4.57.6
+Q111,quần cotton màu đen dáng rộng,Black cotton pants in a loose fit,vinai/vinai-translate-vi2en,4,4.57.6
+Q112,áo ghi lê polyester,polyester waistcoat,vinai/vinai-translate-vi2en,4,4.57.6
+Q113,quần bò xanh đậm dáng ôm chất denim,Dark blue jeans with a denim fit.,vinai/vinai-translate-vi2en,4,4.57.6
+Q114,quần jean đen dáng slim,slim black jeans,vinai/vinai-translate-vi2en,4,4.57.6
+Q115,túi đeo chéo vải dù,umbrella fabric crossbody bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q116,áo sơ mi cotton đỏ kẻ phong cách trẻ trung,red cotton plaid shirt youthful style,vinai/vinai-translate-vi2en,4,4.57.6
+Q117,áo khoác nylon xanh quân đội,blue nylon army jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q118,quần nỉ màu đen dáng ống rộng phong cách thường ngày,"Black sweatpants with wide legs, casual style",vinai/vinai-translate-vi2en,4,4.57.6
+Q119,hoodie nỉ bông màu xám,gray cotton felt hoodie,vinai/vinai-translate-vi2en,4,4.57.6
+Q120,áo bomber da dáng rộng phong cách Hàn Quốc,Leather bomber shirt wide shape Korean style,vinai/vinai-translate-vi2en,4,4.57.6
+Q121,áo sơ mi bamboo dáng ôm,huggable bamboo shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q122,nón len acrylic màu đen,black acrylic woolen hat,vinai/vinai-translate-vi2en,4,4.57.6
+Q123,túi đeo chéo da bò,cowhide crossbody bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q124,áo thun nam màu xanh dương,Blue men's t-shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q125,blazer linen màu trắng,Blazer linen white,vinai/vinai-translate-vi2en,4,4.57.6
+Q126,quần kaki màu đen,black khaki pants,vinai/vinai-translate-vi2en,4,4.57.6
+Q127,áo thun cotton màu đỏ,red cotton t-shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q128,giày sneaker da PU,pu leather sneaker shoes,vinai/vinai-translate-vi2en,4,4.57.6
+Q129,áo polo vải cool poly,Polo Shirt Cool Poly Fabric,vinai/vinai-translate-vi2en,4,4.57.6
+Q130,quần short denim màu xanh,blue denim shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q131,túi đeo hông nylon màu đen,black nylon hip bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q132,quần short cotton dáng trên gối,Cotton shorts on pillows,vinai/vinai-translate-vi2en,4,4.57.6
+Q133,quần lót cotton lụa,cotton silk panties,vinai/vinai-translate-vi2en,4,4.57.6
+Q134,blazer polyester dáng ôm phong cách lịch lãm,Polyester blazer embraces the elegant style,vinai/vinai-translate-vi2en,4,4.57.6
+Q135,blazer wool màu xanh navy dáng slim,Blazer Wool Blue Navy Slim Shape,vinai/vinai-translate-vi2en,4,4.57.6
+Q136,cà vạt polyester màu xanh tím than,polyester blue purple charcoal tie,vinai/vinai-translate-vi2en,4,4.57.6
+Q137,quần nỉ màu đen ống rộng phong cách thể thao,black felt pants wide tube sports style,vinai/vinai-translate-vi2en,4,4.57.6
+Q138,quần short cotton trẻ trung,youth cotton shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q139,quần short denim phong cách đường phố,street style denim shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q140,quần short jean đen dáng slim chất co giãn,slim black jeans shorts stretch material,vinai/vinai-translate-vi2en,4,4.57.6
+Q141,quần tây polyester ống thẳng phong cách công sở,polyester trousers straight tube office style,vinai/vinai-translate-vi2en,4,4.57.6
+Q142,áo ba lỗ dáng suông,Three - hole tank top.,vinai/vinai-translate-vi2en,4,4.57.6
+Q143,quần short jean denim,denim jeans shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q144,thắt lưng da bò màu đen,black cowhide belt,vinai/vinai-translate-vi2en,4,4.57.6
+Q145,quần short cotton màu trắng,white cotton shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q146,quần short denim màu xanh phong cách cổ điển,classic style blue denim shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q147,quần lót modal co giãn,modal stretch panties,vinai/vinai-translate-vi2en,4,4.57.6
+Q148,ba lô canvas phong cách trẻ trung,youthful style canvas backpack,vinai/vinai-translate-vi2en,4,4.57.6
+Q149,áo thun cotton xanh đậm dáng vừa phong cách năng động,"Dark blue cotton t-shirt, fit, dynamic style",vinai/vinai-translate-vi2en,4,4.57.6
+Q150,áo giữ nhiệt nỉ màu xám dáng ôm,"grey felt heat-resistant shirt, hugging shape",vinai/vinai-translate-vi2en,4,4.57.6
+Q151,áo polo cotton,Cotton Polo Shirts,vinai/vinai-translate-vi2en,4,4.57.6
+Q152,giày lười da bò phong cách công sở,cowhide loafers office style,vinai/vinai-translate-vi2en,4,4.57.6
+Q153,áo khoác polyester dáng rộng phong cách thể thao,sports style wide-fitting polyester jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q154,túi đeo hông màu đen,black hip bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q155,áo ba lỗ cotton phong cách thể thao,sports style cotton three hole shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q156,túi đeo chéo da PU,pu leather crossbody bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q157,dép da bò,cowhide slippers,vinai/vinai-translate-vi2en,4,4.57.6
+Q158,áo khoác polyester xanh xám dáng vừa phong cách thường ngày,polyester blue grey jacket fit casual style,vinai/vinai-translate-vi2en,4,4.57.6
+Q159,thắt lưng nylon màu đen,black nylon belt,vinai/vinai-translate-vi2en,4,4.57.6
+Q160,hoodie nỉ màu đen,black felt hoodie,vinai/vinai-translate-vi2en,4,4.57.6
+Q161,áo polo cotton phong cách tối giản,Minimalist style cotton polo shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q162,thắt lưng màu nâu da bò,cowhide brown belt,vinai/vinai-translate-vi2en,4,4.57.6
+Q163,quần jeans cotton dáng rộng phong cách năng động,Cotton wide-fitting jeans Dynamic style,vinai/vinai-translate-vi2en,4,4.57.6
+Q164,quần short jean màu xám dáng ôm phong cách đường phố,grey jeans shorts hug street style,vinai/vinai-translate-vi2en,4,4.57.6
+Q165,áo khoác nhung màu đen dáng rộng,black velvet jacket wide shape,vinai/vinai-translate-vi2en,4,4.57.6
+Q166,ba lô da bò màu đen phong cách du lịch,travel style black cowhide backpack,vinai/vinai-translate-vi2en,4,4.57.6
+Q167,quần short kaki màu đen dáng ôm,black khaki shorts with a hug,vinai/vinai-translate-vi2en,4,4.57.6
+Q168,áo khoác bóng chày phong cách retro,retro style baseball jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q169,cà vạt polyester,polyester tie,vinai/vinai-translate-vi2en,4,4.57.6
+Q170,túi đeo chéo nylon phong cách du lịch,travel style nylon crossbody bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q171,quần boxer polyester dáng ôm phong cách thể thao,Polyester boxer shorts sport style hugging,vinai/vinai-translate-vi2en,4,4.57.6
+Q172,đầu khóa thắt lưng kim loại màu đen,black metal belt buckle head,vinai/vinai-translate-vi2en,4,4.57.6
+Q173,quần boxer polyamide màu đen dáng ôm,black polyamide boxer pants slim fit,vinai/vinai-translate-vi2en,4,4.57.6
+Q174,quần bò màu xám phong cách năng động ,gray jeans dynamic style,vinai/vinai-translate-vi2en,4,4.57.6
+Q175,áo nỉ polyester dáng rộng phong cách thường ngày,"Polyester sweatshirt wide shape, casual style",vinai/vinai-translate-vi2en,4,4.57.6
+Q176,áo khoác da lộn màu xám dáng rộng,Wide - waisted grey suede jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q177,áo khoác dù màu xám dáng rộng phong cách Hàn Quốc,grey umbrella jacket wide shape Korean style,vinai/vinai-translate-vi2en,4,4.57.6
+Q178,quần boxer polyamide màu xám dáng ôm,grey polyamide boxer pants slim fit,vinai/vinai-translate-vi2en,4,4.57.6
+Q179,túi đeo chéo polyester dáng đứng,vertical polyester crossbody bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q180,quần short jean denim màu xanh,blue denim jeans shorts,vinai/vinai-translate-vi2en,4,4.57.6
+Q181,áo sơ mi bamboo màu trắng,white bamboo shirt,vinai/vinai-translate-vi2en,4,4.57.6
+Q182,quần kaki cotton dáng ôm,"Khaki, cotton tights.",vinai/vinai-translate-vi2en,4,4.57.6
+Q183,giày da phong cách công sở,office style leather shoes,vinai/vinai-translate-vi2en,4,4.57.6
+Q184,áo polo vải da cá,Polo shirt fish skin fabric,vinai/vinai-translate-vi2en,4,4.57.6
+Q185,dép da bò phong cách tối giản,Minimalist style cowhide sandals,vinai/vinai-translate-vi2en,4,4.57.6
+Q186,bộ suit màu xanh tím than phong cách lịch lãm,"Blue, purple, charcoal, elegant.",vinai/vinai-translate-vi2en,4,4.57.6
+Q187,áo sơ mi cotton dáng vừa phong cách công sở,Medium cotton shirt office style,vinai/vinai-translate-vi2en,4,4.57.6
+Q188,quần kaki cotton màu đen,black cotton khaki pants,vinai/vinai-translate-vi2en,4,4.57.6
+Q189,ví nam da bò,cowhide men's wallet,vinai/vinai-translate-vi2en,4,4.57.6
+Q190,quần jeans cotton dáng slim,slim cotton jeans,vinai/vinai-translate-vi2en,4,4.57.6
+Q191,túi đeo chéo da PU màu cà phê,coffee color pu leather crossbody bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q192,áo sơ mi lụa màu trắng dáng rộng phong cách Hàn Quốc,white silk shirt wide shape Korean style,vinai/vinai-translate-vi2en,4,4.57.6
+Q193,thắt lưng da bò,cowhide belt,vinai/vinai-translate-vi2en,4,4.57.6
+Q194,túi tote màu đen phong cách hiện đại,modern style black tote bag,vinai/vinai-translate-vi2en,4,4.57.6
+Q195,quần chino màu đen dáng suông phong cách thường ngày,"Black chino pants, casual style.",vinai/vinai-translate-vi2en,4,4.57.6
+Q196,ví dài da PU màu đen,black pu leather long wallet,vinai/vinai-translate-vi2en,4,4.57.6
+Q197,quần lót polyamide dáng ôm,polyamide slim panties,vinai/vinai-translate-vi2en,4,4.57.6
+Q198,ví da màu đen dáng ngang,Horizontal black leather wallet,vinai/vinai-translate-vi2en,4,4.57.6
+Q199,áo khoác màu đen phong cách công sở,black office style jacket,vinai/vinai-translate-vi2en,4,4.57.6
+Q200,áo khoác polyester dáng regular phong cách thanh lịch,Polyester Regular Jacket Elegant Style,vinai/vinai-translate-vi2en,4,4.57.6

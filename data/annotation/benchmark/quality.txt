@@ -1,0 +1,84 @@
+# Kiểm soát chất lượng nhãn
+
+## 1. Độ đầy đủ
+  batch_A_primary_01.xlsx          527/527
+  batch_A_primary_02.xlsx          562/562
+  batch_A_primary_03.xlsx          557/557
+  batch_A_primary_04.xlsx          549/549
+  batch_A_primary_05.xlsx          567/567
+  batch_A_primary_06.xlsx          558/558
+  batch_A_primary_07.xlsx          566/566
+  batch_A_primary_08.xlsx          563/563
+  batch_A_primary_09.xlsx          553/553
+  batch_A_primary_10.xlsx          557/557
+  batch_A_regrade_01.xlsx          445/445
+  batch_A_second_01.xlsx           572/572
+  batch_A_second_02.xlsx           513/513
+  batch_A_second_03.xlsx           274/274
+  batch_B_primary_01.xlsx          559/559
+  batch_B_primary_02.xlsx          553/553
+  batch_B_primary_03.xlsx          584/584
+  batch_B_primary_04.xlsx          559/559
+  batch_B_primary_05.xlsx          575/575
+  batch_B_primary_06.xlsx          563/563
+  batch_B_primary_07.xlsx          606/606
+  batch_B_primary_08.xlsx          523/523
+  batch_B_primary_09.xlsx          544/544
+  batch_B_primary_10.xlsx          580/580
+  batch_B_regrade_01.xlsx          452/452
+  batch_B_second_01.xlsx           553/553
+  batch_B_second_02.xlsx           550/550
+  batch_B_second_03.xlsx           296/296
+
+## 2-4. Cặp kiểm soát (chỉ lô chính và lô second, bỏ lô gán lại)
+  batch_A_primary_01.xlsx        hạt giống nhãn 2: 8/8   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 1/30
+  batch_A_primary_02.xlsx        hạt giống nhãn 2: 10/10   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 4/30
+  batch_A_primary_03.xlsx        hạt giống nhãn 2: 10/10   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 1/30
+  batch_A_primary_04.xlsx        hạt giống nhãn 2: 7/7   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 3/30
+  batch_A_primary_05.xlsx        hạt giống nhãn 2: 8/8   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 1/30
+  batch_A_primary_06.xlsx        hạt giống nhãn 2: 9/9   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 3/30
+  batch_A_primary_07.xlsx        hạt giống nhãn 2: 8/8   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 2/30
+  batch_A_primary_08.xlsx        hạt giống nhãn 2: 8/8   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 4/30
+  batch_A_primary_09.xlsx        hạt giống nhãn 2: 9/9   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 0/30
+  batch_A_primary_10.xlsx        hạt giống nhãn 2: 9/9   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 2/30
+  batch_A_second_01.xlsx         hạt giống nhãn 2: 10/10   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 1/30
+  batch_A_second_02.xlsx         hạt giống nhãn 2: 5/5   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 1/30
+  batch_A_second_03.xlsx         hạt giống nhãn 2: 5/5   âm hiển nhiên nhãn 0: 10/10 (100.0%)   cùng danh mục nhãn>=1: 1/15
+  batch_B_primary_01.xlsx        hạt giống nhãn 2: 10/10   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 1/30
+  batch_B_primary_02.xlsx        hạt giống nhãn 2: 10/10   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 3/30
+  batch_B_primary_03.xlsx        hạt giống nhãn 2: 10/10   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 2/30
+  batch_B_primary_04.xlsx        hạt giống nhãn 2: 8/8   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 2/30
+  batch_B_primary_05.xlsx        hạt giống nhãn 2: 7/7   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 0/30
+  batch_B_primary_06.xlsx        hạt giống nhãn 2: 8/8   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 2/30
+  batch_B_primary_07.xlsx        hạt giống nhãn 2: 6/6   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 3/30
+  batch_B_primary_08.xlsx        hạt giống nhãn 2: 7/7   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 1/30
+  batch_B_primary_09.xlsx        hạt giống nhãn 2: 7/7   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 2/30
+  batch_B_primary_10.xlsx        hạt giống nhãn 2: 10/10   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 2/30
+  batch_B_second_01.xlsx         hạt giống nhãn 2: 9/9   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 6/30
+  batch_B_second_02.xlsx         hạt giống nhãn 2: 9/9   âm hiển nhiên nhãn 0: 20/20 (100.0%)   cùng danh mục nhãn>=1: 3/30
+  batch_B_second_03.xlsx         hạt giống nhãn 2: 4/4   âm hiển nhiên nhãn 0: 10/10 (100.0%)   cùng danh mục nhãn>=1: 0/15
+  Hạt giống đã loại có lý do (31), xem _private/seed_excluded.csv
+
+## 5. Tự nhất quán (cùng người, lô gán lại so với lô chính)
+  người A: 445 cặp, κ tuyến tính 0.833, đồng thuận 0.894
+  người B: 452 cặp, κ tuyến tính 0.844, đồng thuận 0.909
+
+## 6. Đồng thuận giữa hai người (phần chồng)
+  2758 cặp, 50 truy vấn
+  κ tuyến tính (nhãn chung): 0.773  CI 95% [0.721; 0.821]   κ bậc hai: 0.811
+  Gwet AC1: 0.847   đồng thuận chính xác: 0.881
+  ma trận nhầm lẫn (hàng = người chính, cột = người thứ hai; nhãn 0,1,2):
+     1828   115    39
+      120   362    35
+        7    11   241
+  chiều lệch: người chính thấp hơn 189, cao hơn 138
+  κ theo thuộc tính (M=0, X=1, K=2, tuyến tính; chỉ tính cặp mà CẢ HAI người đều điền thuộc tính, tức không ai gán loại M):
+    CHAT_LIEU    n=1246  κ=0.753  AC1=0.727
+    KIEU_DANG    n=502   κ=0.836  AC1=0.852
+    LOAI         n=2758  κ=0.894  AC1=0.906
+    MAU          n=984   κ=0.870  AC1=0.836
+    PHONG_CACH   n=425   κ=0.841  AC1=0.910
+  Đã ghi 611 bất đồng theo thuộc tính -> _private/field_disagreements.csv
+
+## Kết luận
+  ĐẠT mọi kiểm tra

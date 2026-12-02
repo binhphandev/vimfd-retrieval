@@ -1,20 +1,24 @@
 """
-Pipeline:
-    1. Load checkpoint
-    2. Encode ảnh đại diện của toàn bộ sản phẩm → 256D embeddings (đúng transform eval lúc train)
-    3. Build FAISS IndexFlatIP (image index, là index duy nhất API dùng)
-    4. Lưu index + id_mapping_image.json + product_image.meta.json (dấu vân tay checkpoint)
-    5. (tuỳ chọn, --with-text) build thêm text index: API không dùng, chỉ để thí nghiệm
+src/indexing/build_index.py — Build FAISS index từ checkpoint dual-encoder (ViMFR giai đoạn 1).
+
+Đầu vào: checkpoint .pt (mặc định config.CHECKPOINT_BEST), data/splits/{train,val,test}.jsonl
+    qua catalog.load_products, ảnh theo config.IMAGE_DIR.
+Đầu ra (ghi nguyên tử: ghi file .tmp rồi đổi tên, không để lại index dở dang nếu bị ngắt):
+    - FAISS_IMAGE_INDEX_FILE (IndexFlatIP, ảnh đại diện) + FAISS_IMAGE_MAPPING_FILE ({"0": "id", ...})
+    - <FAISS_IMAGE_INDEX_FILE>.meta.json: dấu vân tay checkpoint để engine/evaluate từ chối index lệch
+    - (--with-text) FAISS_INDEX_FILE + FAISS_MAPPING_FILE: text index thí nghiệm, API KHÔNG dùng
 
 Cách dùng (từ thư mục gốc dự án):
     python -m src.indexing.build_index
-    python -m src.indexing.build_index --checkpoint checkpoints/best_24112026.pt
-    python -m src.indexing.build_index --batch-size 128 --with-text
+    python -m src.indexing.build_index --checkpoint checkpoints/best_short_24112026.pt
+    python -m src.indexing.build_index --batch-size 128 --num-workers 4 --fp16 --with-text
 
 Lưu ý:
-  - Dữ liệu lấy từ config.SPLIT_DIR (mặc định data/splits). Index PHẢI build lại sau khi
-    đổi split, đổi checkpoint hoặc đổi transform: engine từ chối chạy nếu fingerprint/ID lệch.
-  - Chỉ ảnh đại diện của mỗi sản phẩm được index.
+  - Index PHẢI build lại sau khi đổi split, checkpoint hoặc transform (rule_code_writing.txt mục 5).
+  - Giải mã ảnh chạy ở các worker song song (--num-workers) vì đây là nút thắt chính, không phải GPU.
+    Mặc định 0 trên Windows (spawn chậm, và transform phải pickle được), tối đa 4 trên hệ khác.
+  - --fp16 nhanh hơn nhưng vector lệch ~1e-3 so với fp32; engine/evaluate dùng fp16 lúc truy vấn nên
+    chỉ bật khi muốn khớp; mặc định tắt để giữ nguyên giá trị so với các index đã build trước đây.
 """
 
 import sys
@@ -24,13 +28,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 import argparse
 import json
 import logging
-from typing import Optional, cast
+import os
+import time
+from typing import Optional
 
 import faiss
 import numpy as np
 import torch
 import torchvision.transforms as T
 from PIL import Image
+from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer, PreTrainedTokenizerBase
 from tqdm import tqdm
 
@@ -72,60 +79,49 @@ log = logging.getLogger(__name__)
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _select_primary_image(product: dict) -> Optional[dict]:
-    """Ảnh đại diện: is_featured -> position nhỏ nhất (chỉ xét ảnh có local_path). Dùng chung với API."""
-    return primary_image(product)
-
-
 def build_image_transform() -> T.Compose:
-    """Đúng transform eval lúc train (data/dataset.py: Resize BICUBIC -> CenterCrop -> Normalize).
-    Ảnh gallery đã là ảnh vuông 224x224 đệm trắng nên Resize/CenterCrop không đổi gì."""
+    """Đúng transform eval lúc train (data/dataset.py). Ảnh gallery đã vuông 224x224 đệm trắng."""
     return get_eval_transform()
 
 
-def _load_image_tensor(product: dict, transform: T.Compose) -> Optional[torch.Tensor]:
-    """Load + preprocess ảnh đại diện của 1 sản phẩm. Trả None nếu thiếu/lỗi ảnh."""
-    img_meta = _select_primary_image(product)
-    if img_meta is None:
-        return None
-
-    # resolve_image chịu được local_path ghi .png nhưng file thật là .jpg
-    img_path = resolve_image(img_meta.get(IMAGE_PATH_FIELD, ""))
-    if img_path is None:
-        log.warning(f"  Bỏ qua ảnh không tồn tại: {img_meta.get(IMAGE_PATH_FIELD)}")
-        return None
-
-    try:
-        with Image.open(img_path) as im:
-            im = im.convert("RGB")
-            return cast(torch.Tensor, transform(im))
-    except OSError as e:
-        log.warning(f"  Bỏ qua ảnh lỗi: {img_path} ({e})")
-        return None
-
-
 def load_all_products(split_dir: Path) -> list[dict]:
-    """Toàn bộ sản phẩm từ SPLIT_DIR/{train,val,test}.jsonl (nguồn dữ liệu hiện tại)."""
+    """Toàn bộ sản phẩm từ SPLIT_DIR/{train,val,test}.jsonl."""
     return load_products(split_dir)
 
 
-def load_model(checkpoint_path: Path, device: torch.device):
-    """
-    Load ViMFRModel từ checkpoint.
-    [CONTRACT] Checkpoint phải có key CKPT_MODEL_KEY ('model_state_dict').
-    """
+def default_num_workers() -> int:
+    # Windows dùng spawn: khởi tạo worker chậm và buộc transform phải pickle được -> mặc định tắt.
+    return 0 if os.name == "nt" else min(4, os.cpu_count() or 1)
+
+
+def _autocast(device: torch.device, fp16: bool):
+    return torch.autocast(device.type, dtype=torch.float16, enabled=fp16 and device.type == "cuda")
+
+
+def _load_image_tensor(product: dict, transform: T.Compose) -> Optional[torch.Tensor]:
+    """Load + preprocess ảnh đại diện của 1 sản phẩm (chỉ dùng cho smoke test). None nếu thiếu/lỗi."""
+    meta = primary_image(product)
+    path = resolve_image(meta.get(IMAGE_PATH_FIELD, "")) if meta else None
+    if path is None:
+        return None
     try:
-        from src.models.model import ViMFRModel, load_state_dict_compat
-    except ImportError as e:
-        raise ImportError("Không import được src.models.model (ViMFRModel, load_state_dict_compat).") from e
+        with Image.open(path) as im:
+            return transform(im.convert("RGB"))
+    except OSError as e:
+        log.warning(f"  Bỏ qua ảnh lỗi: {path} ({e})")
+        return None
+
+
+def load_model(checkpoint_path: Path, device: torch.device):
+    """Load ViMFRModel. [CONTRACT] checkpoint phải có key CKPT_MODEL_KEY ('model_state_dict')."""
+    from src.models.model import ViMFRModel, load_state_dict_compat
 
     log.info(f"Loading checkpoint: {checkpoint_path}")
     ckpt = torch.load(checkpoint_path, map_location=device)
 
     model = ViMFRModel()
     load_state_dict_compat(model, ckpt[CKPT_MODEL_KEY])
-    model.to(device)
-    model.eval()
+    model.to(device).eval()
 
     val_loss = ckpt.get(CKPT_VAL_LOSS_KEY)
     val_loss = f"{val_loss:.4f}" if isinstance(val_loss, (int, float)) else "?"
@@ -144,48 +140,60 @@ def encode_all_products(
     tokenizer: PreTrainedTokenizerBase,
     device: torch.device,
     batch_size: int = 64,
+    fp16: bool = False,
 ) -> tuple[np.ndarray, list[str]]:
-    """
-    Encode text sản phẩm (text_seg cấp sản phẩm) → 256D embeddings đã L2-norm.
-    Chỉ dùng cho text index thí nghiệm (--with-text).
-    """
-    all_embeddings = []
-    all_ids = []
-    n_fallback = 0
+    """Encode text_seg cấp sản phẩm → [N, 256] đã L2-norm, đúng thứ tự `products`.
+    Chỉ dùng cho text index thí nghiệm (--with-text)."""
+    texts, ids, n_fallback = [], [], 0
+    for p in products:
+        t = p.get(MODEL_TEXT_FIELD)
+        if not (isinstance(t, str) and t.strip()):
+            # Không có text_seg: text thô chưa tách từ sẽ lệch với lúc train nên chỉ cảnh báo.
+            n_fallback += 1
+            t = p.get("text") or p.get("name") or ""
+        texts.append(str(t))
+        ids.append(str(p[PRODUCT_ID_FIELD]))
 
-    for i in tqdm(range(0, len(products), batch_size), desc="Encoding text"):
-        batch = products[i : i + batch_size]
+    # Xếp theo độ dài + pad theo câu dài nhất của batch: tránh pad cứng 256 token cho mọi sản phẩm.
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    chunks = []
+    for s in tqdm(range(0, len(order), batch_size), desc="Encoding text"):
+        enc = tokenizer([texts[i] for i in order[s:s + batch_size]], max_length=MAX_TEXT_LENGTH,
+                        padding="longest", truncation=True, return_tensors="pt").to(device)
+        with _autocast(device, fp16):
+            # [CONTRACT] encode_text trả về [B, 256] đã L2-norm
+            chunks.append(model.encode_text(enc["input_ids"], enc["attention_mask"]).float().cpu().numpy())
 
-        texts = []
-        for p in batch:
-            t = p.get(MODEL_TEXT_FIELD)
-            if not (isinstance(t, str) and t.strip()):
-                # Bản ghi không có text_seg: text thô chưa tách từ -> lệch với lúc train, nên chỉ cảnh báo.
-                n_fallback += 1
-                t = p.get("text") or p.get("name") or ""
-            texts.append(str(t))
-        ids = [str(p[PRODUCT_ID_FIELD]) for p in batch]
-
-        encoding = tokenizer(
-            texts,
-            max_length=MAX_TEXT_LENGTH,
-            padding="max_length",
-            truncation=True,
-            return_tensors="pt",
-        )
-        # [CONTRACT] encode_text trả về [B, 256] đã L2-norm
-        embeddings = model.encode_text(
-            encoding["input_ids"].to(device), encoding["attention_mask"].to(device)
-        )
-        all_embeddings.append(embeddings.float().cpu().numpy())
-        all_ids.extend(ids)
-
+    sorted_emb = np.vstack(chunks)
+    embeddings = np.empty_like(sorted_emb)
+    embeddings[order] = sorted_emb          # trả về đúng thứ tự products để khớp `ids`
     if n_fallback:
         log.warning(f"  {n_fallback} sản phẩm thiếu {MODEL_TEXT_FIELD!r}, đã dùng text/name chưa tách từ")
+    log.info(f"Encoded {len(ids)} products → shape {embeddings.shape}")
+    return np.ascontiguousarray(embeddings, dtype=np.float32), ids
 
-    embeddings = np.vstack(all_embeddings).astype(np.float32)
-    log.info(f"Encoded {len(all_ids)} products → shape {embeddings.shape}")
-    return embeddings, all_ids
+
+class _PathImageDataset(Dataset):
+    """Trả (chỉ số, tensor); tensor=None nếu ảnh hỏng — worker không log được nên để tiến trình chính báo."""
+
+    def __init__(self, paths: list, transform: T.Compose) -> None:
+        self.paths, self.transform = paths, transform
+
+    def __len__(self) -> int:
+        return len(self.paths)
+
+    def __getitem__(self, i: int):
+        try:
+            with Image.open(self.paths[i]) as im:
+                return i, self.transform(im.convert("RGB"))
+        except OSError:
+            return i, None
+
+
+def _collate_skip_bad(batch):
+    good = [(i, t) for i, t in batch if t is not None]
+    pixel = torch.stack([t for _, t in good]) if good else None
+    return [i for i, _ in good], pixel, [i for i, t in batch if t is None]
 
 
 @torch.no_grad()
@@ -195,61 +203,51 @@ def encode_all_products_images(
     transform: T.Compose,
     device: torch.device,
     batch_size: int = 64,
+    num_workers: int = 0,
+    fp16: bool = False,
 ) -> tuple[np.ndarray, list[str]]:
-    """
-    Encode ảnh đại diện theo kiểu streaming: mỗi lần chỉ giữ 1 batch tensor
-    trong RAM, encode xong thì giải phóng. Sản phẩm thiếu ảnh bị bỏ qua.
-    """
-    valid_ids: list[str] = []
-    all_embeddings: list[np.ndarray] = []
-    batch_tensors: list[torch.Tensor] = []
-    batch_ids: list[str] = []
-    skipped = 0
-    sample_failed_paths: list[str] = []
-
-    def flush() -> None:
-        if not batch_tensors:
-            return
-        pixel_values = torch.stack(batch_tensors, dim=0).to(device)
-        # [CONTRACT] encode_image trả về [B, 256] đã L2-norm
-        emb = model.encode_image(pixel_values)
-        all_embeddings.append(emb.float().cpu().numpy())
-        valid_ids.extend(batch_ids)
-        batch_tensors.clear()
-        batch_ids.clear()
-
-    for p in tqdm(products, desc="Encoding images"):
-        tensor = _load_image_tensor(p, transform)
-        if tensor is None:
-            skipped += 1
-            img_meta = _select_primary_image(p)
-            rel_path = img_meta.get(IMAGE_PATH_FIELD) if img_meta else None
-            if rel_path and len(sample_failed_paths) < 3:
-                rp = Path(rel_path)
-                if rp.is_absolute():
-                    resolved = str(rp)
-                else:
-                    rp = Path(*rp.parts[1:]) if rp.parts and rp.parts[0] == "images" else rp
-                    resolved = str(Path(IMAGE_DIR) / rp)
-                sample_failed_paths.append(resolved)
+    """Encode ảnh đại diện → ([N, 256] đã L2-norm, product_id cùng thứ tự). Sản phẩm thiếu/hỏng ảnh bị bỏ qua.
+    Đường dẫn được resolve trước ở tiến trình chính (chỉ stat file); giải mã ảnh chạy ở worker song song
+    để GPU không phải chờ CPU."""
+    ids, paths, raw_paths = [], [], []
+    n_missing, missing_examples = 0, []
+    for p in products:
+        meta = primary_image(p)
+        raw = meta.get(IMAGE_PATH_FIELD, "") if meta else ""
+        path = resolve_image(raw) if meta else None
+        if path is None:
+            n_missing += 1
+            if raw and len(missing_examples) < 3:
+                missing_examples.append(raw)
             continue
+        ids.append(str(p[PRODUCT_ID_FIELD])); paths.append(path); raw_paths.append(raw)
 
-        batch_tensors.append(tensor)
-        batch_ids.append(str(p[PRODUCT_ID_FIELD]))
-        if len(batch_tensors) >= batch_size:
-            flush()
+    loader = DataLoader(
+        _PathImageDataset(paths, transform), batch_size=batch_size, shuffle=False,
+        num_workers=num_workers, collate_fn=_collate_skip_bad, pin_memory=device.type == "cuda",
+    )
+    embs, keep, corrupt = [], [], []
+    for idxs, pixel, bad in tqdm(loader, desc="Encoding images"):
+        corrupt.extend(bad)
+        if pixel is None:
+            continue
+        with _autocast(device, fp16):
+            # [CONTRACT] encode_image trả về [B, 256] đã L2-norm
+            emb = model.encode_image(pixel.to(device, non_blocking=True))
+        embs.append(emb.float().cpu().numpy())
+        keep.extend(idxs)
 
-    flush()  # batch cuối
-
-    if skipped:
-        log.warning(f"  Bỏ qua {skipped}/{len(products)} sản phẩm không có ảnh hợp lệ")
-        if sample_failed_paths:
-            log.warning(f"  Ví dụ path đã thử (không tồn tại/lỗi): {sample_failed_paths}")
-
-    if not all_embeddings:
+    n_skipped = n_missing + len(corrupt)
+    if n_skipped:
+        log.warning(f"  Bỏ qua {n_skipped}/{len(products)} sản phẩm: {n_missing} thiếu file, {len(corrupt)} ảnh hỏng")
+        examples = missing_examples + [raw_paths[i] for i in corrupt[:3]]
+        if examples:
+            log.warning(f"  Ví dụ path lỗi: {examples[:3]}")
+    if not embs:
         raise RuntimeError("Không encode được ảnh nào, kiểm tra lại IMAGE_PATH_FIELD / IMAGE_DIR / SPLIT_DIR trong config.")
 
-    embeddings = np.vstack(all_embeddings).astype(np.float32)
+    embeddings = np.ascontiguousarray(np.vstack(embs), dtype=np.float32)
+    valid_ids = [ids[i] for i in keep]
     log.info(f"Encoded {len(valid_ids)} product images → shape {embeddings.shape}")
     return embeddings, valid_ids
 
@@ -258,120 +256,92 @@ def encode_all_products_images(
 # Build & save FAISS index
 # ---------------------------------------------------------------------------
 
+def _atomic_write(path: Path, write) -> None:
+    """Ghi qua file .tmp rồi đổi tên: ngắt giữa chừng không để lại index/mapping dở dang."""
+    tmp = path.with_name(path.name + ".tmp")
+    write(tmp)
+    os.replace(tmp, path)
+
+
 def build_and_save_index(
     embeddings: np.ndarray,
     product_ids: list[str],
     index_path: Path,
     mapping_path: Path,
 ) -> None:
-    """
-    Build FAISS IndexFlatIP và lưu ra disk kèm id_mapping.json.
-    IndexFlatIP + L2-normed vectors = cosine similarity search.
-    (engine.py dùng index.reconstruct_n nên bắt buộc là IndexFlat*.)
-    """
+    """Build IndexFlatIP (vector L2-norm → cosine) và lưu kèm mapping {"0": "id", ...}.
+    engine.py dùng index.reconstruct_n nên bắt buộc là IndexFlat*."""
     n, dim = embeddings.shape
     assert dim == EMBED_DIM, f"Embedding dim {dim} != EMBED_DIM {EMBED_DIM}"
+    assert n == len(product_ids), f"{n} vector nhưng {len(product_ids)} id"
 
-    log.info(f"Building FAISS IndexFlatIP (dim={dim}, n={n}) ...")
     index = faiss.IndexFlatIP(dim)
     index.add(embeddings)
-    log.info(f"  Index built — ntotal={index.ntotal}")
 
     index_path.parent.mkdir(parents=True, exist_ok=True)
-    faiss.write_index(index, str(index_path))
-    log.info(f"  Saved index → {index_path}")
-
-    # Lưu mapping: { "0": "product_id_A", "1": "product_id_B", ... }
+    _atomic_write(index_path, lambda p: faiss.write_index(index, str(p)))
     mapping = {str(i): pid for i, pid in enumerate(product_ids)}
-    with open(mapping_path, "w", encoding="utf-8") as f:
-        json.dump(mapping, f, ensure_ascii=False, indent=2)
-    log.info(f"  Saved mapping → {mapping_path} ({len(mapping)} entries)")
+    _atomic_write(mapping_path, lambda p: p.write_text(json.dumps(mapping, ensure_ascii=False), encoding="utf-8"))
+    log.info(f"  Saved {index.ntotal} vectors (dim={dim}) → {index_path} | mapping → {mapping_path}")
 
 
 # ---------------------------------------------------------------------------
 # Smoke test index
 # ---------------------------------------------------------------------------
 
+def _read_index(index_path: Path, mapping_path: Path):
+    index = faiss.read_index(str(index_path))
+    mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
+    return index, mapping
+
+
 def smoke_test(index_path: Path, mapping_path: Path, model, tokenizer, device) -> None:
-    """Text index: thử 1 query. Query đi qua preprocess_query (tách từ) như API/text_seg lúc train."""
+    """Text index: thử 1 query, đi qua preprocess_query (tách từ) như API/text_seg lúc train."""
     from src.serving.text_utils import preprocess_query
 
-    log.info("Smoke test text index ...")
-    index = faiss.read_index(str(index_path))
-    with open(mapping_path, encoding="utf-8") as f:
-        mapping = json.load(f)
-
+    index, mapping = _read_index(index_path, mapping_path)
     query = "áo sơ mi nam trắng"
-    encoding = tokenizer(
-        preprocess_query(query),
-        max_length=MAX_TEXT_LENGTH,
-        padding="max_length",
-        truncation=True,
-        return_tensors="pt",
-    )
+    enc = tokenizer(preprocess_query(query), max_length=MAX_TEXT_LENGTH, padding="longest",
+                    truncation=True, return_tensors="pt").to(device)
     with torch.no_grad():
-        q_emb = model.encode_text(
-            encoding["input_ids"].to(device),
-            encoding["attention_mask"].to(device),
-        ).float().cpu().numpy()
+        q_emb = model.encode_text(enc["input_ids"], enc["attention_mask"]).float().cpu().numpy()
 
     scores, indices = index.search(q_emb, 5)
-    log.info(f"  Query: '{query}'")
+    log.info(f"Smoke test text index — query: '{query}'")
     for rank, (idx, score) in enumerate(zip(indices[0], scores[0]), 1):
         log.info(f"    {rank}. product_id={mapping.get(str(idx), '?')} | score={score:.4f}")
-    log.info("Smoke test text index PASSED ✓")
 
 
-def image_smoke_test(
-    index_path: Path,
-    mapping_path: Path,
-    products: list[dict],
-    transform: T.Compose,
-    model,
-    device,
-) -> None:
-    """
-    Round-trip: encode lại ảnh đại diện của 1 sản phẩm đã index, search → sản phẩm đó phải nằm trong
-    top-5 với score ~1.0. Không đòi top-1 vì ~20% ảnh trùng hệt giữa các sản phẩm (cùng embedding,
-    thứ tự hòa là tuỳ ý).
-    """
-    log.info("Smoke test image_index ...")
-    index = faiss.read_index(str(index_path))
-    with open(mapping_path, encoding="utf-8") as f:
-        mapping = json.load(f)
+def image_smoke_test(index_path: Path, mapping_path: Path, products: list[dict],
+                     transform: T.Compose, model, device) -> None:
+    """Round-trip: encode lại ảnh đại diện của 1 sản phẩm đã index, search → sản phẩm đó phải nằm trong
+    top-5 với score ~1.0. Không đòi top-1 vì ~20% ảnh trùng hệt giữa các sản phẩm (hòa điểm tuỳ ý)."""
+    index, mapping = _read_index(index_path, mapping_path)
     indexed = set(mapping.values())
 
     query_tensor, query_pid = None, None
     for p in products:
-        if str(p[PRODUCT_ID_FIELD]) not in indexed:
-            continue
-        t = _load_image_tensor(p, transform)
-        if t is not None:
-            query_tensor, query_pid = t, str(p[PRODUCT_ID_FIELD])
+        pid = str(p[PRODUCT_ID_FIELD])
+        if pid in indexed and (t := _load_image_tensor(p, transform)) is not None:
+            query_tensor, query_pid = t, pid
             break
-
     if query_tensor is None:
-        log.warning("  Không tìm được ảnh hợp lệ nào để smoke test — bỏ qua.")
+        log.warning("Smoke test image_index: không tìm được ảnh hợp lệ nào — bỏ qua.")
         return
 
     with torch.no_grad():
         q_emb = model.encode_image(query_tensor.unsqueeze(0).to(device)).float().cpu().numpy()
-
     scores, indices = index.search(q_emb, 5)
-    log.info(f"  Query: product_id={query_pid} (ảnh đại diện)")
-    hit = False
-    for rank, (idx, score) in enumerate(zip(indices[0], scores[0]), 1):
-        pid = mapping.get(str(idx), "?")
-        log.info(f"    {rank}. product_id={pid} | score={score:.4f}")
-        hit |= (pid == query_pid and score > 0.99)
 
+    pids = [mapping.get(str(i), "?") for i in indices[0]]
+    hit = any(pid == query_pid and s > 0.99 for pid, s in zip(pids, scores[0]))
+    log.info(f"Smoke test image_index — query product_id={query_pid}: "
+             + " | ".join(f"{pid}:{s:.4f}" for pid, s in zip(pids, scores[0])))
     if hit:
-        log.info("Smoke test image_index PASSED ✓ (sản phẩm truy vấn nằm trong top-5, score ≈ 1)")
+        log.info("  PASSED ✓ (sản phẩm truy vấn nằm trong top-5, score ≈ 1)")
     else:
-        log.warning(
-            f"Smoke test image_index CẢNH BÁO: {query_pid} không có trong top-5 với score > 0.99. "
-            "Kiểm tra lại encode_image / preprocessing."
-        )
+        log.warning(f"  CẢNH BÁO: {query_pid} không có trong top-5 với score > 0.99. "
+                    "Kiểm tra lại encode_image / preprocessing.")
 
 
 # ---------------------------------------------------------------------------
@@ -380,57 +350,47 @@ def image_smoke_test(
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Build FAISS index cho ViMFD")
-    parser.add_argument(
-        "--checkpoint", type=Path, default=Path(CHECKPOINT_BEST),
-        help=f"Path tới checkpoint (default: {CHECKPOINT_BEST})",
-    )
+    parser.add_argument("--checkpoint", type=Path, default=Path(CHECKPOINT_BEST),
+                        help=f"Path tới checkpoint (default: {CHECKPOINT_BEST})")
     parser.add_argument("--batch-size", type=int, default=64, help="Batch size khi encode (default: 64)")
+    parser.add_argument("--num-workers", type=int, default=default_num_workers(),
+                        help="Số worker giải mã ảnh (default: %(default)s; 0 = chạy trong tiến trình chính)")
+    parser.add_argument("--fp16", action="store_true", help="Encode bằng fp16 autocast (chỉ GPU; mặc định fp32)")
     parser.add_argument("--no-smoke-test", action="store_true", help="Bỏ qua smoke test sau khi build")
-    parser.add_argument(
-        "--with-text", action="store_true",
-        help="Build thêm text index (API KHÔNG dùng; mặc định tắt)",
-    )
+    parser.add_argument("--with-text", action="store_true",
+                        help="Build thêm text index (API KHÔNG dùng; mặc định tắt)")
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
+    t_start = time.perf_counter()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    log.info(f"Device: {device}")
-    log.info(f"SPLIT_DIR: {SPLIT_DIR}")
     if not args.checkpoint.exists():
         raise FileNotFoundError(f"Không thấy checkpoint: {args.checkpoint}")
 
     products = load_all_products(Path(SPLIT_DIR))
+    log.info(f"Device: {device} | SPLIT_DIR: {SPLIT_DIR} | {len(products)} sản phẩm | "
+             f"batch={args.batch_size} workers={args.num_workers} fp16={args.fp16}")
     model = load_model(args.checkpoint, device)
 
     # --- (tuỳ chọn) TEXT index ---
     if args.with_text:
         tokenizer = AutoTokenizer.from_pretrained(PHOBERT_MODEL)
         embeddings, product_ids = encode_all_products(
-            products, model, tokenizer, device, batch_size=args.batch_size
-        )
-        build_and_save_index(
-            embeddings, product_ids,
-            index_path=Path(FAISS_INDEX_FILE),
-            mapping_path=Path(FAISS_MAPPING_FILE),
-        )
+            products, model, tokenizer, device, batch_size=args.batch_size, fp16=args.fp16)
+        build_and_save_index(embeddings, product_ids, Path(FAISS_INDEX_FILE), Path(FAISS_MAPPING_FILE))
         if not args.no_smoke_test:
             smoke_test(Path(FAISS_INDEX_FILE), Path(FAISS_MAPPING_FILE), model, tokenizer, device)
 
-    # --- IMAGE index ---
-    # API và đánh giá chỉ dùng index này: Text→Image và Image→Image đều search vào image index.
+    # --- IMAGE index: API và đánh giá chỉ dùng index này (Text→Image và Image→Image) ---
     transform = build_image_transform()
     image_embeddings, image_product_ids = encode_all_products_images(
-        products, model, transform, device, batch_size=args.batch_size
-    )
-    build_and_save_index(
-        image_embeddings,
-        image_product_ids,
-        index_path=Path(FAISS_IMAGE_INDEX_FILE),
-        mapping_path=Path(FAISS_IMAGE_MAPPING_FILE),
-    )
+        products, model, transform, device,
+        batch_size=args.batch_size, num_workers=args.num_workers, fp16=args.fp16)
+    build_and_save_index(image_embeddings, image_product_ids,
+                         Path(FAISS_IMAGE_INDEX_FILE), Path(FAISS_IMAGE_MAPPING_FILE))
     # Dấu vân tay để API từ chối chạy nếu index và checkpoint/dữ liệu không khớp nhau
     write_index_meta(
         FAISS_IMAGE_INDEX_FILE,
@@ -448,24 +408,17 @@ def main():
     )
 
     if not args.no_smoke_test:
-        image_smoke_test(
-            Path(FAISS_IMAGE_INDEX_FILE),
-            Path(FAISS_IMAGE_MAPPING_FILE),
-            products, transform, model, device,
-        )
+        image_smoke_test(Path(FAISS_IMAGE_INDEX_FILE), Path(FAISS_IMAGE_MAPPING_FILE),
+                         products, transform, model, device)
 
-    log.info("Build index complete.")
-    if args.with_text:
-        log.info(f"  Text index    : {FAISS_INDEX_FILE}")
-        log.info(f"  Text mapping  : {FAISS_MAPPING_FILE}")
-    log.info(f"  Image index   : {FAISS_IMAGE_INDEX_FILE}")
+    elapsed = time.perf_counter() - t_start
+    log.info(f"Build index complete ({elapsed / 60:.1f} phút) | checkpoint: {args.checkpoint}")
+    log.info(f"  Image index   : {FAISS_IMAGE_INDEX_FILE} ({len(image_product_ids)}/{len(products)} sản phẩm)")
     log.info(f"  Image mapping : {FAISS_IMAGE_MAPPING_FILE}")
+    if args.with_text:
+        log.info(f"  Text index    : {FAISS_INDEX_FILE} | mapping: {FAISS_MAPPING_FILE}")
 
 
 if __name__ == "__main__":
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s [%(levelname)s] %(message)s",
-        datefmt="%H:%M:%S",
-    )
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
     main()

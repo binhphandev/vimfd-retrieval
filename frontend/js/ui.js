@@ -4,6 +4,7 @@ export const $ = s => document.querySelector(s);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g,
   c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const money = n => Number(n).toLocaleString('vi-VN') + 'đ';
+export const priceTxt = n => (Number(n) > 0 ? money(n) : 'Liên hệ');
 export const cap = w => w ? w[0].toUpperCase() + w.slice(1) : w;
 export const kre = w => new RegExp('(^|\\s)' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\s|$)', 'i');
 const num = v => (v == null ? '—' : v.toFixed(2));
@@ -21,9 +22,9 @@ export const cardH = (p, hi, res) =>
   `<a class="card" href="#detail" data-id="${esc(p.id)}"><div class="im">Ảnh sản phẩm${
     p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy" decoding="async">` : ''}</div>
   <div class="bd"><h3>${esc(p.name)}</h3>
-  <div class="pr"><b>${money(p.price)}</b><span>${esc(p.brand)}</span></div>
+  <div class="pr"><b>${priceTxt(p.price)}</b><span>${esc(p.brand)}</span></div>
   ${p.score == null ? '' : `<span class="bg${hi ? ' hi' : ''}">${hi ? 'Rất phù hợp' : 'Phù hợp'}</span>`}
-  ${res && p.score != null ? `<span class="sco">Chữ ${num(p.score_text)} · Ảnh ${num(p.score_image)} · Tổng ${num(p.score)}</span>` : ''}
+  ${res && p.score != null ? `<span class="sco">Chữ ${num(p.score_text)} · Ảnh ${num(p.score_image)} · Tổng ${num(p.score)}${p.score_ce != null ? ` · CE ${num(p.score_ce)}` : ''}</span>` : ''}
   </div></a>`;
 
 const chipsH = () =>
@@ -47,7 +48,10 @@ export function renderResults() {
 
   if (st === 'load') g.innerHTML = SKELETON;
   else if (st === 'ok') {
-    S.hiIds = S.browse ? new Set() : new Set([...items].sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 4).map(p => p.id));
+    const rr = items.some(p => p.score_ce != null);   // có rerank: items đã theo thứ tự cross-encoder
+    S.hiIds = S.browse ? new Set()
+      : rr ? new Set(items.filter(p => p.score_ce != null).slice(0, 4).map(p => p.id))
+      : new Set([...items].sort((a, b) => (b.score ?? 0) - (a.score ?? 0)).slice(0, 4).map(p => p.id));
     g.innerHTML = items.map(p => cardH(p, S.hiIds.has(p.id), S.res)).join('');
   } else if (st === 'err') {
     g.innerHTML = `<div class="msg"><div class="ic2">!</div>
@@ -76,12 +80,12 @@ export function renderDetail(p, sim = [], full = null) {
     .map(c => `<span class="chip">${esc(c)}</span>`).join('');
   const sizes = (d.sizes || []).length ? `<div class="chips">${d.sizes.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : '';
   const rs = S.res
-    ? `<div class="rt"><span>Điểm theo mô tả</span><b>${num(p.score_text)}</b><span>Điểm theo ảnh</span><b>${num(p.score_image)}</b><span>Tổng hợp</span><b>${num(p.score)}</b></div>`
+    ? `<div class="rt"><span>Điểm theo mô tả</span><b>${num(p.score_text)}</b><span>Điểm theo ảnh</span><b>${num(p.score_image)}</b><span>Tổng hợp</span><b>${num(p.score)}</b>${p.score_ce != null ? `<span>Cross-encoder</span><b>${num(p.score_ce)}</b>` : ''}</div>`
     : '<button class="lk u" data-act="score">Xem điểm chi tiết (chế độ nghiên cứu)</button>';
   $('#dt').innerHTML = `<div class="dg">
   <div class="pim">Ảnh sản phẩm${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" decoding="async">` : ''}</div>
   <div class="inf"><h1>${esc(p.name)}</h1>
-   <div class="pr big"><b>${money(p.price)}</b><span>${esc(p.brand)}</span></div>
+   <div class="pr big"><b>${priceTxt(p.price)}</b><span>${esc(p.brand)}</span></div>
    ${S.hiIds.has(p.id) ? '<span class="bg hi">Rất phù hợp với tìm kiếm của bạn</span>' : ''}
    ${p.score == null ? '' : `<div class="why"><h2>Vì sao ra kết quả này</h2><p>${why}</p><div class="chips">${chips}</div>${rs}</div>`}
    ${d.description ? `<div class="why"><h2>Mô tả</h2><p class="desc">${esc(d.description)}</p>${sizes}</div>` : ''}

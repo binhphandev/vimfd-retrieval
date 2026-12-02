@@ -1,0 +1,9 @@
+﻿system,display_name,j_at_10_original,ndcg_10_original,ndcg_10_condensed,recall_10_condensed,n_queries,queries_with_fewer_than_10_judged_in_run
+tfidf,TF-IDF,1.0000,0.4929,0.4929,0.3327,200,0
+bm25,BM25,1.0000,0.6436,0.6436,0.3790,200,0
+clip_vi2en,CLIP gốc + dịch máy,1.0000,0.3673,0.3673,0.2842,200,0
+bienc_text,Bi-encoder văn bản,1.0000,0.4436,0.4436,0.2815,200,0
+fashionclip_vi2en,FashionCLIP + dịch máy,1.0000,0.4477,0.4477,0.3327,200,0
+viclip_ot,ViCLIP-OT,1.0000,0.1181,0.1181,0.1100,200,0
+dual_encoder,Bộ mã hóa kép,1.0000,0.3647,0.3647,0.2880,200,0
+vimfr,ViMFR,1.0000,0.5142,0.5142,0.3087,200,0

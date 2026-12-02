@@ -1,0 +1,16 @@
+{
+  "tag": "gpu_t4",
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "transformers": "4.57.6",
+  "faiss": "1.16.0",
+  "vimfr_run_sha12": "974c006e90a7",
+  "checkpoint": "best_short_29112026.pt",
+  "checkpoint_fp": "0577536cbc278a14f0402225ab8b572b",
+  "index_fp": "0577536cbc278a14f0402225ab8b572b",
+  "ce_enabled": true,
+  "ce_top_k": 50,
+  "ce_fp16": true
+}

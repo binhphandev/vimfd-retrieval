@@ -1,0 +1,7 @@
+﻿comparison,metric,n_queries,delta_mean_A_minus_B,extreme_permutations,permutations,p_two_sided,alpha_bonferroni,significant,method,seed
+ViMFR so với BM25,Recall@10,200,-0.070312,1,100000,0.000020,0.008333,Có,"paired sign-flip, two-sided, Monte Carlo plus-one",42
+ViMFR so với BM25,NDCG@10,200,-0.129423,0,100000,0.000010,0.008333,Có,"paired sign-flip, two-sided, Monte Carlo plus-one",42
+ViMFR so với BM25,MRR@10,200,-0.096399,32,100000,0.000330,0.008333,Có,"paired sign-flip, two-sided, Monte Carlo plus-one",42
+ViMFR so với bộ mã hóa kép,NDCG@10,200,0.149546,0,100000,0.000010,0.008333,Có,"paired sign-flip, two-sided, Monte Carlo plus-one",42
+Bộ mã hóa kép so với CLIP gốc + dịch máy,NDCG@10,200,-0.002691,88441,100000,0.884411,0.008333,Không,"paired sign-flip, two-sided, Monte Carlo plus-one",42
+ViMFR so với BM25 (n ≥ 3 thuộc tính),NDCG@10,63,-0.109230,1061,100000,0.010620,0.008333,Không,"paired sign-flip, two-sided, Monte Carlo plus-one",42
