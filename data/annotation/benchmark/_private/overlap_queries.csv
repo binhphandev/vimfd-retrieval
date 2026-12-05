@@ -1,0 +1,51 @@
+query_id,author,n_attrs,category
+Q007,A,3+,áo
+Q012,A,3+,áo
+Q016,A,2,quần
+Q019,A,1,quần
+Q022,A,3+,quần
+Q027,A,2,quần
+Q031,A,3+,áo
+Q033,A,2,phụ kiện
+Q034,A,2,phụ kiện
+Q038,A,2,phụ kiện
+Q041,A,3+,áo
+Q052,A,2,quần
+Q059,A,3+,quần
+Q062,A,3+,áo
+Q072,A,1,phụ kiện
+Q076,A,1,phụ kiện
+Q077,A,3+,quần
+Q078,A,1,áo
+Q087,A,2,phụ kiện
+Q088,A,1,áo
+Q091,A,1,phụ kiện
+Q093,A,3+,áo
+Q095,A,2,áo
+Q096,A,2,áo
+Q097,A,1,phụ kiện
+Q101,B,2,áo
+Q102,B,1,áo
+Q104,B,2,áo
+Q107,B,2,phụ kiện
+Q118,B,3+,quần
+Q123,B,1,phụ kiện
+Q124,B,1,áo
+Q126,B,1,quần
+Q131,B,1,phụ kiện
+Q132,B,2,quần
+Q140,B,3+,quần
+Q143,B,1,quần
+Q144,B,2,phụ kiện
+Q145,B,2,quần
+Q148,B,1,phụ kiện
+Q165,B,2,áo
+Q167,B,2,quần
+Q170,B,2,phụ kiện
+Q173,B,3+,quần
+Q176,B,3+,áo
+Q177,B,3+,áo
+Q186,B,1,áo
+Q187,B,3+,áo
+Q191,B,2,phụ kiện
+Q192,B,3+,áo

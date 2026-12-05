@@ -1,0 +1,32 @@
+﻿pair_id,reason
+Q036-49,"trường màu bị cắt ""LIGHT GR"", không xác định được grey hay green"
+Q040-03,"tên ""áo sơ mi"" mâu thuẫn mô tả polo; polyester pha cotton; màu nâu mâu thuẫn ""màu đen"""
+Q041-24,"mô tả không nêu ""năng động"""
+Q043-40,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q044-04,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q056-07,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q057-04,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q062-57,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q065-30,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q069-37,"""Leather"" không phân biệt da thật/PU"
+Q070-02,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q072-27,"tên ghi canvas, mô tả ghi vải dù (mâu thuẫn)"
+Q074-28,tên không nêu PU; mô tả là danh sách nhiều sản phẩm
+Q077-36,"""basic"" không phải ""tối giản"""
+Q086-36,văn bản không nêu cotton (chất liệu chỉ X)
+Q087-35,"trường màu ""đỏ"" ≠ đỏ đô (C3)"
+Q089-65,"""trẻ trung"" mô tả form, không rõ phong cách"
+Q103-39,bamboo chỉ 35% (V3: chất liệu phụ → X)
+Q105-30,"linen chỉ 7%; ""công sở"" chỉ là dịp dùng"
+Q131-01,"tên rác, không rõ loại túi"
+Q137-14,"tên ""quần công sở"", mô tả ""quần dài""; không có bằng chứng là quần nỉ"
+Q139-58,mô tả không nêu phong cách đường phố
+Q148-29,"tên ""Đồ Da"" mâu thuẫn mô tả canvas (G5)"
+Q149-38,"trường màu ""D BLUE"" ≠ ""xanh đậm"" theo bảng màu (C3 near_color)"
+Q158-02,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q164-17,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q169-62,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q171-49,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q178-10,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q187-07,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"
+Q197-52,"không có chữ khớp trong tên/mô tả; hướng dẫn không dùng ảnh cho chất liệu, kiểu dáng, phong cách"

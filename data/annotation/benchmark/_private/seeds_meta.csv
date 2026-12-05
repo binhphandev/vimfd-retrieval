@@ -1,0 +1,252 @@
+person,slot_id,seed_id,reserve,category,n_target,shop_group,n_groups,groups,raw_type,loai
+A,Q001,johnhenry_1065413064,0,quần,2,noi_dia,4,"{""MAU"": [""dress blue"", ""nâu"", ""xám""], ""CHAT_LIEU"": [""spandex""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""minimalist""]}",quan-lot,quần lót
+A,Q002,johnhenry_1069259250,0,quần,2,noi_dia,3,"{""MAU"": [""xám""], ""CHAT_LIEU"": [""cotton"", ""spandex"", ""denim""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+A,Q003,lazada_3311269996,0,phụ kiện,1,san_tmdt,3,"{""MAU"": [""trắng"", ""đen""], ""CHAT_LIEU"": [""da pu""], ""PHONG_CACH"": [""casual"", ""minimalist""]}",Ví nam,ví
+A,Q004,lazada_13465996343,0,áo,3,san_tmdt,4,"{""MAU"": [""coffee color"", ""xanh lá"", ""xanh navy"", ""đen""], ""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo hoodie & Sweatshirt,áo thun
+A,Q005,johnhenry_1052811411,0,áo,1,noi_dia,2,"{""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""regular fit""]}",ao-so-mi,áo sơ mi
+A,Q006,henstore_1077112814,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""nâu"", ""đen""], ""CHAT_LIEU"": [""da bò""]}",giay-dep,giày dép
+A,Q007,aristino_1073740073,0,áo,3,noi_dia,3,"{""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""slim fit"", ""regular fit""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",ao-polo,áo polo
+A,Q008,tiki_205849326,0,áo,1,san_tmdt,1,"{""MAU"": [""xanh lá"", ""đen""]}",ao-hoodie-nam,áo hoodie
+A,Q009,lazada_13504105145,0,áo,3,san_tmdt,3,"{""MAU"": [""màu xanh huỳnh quang."", ""xanh nhạt"", ""xanh đậm"", ""đen""], ""CHAT_LIEU"": [""cotton"", ""denim""], ""KIEU_DANG"": [""slim fit""]}",Áo sơ mi,áo sơ mi
+A,Q010,johnhenry_1056664245,0,quần,1,noi_dia,1,"{""CHAT_LIEU"": [""cotton"", ""spandex""]}",quan-jean,quần jean
+A,Q011,lazada_2068516104,0,áo,1,san_tmdt,2,"{""MAU"": [""trắng thun boy hoko"", ""đen thun boy hk""], ""CHAT_LIEU"": [""cotton"", ""thun""]}",Áo polo,áo polo
+A,Q012,tiki_276882715,0,áo,3,san_tmdt,3,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""linen""], ""KIEU_DANG"": [""oversize""]}",ao-vest-ao-khoac-nam,áo khoác
+A,Q013,icondenim_1076061055,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""xanh đen-0082""], ""PHONG_CACH"": [""thể thao""]}",non,mũ
+A,Q014,lazada_13475205492,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""lót lông cừu màu đen"", ""đen""], ""PHONG_CACH"": [""casual""]}",Giày công sở,giày công sở
+A,Q015,tiki_15132079,0,áo,1,san_tmdt,1,"{""PHONG_CACH"": [""casual"", ""thể thao""]}",ao-vest-ao-khoac-nam,áo khoác
+A,Q016,lazada_3314096489,0,quần,2,san_tmdt,3,"{""MAU"": [""dark gray"", ""light gray"", ""đen""], ""CHAT_LIEU"": [""polyester""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",Quần dài,quần dài
+A,Q017,lazada_1593768668,0,quần,2,san_tmdt,2,"{""CHAT_LIEU"": [""cotton"", ""denim""], ""KIEU_DANG"": [""slim fit""]}",Quần jeans,quần jean
+A,Q018,lazada_13508770110,0,phụ kiện,1,san_tmdt,2,"{""MAU"": [""nâu"", ""đen""], ""CHAT_LIEU"": [""da pu""]}",Ví nam,ví
+A,Q019,johnhenry_1069877732,0,quần,1,noi_dia,2,"{""CHAT_LIEU"": [""polyester"", ""spandex"", ""rayon""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+A,Q020,tiki_177279413,0,áo,2,san_tmdt,2,"{""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""công sở""]}",ao-so-mi-nam,áo sơ mi
+A,Q021,henstore_1073052470,0,áo,2,noi_dia,3,"{""MAU"": [""nâu"", ""xanh rêu"", ""đen""], ""CHAT_LIEU"": [""polyester""], ""PHONG_CACH"": [""minimalist""]}",ao-khoac,áo khoác
+A,Q022,johnhenry_1070620617,0,quần,3,noi_dia,3,"{""MAU"": [""nâu""], ""CHAT_LIEU"": [""cotton"", ""spandex""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+A,Q023,aristino_1062374581,0,áo,2,noi_dia,2,"{""CHAT_LIEU"": [""spandex""], ""PHONG_CACH"": [""thể thao""]}",ao-tanktop,áo tanktop
+A,Q024,lazada_13456659297,0,phụ kiện,1,san_tmdt,1,"{""CHAT_LIEU"": [""da pu""]}",Thắt lưng,thắt lưng
+A,Q025,lazada_1736804441,0,quần,1,san_tmdt,2,"{""MAU"": [""tím than chỉ vàng"", ""đen"", ""đen chỉ vàng""], ""KIEU_DANG"": [""slim fit""]}",Quần jeans,quần jean
+A,Q026,lazada_13413183500,0,quần,2,san_tmdt,2,"{""MAU"": [""nâu"", ""xám"", ""đen""], ""PHONG_CACH"": [""casual"", ""công sở""]}",Quần dài,quần dài
+A,Q027,lazada_3140119868,0,quần,1,san_tmdt,3,"{""MAU"": [""blue cut jeans"", ""grey spray-painted""], ""CHAT_LIEU"": [""denim""], ""PHONG_CACH"": [""casual""]}",Quần jeans,quần jean
+A,Q028,lazada_1973792416,0,quần,3,san_tmdt,3,"{""MAU"": [""trắng"", ""xanhden"", ""xám"", ""đen""], ""CHAT_LIEU"": [""thun""], ""PHONG_CACH"": [""thể thao""]}",Quần shorts,quần shorts
+A,Q029,johnhenry_1076250414,0,phụ kiện,1,noi_dia,3,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""da bò""], ""PHONG_CACH"": [""minimalist""]}",balo,balo
+A,Q030,henstore_1074567459,0,áo,2,noi_dia,2,"{""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""casual"", ""minimalist""]}",ao-so-mi,áo sơ mi
+A,Q031,tiki_197360072,0,áo,3,san_tmdt,3,"{""MAU"": [""nâu""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",ao-so-mi-nam,áo sơ mi
+A,Q032,tiki_98675410,0,quần,2,san_tmdt,2,"{""MAU"": [""trắng"", ""xanh dương"", ""xám"", ""đen""], ""PHONG_CACH"": [""casual""]}",quan-short-nam,quần short
+A,Q033,lazada_1719862658,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""b03 da sáp"", ""dập vân - nâu"", ""dập vân - xanh lá"", ""dập vân - xanh navy"", ""dập vân - đen"", ""dập vân - đỏ"", ""dập vân xanh ô liu"", ""nâu"", ""nâu bò"", ""xanh lá"", ""xanh navy"", ""xanh ô liu"", ""đen"", ""đỏ""], ""CHAT_LIEU"": [""da bò""]}",Ví nam,ví
+A,Q034,lazada_1828273057,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""nâu 2.4cm không lổ"", ""nâu 2.4cm đụt lổ"", ""nâu 2.9cm không lổ"", ""nâu 2.9cm đụt lổ"", ""nâu 3.4cm không lổ"", ""nâu 3.4cm đụt lổ"", ""nâu 3.7cm không lổ"", ""nâu 3.7cm đụt lổ"", ""đen 2.4cm không lổ"", ""đen 2.4cm đụt lổ"", ""đen 2.9cm không lổ"", ""đen 2.9cm đụt lổ"", ""đen 3.4cm không lổ"", ""đen 3.4cm đụt lổ"", ""đen 3.7cm không lổ"", ""đen 3.7cm đụt lổ""], ""CHAT_LIEU"": [""da bò""]}",Thắt lưng,thắt lưng
+A,Q035,tiki_163919880,0,áo,1,san_tmdt,2,"{""CHAT_LIEU"": [""tre""], ""PHONG_CACH"": [""công sở""]}",ao-so-mi-nam,áo sơ mi
+A,Q036,johnhenry_1074400652,0,quần,2,noi_dia,3,"{""MAU"": [""xám nhạt""], ""CHAT_LIEU"": [""cotton"", ""spandex"", ""denim""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+A,Q037,lazada_2079709464,0,phụ kiện,1,san_tmdt,1,"{""MAU"": [""xanh atric trung"", ""đen atric trung""]}",Ba lô nam,balo
+A,Q038,johnhenry_1075518475,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""xanh navy""], ""CHAT_LIEU"": [""polyester""]}",ca-vat,cà vạt
+A,Q039,aristino_1062006796,0,phụ kiện,1,noi_dia,1,"{""MAU"": [""xanh tím than""]}",tui,túi
+A,Q040,lazada_13419252569,0,áo,3,san_tmdt,3,"{""MAU"": [""nâu"", ""đen""], ""CHAT_LIEU"": [""cotton"", ""polyester""], ""PHONG_CACH"": [""minimalist""]}",Áo polo,áo polo
+A,Q041,lazada_2609063204,0,áo,2,san_tmdt,2,"{""MAU"": [""đen rêu"", ""đen trắng"", ""đen trắng rêu""], ""CHAT_LIEU"": [""cotton""]}",Áo khoác bomber,áo khoác bomber
+A,Q042,lazada_13500910030,0,quần,3,san_tmdt,3,"{""MAU"": [""apricot"", ""lót lông cừu - trắng"", ""màu xám đậm."", ""mơ nhung"", ""nhung-xám đậm"", ""trắng"", ""đen"", ""đen nhung""], ""CHAT_LIEU"": [""nỉ""], ""PHONG_CACH"": [""thể thao""]}",Quần dài,quần dài
+A,Q043,lazada_3314171445,0,áo,2,san_tmdt,2,"{""MAU"": [""dark gray"", ""light gray"", ""trắng"", ""xanh navy"", ""đen""], ""KIEU_DANG"": [""oversize""]}",Áo polo,áo polo
+A,Q044,lazada_13506925380,0,áo,2,san_tmdt,3,"{""MAU"": [""màu cà phê"", ""trắng""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo sơ mi,áo sơ mi
+A,Q045,johnhenry_1067371743,0,quần,3,noi_dia,3,"{""MAU"": [""trắng"", ""xanh dương""], ""CHAT_LIEU"": [""spandex""], ""PHONG_CACH"": [""minimalist""]}",quan-lot,quần lót
+A,Q046,johnhenry_1075771743,0,áo,1,noi_dia,2,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""polyester""]}",ao-khoac,áo khoác
+A,Q047,lazada_13496367731,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""camel"", ""đen""], ""CHAT_LIEU"": [""da pu""]}",Ví nam,ví
+A,Q048,lazada_1671052297,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""nâu"", ""đen""], ""CHAT_LIEU"": [""da bò""]}",Thắt lưng,thắt lưng
+A,Q049,lazada_13493121186,0,áo,3,san_tmdt,3,"{""MAU"": [""nâu"", ""trắng"", ""vàng"", ""xanh dương"", ""xanh lá"", ""xanh lá đậm"", ""xanh nhạt"", ""xanh đậm"", ""xám"", ""đen"", ""đỏ""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""streetwear""]}",Áo phông & Áo ba lỗ,áo thun
+A,Q050,lazada_13493914242,0,áo,2,san_tmdt,3,"{""MAU"": [""trắng-l"", ""trắng-m"", ""trắng-s"", ""trắng-xl"", ""trắng-xxl"", ""trắng-xxxl"", ""vàng-l"", ""vàng-m"", ""vàng-s"", ""vàng-xl"", ""vàng-xxl"", ""vàng-xxxl"", ""xanh dương-l"", ""xanh dương-m"", ""xanh dương-s"", ""xanh dương-xl"", ""xanh dương-xxl"", ""xanh dương-xxxl"", ""xám-l"", ""xám-m"", ""xám-s"", ""xám-xl"", ""xám-xxl"", ""xám-xxxl"", ""đen-l"", ""đen-m"", ""đen-s"", ""đen-xl"", ""đen-xxl"", ""đen-xxxl"", ""đỏ-l"", ""đỏ-m"", ""đỏ-s"", ""đỏ-xl"", ""đỏ-xxl"", ""đỏ-xxxl""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo khoác nhẹ,áo khoác nhẹ
+A,Q051,lazada_3314170453,0,phụ kiện,1,san_tmdt,1,"{""MAU"": [""nâu"", ""xanh dương"", ""xám"", ""đen"", ""đen b""]}",Thắt lưng,thắt lưng
+A,Q052,lazada_13500718864,0,quần,2,san_tmdt,2,"{""MAU"": [""màu xanh hải quân"", ""đen""], ""CHAT_LIEU"": [""linen""]}",Quần dài,quần dài
+A,Q053,aristino_1056325125,0,áo,3,noi_dia,4,"{""MAU"": [""xanh dương"", ""xanh tím than"", ""xám""], ""CHAT_LIEU"": [""spandex"", ""nylon""], ""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""casual""]}",ao-thun,áo thun
+A,Q054,johnhenry_1076207643,0,phụ kiện,2,noi_dia,3,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""da thật""], ""PHONG_CACH"": [""minimalist""]}",vi,ví
+A,Q055,lazada_13507022413,0,áo,3,san_tmdt,3,"{""MAU"": [""trắng"", ""xanh dương"", ""đỏ""], ""CHAT_LIEU"": [""cotton"", ""linen""], ""KIEU_DANG"": [""oversize""]}",Áo sơ mi,áo sơ mi
+A,Q056,tiki_90344542,0,áo,2,san_tmdt,2,"{""KIEU_DANG"": [""slim fit"", ""regular fit""], ""PHONG_CACH"": [""công sở""]}",ao-so-mi-nam,áo sơ mi
+A,Q057,lazada_2212807434,0,phụ kiện,2,san_tmdt,3,"{""MAU"": [""xanh dương"", ""xám"", ""đen""], ""CHAT_LIEU"": [""canvas""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",Túi đeo chéo & đeo vai,túi đeo chéo
+A,Q058,johnhenry_1043266358,0,áo,1,noi_dia,2,"{""MAU"": [""dark red"", ""xanh dương""], ""KIEU_DANG"": [""regular fit""]}",ao-len,áo len
+A,Q059,johnhenry_1038817032,0,quần,3,noi_dia,3,"{""MAU"": [""xám""], ""CHAT_LIEU"": [""cotton"", ""polyester"", ""spandex""], ""KIEU_DANG"": [""slim fit""]}",quan-kaki,quần kaki
+A,Q060,lazada_3116936338,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""(màu đen)"", ""(trắng xanh)"", ""(đen đỏ)""], ""PHONG_CACH"": [""thể thao""]}",Giày sneaker,giày sneaker
+A,Q061,tiki_269943918,0,quần,3,san_tmdt,3,"{""MAU"": [""trắng"", ""xanh dương"", ""xám"", ""đen chữ trắng"", ""đen chữ đen""], ""CHAT_LIEU"": [""thun""], ""PHONG_CACH"": [""thể thao""]}",quan-short-nam,quần short
+A,Q062,henstore_1073908056,0,áo,3,noi_dia,3,"{""MAU"": [""hồng"", ""nâu"", ""trắng"", ""xanh navy"", ""đen""], ""CHAT_LIEU"": [""thun""], ""PHONG_CACH"": [""casual""]}",ao-polo,áo polo
+A,Q063,henstore_1069546859,0,áo,3,noi_dia,4,"{""MAU"": [""nâu"", ""trắng"", ""xanh dương"", ""xanh navy"", ""xám"", ""đen"", ""đỏ""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""casual""]}",ao-thun,áo thun
+A,Q064,aristino_1057110989,0,áo,1,noi_dia,2,"{""MAU"": [""trắng""], ""CHAT_LIEU"": [""cotton""]}",ao-so-mi,áo sơ mi
+A,Q065,lazada_13500497403,0,quần,1,san_tmdt,2,"{""MAU"": [""màu sắc hình ảnh""], ""KIEU_DANG"": [""skinny""]}",Quần jeans,quần jean
+A,Q066,johnhenry_1043266312,0,quần,3,noi_dia,4,"{""MAU"": [""kaki"", ""xanh navy"", ""xám"", ""xám nhạt""], ""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""casual""]}",quan-tay,quần âu
+A,Q067,johnhenry_1071391564,0,quần,1,noi_dia,2,"{""CHAT_LIEU"": [""cotton"", ""spandex""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+A,Q068,johnhenry_1057349203,0,quần,2,noi_dia,3,"{""MAU"": [""blue grey""], ""CHAT_LIEU"": [""cotton"", ""spandex""], ""KIEU_DANG"": [""slim fit""]}",quan-kaki,quần kaki
+A,Q069,johnhenry_1052060999,0,phụ kiện,1,noi_dia,1,"{""MAU"": [""nâu"", ""đen""]}",vi,ví
+A,Q070,johnhenry_1036926803,0,quần,3,noi_dia,3,"{""MAU"": [""kaki"", ""xanh navy"", ""xám"", ""đen""], ""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+A,Q071,johnhenry_1072614187,0,áo,3,noi_dia,4,"{""MAU"": [""xanh navy"", ""xám""], ""CHAT_LIEU"": [""polyester"", ""spandex""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""công sở""]}",ao-vest-blazer,áo vest
+A,Q072,lazada_2212719622,0,phụ kiện,1,san_tmdt,3,"{""MAU"": [""xanh dương"", ""xám"", ""đen""], ""CHAT_LIEU"": [""canvas""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",Túi đeo chéo & đeo vai,túi đeo chéo
+A,Q073,lazada_13492288316,0,phụ kiện,2,san_tmdt,3,"{""MAU"": [""ba lô màu nâu (dáng đứng)"", ""ba lô màu đen (dáng đứng)"", ""màu cà phê (mini)"", ""xám voi (ba lô dáng đứng)"", ""xám voi (mini)"", ""đen (mini)""], ""CHAT_LIEU"": [""da thật""], ""PHONG_CACH"": [""casual""]}",Ba lô nam,balo
+A,Q074,lazada_13500653410,0,phụ kiện,1,san_tmdt,1,"{""MAU"": [""dây buộc da màu đen""]}",Giày công sở,giày công sở
+A,Q075,johnhenry_1075518481,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""da bò""]}",giay-dep,giày dép
+A,Q076,johnhenry_1067876806,0,phụ kiện,1,noi_dia,3,"{""MAU"": [""nâu"", ""đen""], ""CHAT_LIEU"": [""da thật""], ""PHONG_CACH"": [""minimalist""]}",vi,ví
+A,Q077,tiki_279023305,0,quần,3,san_tmdt,4,"{""MAU"": [""kem"", ""trắng"", ""xanh dương"", ""xanh than"", ""xám"", ""đen""], ""CHAT_LIEU"": [""linen""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",quan-dai-nam,quần dài
+A,Q078,lazada_450912094,0,áo,1,san_tmdt,2,"{""MAU"": [""be""], ""CHAT_LIEU"": [""nỉ"", ""thun""]}",Áo hoodie & Sweatshirt,áo hoodie
+A,Q079,tiki_79876518,0,quần,1,san_tmdt,1,"{""MAU"": [""tím pha"", ""vàng pha"", ""xanh dương"", ""xanh quân"", ""xám""]}",do-lot-nam,đồ lót
+A,Q080,aristino_1070276394,0,quần,1,noi_dia,2,"{""KIEU_DANG"": [""slim fit"", ""regular fit""], ""PHONG_CACH"": [""casual"", ""công sở""]}",quan-kaki,quần kaki
+A,Q081,lazada_13509072748,0,phụ kiện,2,san_tmdt,3,"{""MAU"": [""xám"", ""đen""], ""CHAT_LIEU"": [""polyester"", ""da pu""], ""PHONG_CACH"": [""minimalist""]}",Ví nam,ví
+A,Q082,lazada_13430259381,0,quần,3,san_tmdt,3,"{""MAU"": [""xám"", ""đen""], ""CHAT_LIEU"": [""denim""], ""KIEU_DANG"": [""slim fit"", ""straight fit""]}",Quần jeans,quần jean
+A,Q083,lazada_13500007034,0,quần,3,san_tmdt,3,"{""MAU"": [""dây rút màu đen"", ""màu nâu cà phê, miệng phẳng"", ""màu xanh khói, viền phẳng"", ""màu xanh tím than, miệng phẳng"", ""màu xám, miệng phẳng"", ""mỏng màu xám asakusa"", ""túi rút dây màu cà phê"", ""túi rút dây màu xanh khói"", ""túi rút dây màu xanh tím than"", ""túi rút màu xám"", ""xanh quân đội, dây rút"", ""xanh quân đội, miệng phẳng"", ""đen, miệng phẳng""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",Quần dài,quần dài
+A,Q084,aristino_1071768574,0,phụ kiện,1,noi_dia,1,"{""CHAT_LIEU"": [""lụa""]}",ca-vat,cà vạt
+A,Q085,lazada_2843666892,0,phụ kiện,1,san_tmdt,1,"{""PHONG_CACH"": [""casual""]}",Túi đeo chéo & đeo vai,túi đeo chéo
+A,Q086,henstore_1075161757,0,áo,3,noi_dia,3,"{""MAU"": [""nâu"", ""trắng"", ""đen""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""casual""]}",ao-polo,áo polo
+A,Q087,aristino_1077941454,0,phụ kiện,2,noi_dia,2,"{""CHAT_LIEU"": [""lụa""], ""PHONG_CACH"": [""minimalist""]}",ca-vat,cà vạt
+A,Q088,tiki_76600558,0,áo,1,san_tmdt,1,"{""PHONG_CACH"": [""casual""]}",ao-vest-ao-khoac-nam,áo khoác
+A,Q089,lazada_3138900081,0,áo,3,san_tmdt,3,"{""MAU"": [""trắng"", ""đen""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""oversize""]}",Áo polo,áo polo
+A,Q090,lazada_3001279551,0,áo,1,san_tmdt,1,"{""MAU"": [""xanh dương"", ""xám"", ""đen""]}",Áo khoác bomber,áo khoác bomber
+A,Q091,aristino_1069255291,0,phụ kiện,1,noi_dia,3,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""da bò""], ""PHONG_CACH"": [""minimalist""]}",giay-dep,giày dép
+A,Q092,lazada_13404588533,0,áo,3,san_tmdt,3,"{""MAU"": [""xanh lá""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo phông & Áo ba lỗ,áo thun
+A,Q093,tiki_163029309,0,áo,3,san_tmdt,3,"{""MAU"": [""xanh dương""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""công sở""]}",ao-so-mi-nam,áo sơ mi
+A,Q094,lazada_675016376,0,quần,3,san_tmdt,3,"{""MAU"": [""kem(ghi vàng)"", ""rằn ri"", ""xanh rêu"", ""xanh đen"", ""đen""], ""CHAT_LIEU"": [""kaki""], ""PHONG_CACH"": [""casual""]}",Quần dài,quần jogger
+A,Q095,icondenim_1073780507,0,áo,2,noi_dia,4,"{""MAU"": [""đen-0293""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""casual""]}",ao-polo,áo polo
+A,Q096,lazada_3316740773,0,áo,2,san_tmdt,2,"{""MAU"": [""kaki"", ""xanh lá"", ""xanh đậm""], ""PHONG_CACH"": [""công sở""]}",Áo sơ mi,áo sơ mi
+A,Q097,lazada_13422557382,0,phụ kiện,1,san_tmdt,1,"{""MAU"": [""kẹp nâu"", ""kẹp đen"", ""x đen,""]}",Dép xỏ ngón,dép
+A,Q098,henstore_1077073303,0,áo,3,noi_dia,4,"{""MAU"": [""nâu"", ""trắng"", ""xanh navy"", ""đen""], ""CHAT_LIEU"": [""polyester"", ""spandex""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""casual""]}",ao-so-mi,áo sơ mi
+A,Q099,tiki_3970305,0,áo,3,san_tmdt,3,"{""MAU"": [""tím""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""slim fit""]}",ao-so-mi-nam,áo sơ mi
+A,Q100,lazada_3319958035,0,quần,1,san_tmdt,1,"{""CHAT_LIEU"": [""denim""]}",Quần shorts,quần short
+A,RA01,aristino_1071768572,1,phụ kiện,1,noi_dia,1,"{""CHAT_LIEU"": [""lụa""]}",ca-vat,cà vạt
+A,RA02,aristino_1077941452,1,phụ kiện,1,noi_dia,1,"{""CHAT_LIEU"": [""lụa""]}",ca-vat,cà vạt
+A,RA03,lazada_1982597299,1,phụ kiện,1,san_tmdt,1,"{""MAU"": [""nâu"", ""xanh dương"", ""đen""]}",Mắt kính,kính mắt
+A,RA04,lazada_3191154401,1,phụ kiện,1,san_tmdt,1,"{""CHAT_LIEU"": [""len""]}",Thắt lưng,thắt lưng
+A,RA05,johnhenry_1076250416,1,phụ kiện,2,noi_dia,2,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""da bò""]}",balo,balo
+A,RA06,johnhenry_1077008157,1,phụ kiện,2,noi_dia,2,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""polyester""]}",balo,balo
+A,RA07,lazada_2390836330,1,phụ kiện,2,san_tmdt,3,"{""MAU"": [""khak"", ""đen""], ""CHAT_LIEU"": [""polyester"", ""canvas""], ""PHONG_CACH"": [""casual""]}",Ba lô nam,balo
+A,RA08,lazada_3069601665,1,phụ kiện,2,san_tmdt,2,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""polyester""]}",Giày chạy bộ,giày chạy bộ
+A,RA09,johnhenry_1071730610,1,quần,1,noi_dia,3,"{""MAU"": [""kaki"", ""kem"", ""đen""], ""CHAT_LIEU"": [""cotton"", ""spandex""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+A,RA10,lazada_13502916778,1,quần,1,san_tmdt,3,"{""MAU"": [""kaki"", ""màu camel"", ""màu xanh navy"", ""màu xanh ngọc"", ""màu xám đậm"", ""trắng"", ""xám"", ""đen"", ""đỏ"", ""đỏ tía""], ""CHAT_LIEU"": [""polyester"", ""nỉ""], ""PHONG_CACH"": [""casual"", ""công sở"", ""thể thao""]}",Quần dài,quần dài
+A,RA11,johnhenry_1057796109,1,quần,2,noi_dia,3,"{""MAU"": [""sand sto"", ""steel""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""slim fit""]}",quan-kaki,quần kaki
+A,RA12,lazada_13503018059,1,quần,2,san_tmdt,3,"{""CHAT_LIEU"": [""lụa""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Quần dài,quần dài
+A,RA13,henstore_1075270444,1,quần,3,noi_dia,3,"{""MAU"": [""be"", ""xanh rêu"", ""đen""], ""CHAT_LIEU"": [""cotton"", ""linen""], ""PHONG_CACH"": [""minimalist""]}",quan-short,quần short
+A,RA14,lazada_13362999020,1,quần,3,san_tmdt,3,"{""MAU"": [""trắng"", ""đen""], ""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""oversize""]}",Quần shorts,quần short
+A,RA15,lazada_1663058642,1,quần,3,san_tmdt,3,"{""MAU"": [""lính xanh nhạt"", ""lính xanh đậm"", ""lính xám""], ""CHAT_LIEU"": [""nỉ""], ""PHONG_CACH"": [""thể thao""]}",Quần shorts,quần short
+A,RA16,johnhenry_1076129650,1,áo,1,noi_dia,2,"{""MAU"": [""kaki""], ""CHAT_LIEU"": [""kaki""]}",ao-khoac,áo khoác
+A,RA17,lazada_2014870437,1,áo,1,san_tmdt,2,"{""MAU"": [""trắng đũi bbr"", ""đen đũi bbr""], ""CHAT_LIEU"": [""linen"", ""lụa""]}",Áo sơ mi,áo sơ mi
+A,RA18,tiki_203191790,1,áo,1,san_tmdt,2,"{""MAU"": [""cam"", ""đỏ tươi""], ""PHONG_CACH"": [""casual""]}",ao-thun-nam,áo thun
+A,RA19,henstore_1075199715,1,áo,2,noi_dia,3,"{""MAU"": [""nâu"", ""trắng"", ""đen""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""minimalist""]}",ao-thun,áo thun
+A,RA20,lazada_1330867961,1,áo,2,san_tmdt,3,"{""MAU"": [""ochre brown"", ""trắng"", ""vàng kim"", ""xanh dương"", ""đen""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""slim fit""]}",Áo polo,áo polo
+A,RA21,lazada_13491994611,1,áo,2,san_tmdt,2,"{""MAU"": [""trắng"", ""xám"", ""đen""], ""KIEU_DANG"": [""oversize""]}",Áo hoodie & Sweatshirt,áo thun
+A,RA22,aristino_1068915849,1,áo,3,noi_dia,3,"{""CHAT_LIEU"": [""polyester"", ""spandex""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""thể thao""]}",ao-polo,áo polo
+A,RA23,icondenim_1076468143,1,áo,3,noi_dia,4,"{""MAU"": [""kem-0295"", ""nâu-0295"", ""đen-0295""], ""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""casual""]}",ao-khoac,áo khoác
+A,RA24,lazada_13437975651,1,áo,3,san_tmdt,3,"{""MAU"": [""kaki"", ""đen""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo khoác nhẹ,áo khoác nhẹ
+A,RA25,lazada_13461222258,1,áo,3,san_tmdt,3,"{""MAU"": [""dark gray"", ""khaki color"", ""xanh lá"", ""xanh đậm"", ""đen""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo khoác nhẹ,áo khoác nhẹ
+A,RA26,lazada_2166301296,1,áo,3,san_tmdt,3,"{""MAU"": [""trắng"", ""đen""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""oversize""]}",Áo phông & Áo ba lỗ,áo thun
+B,Q101,tiki_90069273,0,áo,2,san_tmdt,2,"{""MAU"": [""nâu""], ""KIEU_DANG"": [""oversize""]}",ao-vest-ao-khoac-nam,áo khoác
+B,Q102,johnhenry_1070420247,0,áo,1,noi_dia,2,"{""CHAT_LIEU"": [""polyester"", ""spandex"", ""rayon""], ""KIEU_DANG"": [""slim fit""]}",ao-vest-blazer,áo vest
+B,Q103,johnhenry_1054549248,0,áo,2,noi_dia,2,"{""CHAT_LIEU"": [""cotton"", ""polyester""], ""KIEU_DANG"": [""regular fit""]}",ao-so-mi,áo sơ mi
+B,Q104,henstore_1072729504,0,áo,2,noi_dia,2,"{""MAU"": [""trắng"", ""xanh navy"", ""xanh rêu"", ""đỏ""], ""PHONG_CACH"": [""casual""]}",ao-polo,áo polo
+B,Q105,johnhenry_1073820579,0,áo,3,noi_dia,3,"{""MAU"": [""be""], ""CHAT_LIEU"": [""polyester"", ""spandex"", ""linen""], ""KIEU_DANG"": [""slim fit""]}",ao-vest-blazer,áo vest
+B,Q106,lazada_13496182129,0,áo,3,san_tmdt,4,"{""MAU"": [""blye"", ""vàng"", ""đỏ""], ""CHAT_LIEU"": [""nỉ""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""streetwear""]}",Áo khoác bomber,áo khoác bomber
+B,Q107,johnhenry_1075518476,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""xám""], ""CHAT_LIEU"": [""polyester""]}",ca-vat,cà vạt
+B,Q108,lazada_2682847495,0,áo,1,san_tmdt,2,"{""MAU"": [""be phối màu"", ""trắng phối màu"", ""vàng bò phối màu"", ""xanh dương phối màu"", ""xanh đen phối màu""], ""CHAT_LIEU"": [""cotton""]}",Áo polo,áo polo
+B,Q109,lazada_13485734291,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""hoa thông xanh + túi"", ""khaki + túi quà + đồ"", ""lavender purple + tú"", ""màu xanh nước biển +"", ""màu xanh đất + túi q"", ""vàng đồng quê + túi"", ""xám không gian + túi"", ""xám trắng + túi quà"", ""đen tuyền + túi quà""], ""PHONG_CACH"": [""minimalist""]}",Ba lô nam,balo
+B,Q110,aristino_1077941464,0,phụ kiện,1,noi_dia,1,"{""CHAT_LIEU"": [""lụa""]}",ca-vat,cà vạt
+B,Q111,lazada_13502922770,0,quần,3,san_tmdt,3,"{""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Quần dài,quần dài
+B,Q112,lazada_13507028815,0,áo,2,san_tmdt,2,"{""MAU"": [""l trắng"", ""m trắng"", ""màu xám 4xl"", ""màu xám m"", ""màu xám xxl"", ""trắng 4xl"", ""trắng xl"", ""trắng xxl"", ""trắng xxxl"", ""xanh quân đội 4xl"", ""xanh quân đội l"", ""xanh quân đội m"", ""xanh quân đội xl"", ""xanh quân đội xxl"", ""xanh quân đội xxxl"", ""xám l"", ""đen 4xl"", ""đen l"", ""đen m"", ""đen xl"", ""đen xxl"", ""đen xxxl""], ""CHAT_LIEU"": [""polyester""]}",Áo khoác nhẹ,áo khoác nhẹ
+B,Q113,lazada_2221204614,0,quần,3,san_tmdt,4,"{""MAU"": [""xanh nhạt"", ""xanh đậm""], ""CHAT_LIEU"": [""denim""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""casual""]}",Quần jeans,quần jean
+B,Q114,henstore_1071412834,0,quần,2,noi_dia,2,"{""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""minimalist""]}",quan-jean,quần jean
+B,Q115,lazada_2347830042,0,phụ kiện,1,san_tmdt,1,"{""MAU"": [""nâu"", ""tím nhạt"", ""tím đậm"", ""xanh chuối"", ""xanh dương"", ""xanh rêu"", ""xanh đen"", ""xám"", ""đen"", ""đỏ""]}",Túi đeo chéo & đeo vai,túi đeo chéo
+B,Q116,aristino_1057110927,0,áo,3,noi_dia,3,"{""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""casual"", ""công sở""]}",ao-so-mi,áo sơ mi
+B,Q117,lazada_13497705640,0,áo,1,san_tmdt,3,"{""MAU"": [""kaki"", ""màu xanh denim"", ""màu xanh đậm"", ""xanh lá"", ""xám đậm"", ""đen""], ""CHAT_LIEU"": [""denim"", ""nylon""], ""KIEU_DANG"": [""oversize""]}",Áo khoác nhẹ,áo khoác nhẹ
+B,Q118,lazada_13499885754,0,quần,3,san_tmdt,4,"{""MAU"": [""màu cà phê"", ""màu hồng"", ""màu mơ"", ""màu xanh lam"", ""màu xanh lam nhạt"", ""màu xanh lục đậm"", ""màu xanh navy"", ""màu xanh quân đội"", ""màu xám nhạt"", ""màu xám đậm"", ""trắng"", ""đen"", ""đỏ"", ""đỏ tía""], ""CHAT_LIEU"": [""nỉ""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",Quần dài,quần dài
+B,Q119,lazada_3309917827,0,áo,1,san_tmdt,2,"{""MAU"": [""tan"", ""xám"", ""đen""], ""CHAT_LIEU"": [""nỉ""]}",Áo hoodie & Sweatshirt,áo hoodie
+B,Q120,lazada_2505484126,0,áo,3,san_tmdt,3,"{""CHAT_LIEU"": [""nỉ""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo khoác bomber,áo khoác bomber
+B,Q121,johnhenry_1051503154,0,áo,2,noi_dia,3,"{""MAU"": [""orange c""], ""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""slim fit""]}",ao-so-mi,áo sơ mi
+B,Q122,icondenim_1076782518,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""đen-0090""], ""CHAT_LIEU"": [""len""]}",non,mũ
+B,Q123,johnhenry_1076250415,0,phụ kiện,1,noi_dia,3,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""da bò""], ""PHONG_CACH"": [""minimalist""]}",balo,balo
+B,Q124,lazada_13493235595,0,áo,1,san_tmdt,2,"{""MAU"": [""cam"", ""hồng"", ""kaki"", ""light green"", ""màu xám đậm"", ""mặt trời màu cam"", ""nâu"", ""nước xanh"", ""trắng"", ""vàng"", ""xanh dương"", ""xanh đậm"", ""xám"", ""đen"", ""đỏ""], ""PHONG_CACH"": [""casual""]}",Áo phông & Áo ba lỗ,áo thun
+B,Q125,tiki_276882727,0,áo,2,san_tmdt,2,"{""MAU"": [""trắng""], ""CHAT_LIEU"": [""linen""]}",ao-vest-ao-khoac-nam,áo khoác
+B,Q126,lazada_1107284359,0,quần,1,san_tmdt,1,"{""MAU"": [""đen""]}",Quần dài,quần dài
+B,Q127,henstore_1073001327,0,áo,1,noi_dia,3,"{""MAU"": [""trắng"", ""đỏ""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",ao-thun,áo thun
+B,Q128,lazada_1837006757,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""màu đỏ đen"", ""đen""], ""PHONG_CACH"": [""thể thao""]}",Giày sneaker,giày sneaker
+B,Q129,tiki_63530365,0,áo,1,san_tmdt,1,"{""CHAT_LIEU"": [""polyester""]}",ao-thun-nam,áo thun
+B,Q130,tiki_174016304,0,quần,1,san_tmdt,3,"{""MAU"": [""xanh jeans""], ""CHAT_LIEU"": [""denim""], ""KIEU_DANG"": [""slim fit""]}",quan-short-nam,quần short
+B,Q131,lazada_13500371697,0,phụ kiện,1,san_tmdt,2,"{""MAU"": [""màu xám không có mặt"", ""màu đỏ."", ""trắng."", ""xanh dương."", ""đen.""], ""CHAT_LIEU"": [""nylon""]}",Túi đeo chéo & đeo vai,túi đeo chéo
+B,Q132,johnhenry_1067253857,0,quần,2,noi_dia,2,"{""MAU"": [""coconut"", ""mid nigh"", ""olive""], ""CHAT_LIEU"": [""cotton""]}",quan-short,quần short
+B,Q133,tiki_242064279,0,quần,1,san_tmdt,1,"{""CHAT_LIEU"": [""cotton"", ""lụa""]}",do-lot-nam,đồ lót
+B,Q134,johnhenry_1068803923,0,áo,3,noi_dia,3,"{""MAU"": [""nâu"", ""xám""], ""CHAT_LIEU"": [""polyester"", ""spandex""], ""KIEU_DANG"": [""slim fit""]}",ao-vest-blazer,áo vest
+B,Q135,tiki_164947604,0,áo,3,san_tmdt,3,"{""CHAT_LIEU"": [""polyester"", ""len"", ""rayon""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""công sở""]}",ao-vest-ao-khoac-nam,áo khoác
+B,Q136,aristino_1069985349,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""xanh tím than zigzag""], ""CHAT_LIEU"": [""polyester""]}",ca-vat,cà vạt
+B,Q137,lazada_13451757896,0,quần,3,san_tmdt,3,"{""MAU"": [""phiên bản lót lông cừu màu xám"", ""phiên bản lót lông cừu màu đen""], ""KIEU_DANG"": [""oversize"", ""straight fit""], ""PHONG_CACH"": [""công sở"", ""thể thao""]}",Quần dài,quần dài
+B,Q138,johnhenry_1066580256,0,quần,1,noi_dia,3,"{""MAU"": [""be"", ""đen""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+B,Q139,lazada_13511304432,0,quần,2,san_tmdt,2,"{""MAU"": [""phiênbản thắt lưng00"", ""phiênbản thắt lưng01""], ""CHAT_LIEU"": [""denim""]}",Quần shorts,quần short
+B,Q140,icondenim_1075758563,0,quần,3,noi_dia,4,"{""MAU"": [""trắng-0293"", ""đen-0293""], ""CHAT_LIEU"": [""cotton"", ""spandex"", ""denim""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""casual""]}",quan-short,quần short
+B,Q141,lazada_13434504285,0,quần,3,san_tmdt,4,"{""MAU"": [""dark gray"", ""xanh đậm"", ""đen""], ""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""straight fit""], ""PHONG_CACH"": [""công sở""]}",Quần dài,quần dài
+B,Q142,aristino_1066296239,0,áo,1,noi_dia,2,"{""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",ao-tanktop,áo tanktop
+B,Q143,lazada_3319839602,0,quần,1,san_tmdt,1,"{""CHAT_LIEU"": [""denim""]}",Quần shorts,quần short
+B,Q144,lazada_1901203811,0,phụ kiện,2,san_tmdt,3,"{""MAU"": [""nâu"", ""đen""], ""CHAT_LIEU"": [""da bò""], ""PHONG_CACH"": [""công sở""]}",Thắt lưng,thắt lưng
+B,Q145,johnhenry_1062147644,0,quần,2,noi_dia,3,"{""MAU"": [""light kh""], ""CHAT_LIEU"": [""cotton"", ""spandex""], ""PHONG_CACH"": [""thể thao"", ""casual""]}",quan-short,quần short
+B,Q146,lazada_13451835658,0,quần,2,san_tmdt,2,"{""MAU"": [""màu xanh lam""], ""CHAT_LIEU"": [""cotton"", ""denim""]}",Quần shorts,quần short
+B,Q147,johnhenry_1056164279,0,quần,2,noi_dia,2,"{""MAU"": [""xanh navy"", ""xám"", ""đen""], ""CHAT_LIEU"": [""modal""]}",quan-lot,quần lót
+B,Q148,lazada_2212793281,0,phụ kiện,1,san_tmdt,1,"{""CHAT_LIEU"": [""canvas""]}",Ba lô nam,balo
+B,Q149,johnhenry_1056410838,0,áo,3,noi_dia,4,"{""MAU"": [""d blue"", ""olive""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""casual""]}",ao-thun,áo thun
+B,Q150,lazada_2480678153,0,áo,2,san_tmdt,2,"{""MAU"": [""nâu cam"", ""trắng"", ""vàng bò"", ""xanh đen"", ""xám"", ""đen""], ""CHAT_LIEU"": [""nỉ""]}",Áo phông & Áo ba lỗ,áo thun
+B,Q151,henstore_1077969370,0,áo,2,noi_dia,2,"{""MAU"": [""nâu"", ""xanh dương"", ""xanh navy""], ""CHAT_LIEU"": [""cotton""]}",ao-polo,áo polo
+B,Q152,lazada_13475197519,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""kiểu dáng khoét rỗng màu nâu"", ""màu nâu, dùng được bốn mùa"", ""mẫu màu nâu lót lông"", ""mẫu xe bốn mùa màu đen"", ""phiên bản lót lông cừu màu đen"", ""thiết kế rỗng màu đen""], ""CHAT_LIEU"": [""da bò"", ""da thật""]}",Giày công sở,giày công sở
+B,Q153,lazada_3218933552,0,áo,3,san_tmdt,4,"{""MAU"": [""trắng"", ""xám"", ""đen""], ""CHAT_LIEU"": [""polyester"", ""len""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual"", ""thể thao""]}",Áo hoodie & Sweatshirt,áo khoác
+B,Q154,lazada_2463582288,0,phụ kiện,1,san_tmdt,1,"{""MAU"": [""nâu"", ""đen""]}",Túi đeo chéo & đeo vai,túi đeo chéo
+B,Q155,lazada_1055734714,0,áo,3,san_tmdt,3,"{""MAU"": [""black78"", ""blue77"", ""gray77"", ""red77"", ""trắng"", ""vàng"", ""white77"", ""xanh dương"", ""xám"", ""yellow77"", ""đen"", ""đỏ""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""thể thao""]}",Áo phông & Áo ba lỗ,áo thun
+B,Q156,icondenim_1069908709,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""đen-0043""], ""CHAT_LIEU"": [""da pu""]}",tui-vi-balo,túi ví balo
+B,Q157,henstore_1077112798,0,phụ kiện,1,noi_dia,1,"{""CHAT_LIEU"": [""da bò""]}",giay-dep,giày dép
+B,Q158,lazada_13497757370,0,áo,3,san_tmdt,3,"{""MAU"": [""light pink"", ""màu xanh xám"", ""off white"", ""xanh nhạt"", ""đen""], ""CHAT_LIEU"": [""polyester""], ""PHONG_CACH"": [""casual""]}",Áo khoác nhẹ,áo khoác nhẹ
+B,Q159,lazada_13416009177,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""be"", ""cà phê rhombus"", ""hình thoi"", ""màu nâu đỏ"", ""nhiều mây"", ""nâu"", ""pewter"", ""rỗng"", ""sapphire"", ""sliver"", ""xanh dương"", ""xám"", ""xám nhạt"", ""đen"", ""đá mờ""], ""CHAT_LIEU"": [""nylon""]}",Thắt lưng,thắt lưng
+B,Q160,lazada_1500028763,0,áo,2,san_tmdt,2,"{""MAU"": [""trắng"", ""đen""], ""CHAT_LIEU"": [""nỉ""]}",Áo hoodie & Sweatshirt,áo hoodie
+B,Q161,henstore_1074771657,0,áo,3,noi_dia,3,"{""MAU"": [""kem"", ""trắng"", ""xanh navy"", ""xanh rêu"", ""đen""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""casual"", ""minimalist""]}",ao-polo,áo polo
+B,Q162,lazada_2302481872,0,phụ kiện,1,san_tmdt,2,"{""MAU"": [""nâu""], ""CHAT_LIEU"": [""da bò""]}",Thắt lưng,thắt lưng
+B,Q163,lazada_2551812667,0,quần,3,san_tmdt,4,"{""MAU"": [""jean121 xanh"", ""jean121 xám"", ""jean121 đen""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Quần jeans,quần jean
+B,Q164,lazada_2621452933,0,quần,3,san_tmdt,3,"{""MAU"": [""trơn"", ""xước""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""streetwear""]}",Quần shorts,quần short
+B,Q165,lazada_13466718876,0,áo,2,san_tmdt,2,"{""MAU"": [""xám"", ""đen""], ""KIEU_DANG"": [""slim fit"", ""oversize""]}",Áo khoác nhẹ,áo khoác nhẹ
+B,Q166,lazada_13489225312,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""màu nâu tỳ bà"", ""đen than chì""], ""CHAT_LIEU"": [""da bò""]}",Ba lô nam,balo
+B,Q167,lazada_1702244485,0,quần,2,san_tmdt,3,"{""MAU"": [""trắng"", ""vàng kem"", ""xanh dương"", ""xanh ngọc"", ""xanh rêu"", ""xanh đen"", ""xám"", ""đen""], ""CHAT_LIEU"": [""kaki""], ""PHONG_CACH"": [""casual""]}",Quần shorts,quần short
+B,Q168,lazada_13496076885,0,áo,3,san_tmdt,4,"{""MAU"": [""blye"", ""vàng"", ""đỏ""], ""CHAT_LIEU"": [""nỉ""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""streetwear""]}",Áo khoác bomber,áo khoác bomber
+B,Q169,aristino_1068153870,0,phụ kiện,1,noi_dia,1,"{""PHONG_CACH"": [""công sở""]}",ca-vat,cà vạt
+B,Q170,lazada_13498114461,0,phụ kiện,1,san_tmdt,2,"{""MAU"": [""nâu"", ""trắng"", ""tím"", ""xanh dương"", ""xanh lá"", ""đen""], ""CHAT_LIEU"": [""canvas"", ""nylon""]}",Túi đeo chéo & đeo vai,túi đeo chéo
+B,Q171,johnhenry_1072390370,0,quần,3,noi_dia,3,"{""MAU"": [""trắng"", ""xanh navy"", ""xám"", ""đen""], ""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""slim fit""]}",quan-lot,quần lót
+B,Q172,lazada_2112648365,0,phụ kiện,1,san_tmdt,2,"{""MAU"": [""k02- đầu trắng vàng"", ""k02- đầu trắng đen"", ""k02- đầu xám cn"", ""k02- đầu xám tròn"", ""k02- đầu đen cn"", ""k02- đầu đen trắng"", ""k02- đầu đen vàng""], ""CHAT_LIEU"": [""da bò""]}",Thắt lưng,thắt lưng
+B,Q173,johnhenry_1052778085,0,quần,3,noi_dia,3,"{""MAU"": [""xanh dương"", ""đen""], ""CHAT_LIEU"": [""spandex""], ""KIEU_DANG"": [""slim fit""]}",quan-lot,quần lót
+B,Q174,lazada_533974597,0,quần,2,san_tmdt,2,"{""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""casual""]}",Quần jeans,quần jean
+B,Q175,lazada_13490049006,0,áo,3,san_tmdt,4,"{""MAU"": [""xanh tím than"", ""đen be"", ""đen xám"", ""đỏ rượu""], ""CHAT_LIEU"": [""polyester"", ""len"", ""nỉ""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo hoodie & Sweatshirt,áo thun
+B,Q176,lazada_2864898052,0,áo,3,san_tmdt,4,"{""MAU"": [""nâu"", ""xám""], ""CHAT_LIEU"": [""da lộn""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo khoác bomber,áo khoác bomber
+B,Q177,lazada_2013198474,0,áo,3,san_tmdt,3,"{""MAU"": [""trắng"", ""xanh dương"", ""xám""], ""KIEU_DANG"": [""oversize""], ""PHONG_CACH"": [""casual""]}",Áo khoác bomber,áo khoác bomber
+B,Q178,johnhenry_1066756103,0,quần,3,noi_dia,3,"{""MAU"": [""xanh navy"", ""xám""], ""CHAT_LIEU"": [""spandex""], ""KIEU_DANG"": [""slim fit""]}",quan-lot,quần lót
+B,Q179,johnhenry_1077008158,0,phụ kiện,2,noi_dia,2,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""polyester""]}",balo,balo
+B,Q180,lazada_3319948073,0,quần,1,san_tmdt,1,"{""CHAT_LIEU"": [""denim""]}",Quần shorts,quần jean
+B,Q181,tiki_276376436,0,áo,1,san_tmdt,2,"{""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""công sở""]}",ao-so-mi-nam,áo sơ mi
+B,Q182,johnhenry_1051809046,0,quần,1,noi_dia,3,"{""MAU"": [""xanh navy""], ""CHAT_LIEU"": [""cotton"", ""spandex""], ""KIEU_DANG"": [""slim fit""]}",quan-kaki,quần kaki
+B,Q183,lazada_13502984057,0,phụ kiện,1,san_tmdt,1,"{""MAU"": [""nâu"", ""đen""]}",Giày công sở,giày công sở
+B,Q184,lazada_2488564908,0,áo,1,san_tmdt,1,"{""MAU"": [""trắng"", ""xanh dương"", ""đen""]}",Áo polo,áo polo
+B,Q185,aristino_1069255355,0,phụ kiện,2,noi_dia,3,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""da bò""], ""PHONG_CACH"": [""minimalist""]}",giay-dep,giày dép
+B,Q186,aristino_1056322674,0,áo,1,noi_dia,3,"{""MAU"": [""xanh tím than""], ""CHAT_LIEU"": [""len""], ""PHONG_CACH"": [""công sở""]}",suits-blazer,áo vest
+B,Q187,johnhenry_1070621649,0,áo,3,noi_dia,3,"{""MAU"": [""nâu"", ""xám""], ""CHAT_LIEU"": [""cotton"", ""polyester""], ""KIEU_DANG"": [""regular fit""]}",ao-so-mi,áo sơ mi
+B,Q188,johnhenry_1051348469,0,quần,1,noi_dia,2,"{""MAU"": [""olive"", ""đen""], ""CHAT_LIEU"": [""cotton"", ""spandex""]}",quan-kaki,quần kaki
+B,Q189,lazada_2277291131,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""hình1""], ""CHAT_LIEU"": [""da bò""]}",Ví nam,ví
+B,Q190,johnhenry_1055984040,0,quần,1,noi_dia,3,"{""MAU"": [""xám""], ""CHAT_LIEU"": [""cotton"", ""spandex""], ""KIEU_DANG"": [""slim fit""]}",quan-jean,quần jean
+B,Q191,lazada_13448899246,0,phụ kiện,2,san_tmdt,3,"{""MAU"": [""nâu"", ""đen""], ""CHAT_LIEU"": [""da pu""], ""PHONG_CACH"": [""casual""]}",Túi đeo chéo & đeo vai,túi đeo chéo
+B,Q192,tiki_135059173,0,áo,3,san_tmdt,3,"{""MAU"": [""trắng"", ""đen""], ""CHAT_LIEU"": [""lụa""], ""KIEU_DANG"": [""oversize""]}",ao-so-mi-nam,áo sơ mi
+B,Q193,lazada_1966446345,0,phụ kiện,1,san_tmdt,2,"{""MAU"": [""dây nâu đầu trắng"", ""dây đen đầu trắng""], ""CHAT_LIEU"": [""da bò"", ""da thật""]}",Thắt lưng,thắt lưng
+B,Q194,aristino_1062006798,0,phụ kiện,1,noi_dia,2,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""canvas""]}",tui,túi
+B,Q195,lazada_13500828958,0,quần,2,san_tmdt,3,"{""MAU"": [""màu kaki 28 150cm 50kg"", ""màu kaki 29 155cm 55kg"", ""màu kaki 30 160cm 60kg"", ""màu kaki 31 165cm 65kg"", ""màu kaki 32 170cm 75kg"", ""màu kaki 33 175cm 80kg"", ""màu kaki 36 185cm 90kg"", ""màu kaki 38 190cm 95kg"", ""màu xám 28 150cm"", ""màu xám 29 155cm"", ""màu xám 30 160cm"", ""màu xám 31 165cm"", ""màu xám 32 170cm"", ""màu xám 33 175cm"", ""màu xám 34 180cm"", ""màu xám 36 185cm"", ""màu xám 38 190cm"", ""xanh 28 150cm"", ""xanh 29 155cm"", ""xanh 30 160cm"", ""xanh 31 165cm"", ""xanh 34 180cm"", ""xanh 38 190cm"", ""xanh dương 32 170cm"", ""xanh dương 33 175cm"", ""xanh dương 36 185cm"", ""đen 28 150cm 50kg"", ""đen 29 155cm 55kg"", ""đen 30 160cm 60kg"", ""đen 31 165cm 65kg"", ""đen 32 170cm 75kg"", ""đen 33 175cm 80kg"", ""đen 34 180cm 85kg"", ""đen 36 185cm 90kg"", ""đen 38 190cm 95kg""], ""KIEU_DANG"": [""regular fit""], ""PHONG_CACH"": [""công sở""]}",Quần dài,quần dài
+B,Q196,lazada_283424560,0,phụ kiện,2,san_tmdt,2,"{""MAU"": [""nâu"", ""đen""], ""CHAT_LIEU"": [""da pu""]}",Ví nam,ví
+B,Q197,johnhenry_1074776192,0,quần,3,noi_dia,4,"{""MAU"": [""xám"", ""đen""], ""CHAT_LIEU"": [""spandex""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""minimalist""]}",quan-lot,quần lót
+B,Q198,johnhenry_1054857968,0,phụ kiện,1,noi_dia,2,"{""MAU"": [""nâu"", ""đen""], ""PHONG_CACH"": [""casual""]}",vi,ví
+B,Q199,tiki_9841800,0,áo,2,san_tmdt,2,"{""MAU"": [""đen""], ""PHONG_CACH"": [""công sở""]}",ao-vest-ao-khoac-nam,áo khoác
+B,Q200,johnhenry_1076129651,0,áo,3,noi_dia,3,"{""MAU"": [""trắng"", ""đen""], ""CHAT_LIEU"": [""polyester"", ""da lộn""], ""KIEU_DANG"": [""regular fit""]}",ao-khoac,áo khoác
+B,RB01,aristino_1062901931,1,phụ kiện,1,noi_dia,1,"{""MAU"": [""be""]}",giay-dep,giày dép
+B,RB02,aristino_1074066708,1,phụ kiện,1,noi_dia,1,"{""PHONG_CACH"": [""minimalist""]}",tat,tất
+B,RB03,lazada_13514083656,1,phụ kiện,1,san_tmdt,1,"{""MAU"": [""xám"", ""đen trắng"", ""đen đỏ""]}",Giày sneaker,giày sneaker
+B,RB04,lazada_499400452,1,phụ kiện,1,san_tmdt,1,"{""MAU"": [""arsenal"", ""barcelona"", ""chelsea"", ""juvetus"", ""liverpool"", ""mu"", ""real madrid""]}",Ví nam,ví
+B,RB05,henstore_1062539600,1,phụ kiện,2,noi_dia,2,"{""MAU"": [""trắng"", ""xám"", ""đen""], ""CHAT_LIEU"": [""cotton""]}",vo,vớ
+B,RB06,lazada_13492001789,1,phụ kiện,2,san_tmdt,2,"{""MAU"": [""nâu"", ""nâu đậm""], ""CHAT_LIEU"": [""da pu""]}",Giày công sở,giày công sở
+B,RB07,lazada_13502169299,1,phụ kiện,2,san_tmdt,2,"{""CHAT_LIEU"": [""da bò"", ""da thật""], ""PHONG_CACH"": [""casual""]}",Ví nam,ví
+B,RB08,johnhenry_1076525481,1,quần,1,noi_dia,4,"{""MAU"": [""xám"", ""đen""], ""CHAT_LIEU"": [""spandex""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""casual""]}",quan-lot,quần lót
+B,RB09,lazada_3319964188,1,quần,1,san_tmdt,2,"{""CHAT_LIEU"": [""denim""], ""PHONG_CACH"": [""casual""]}",Quần shorts,quần short
+B,RB10,johnhenry_1062054245,1,quần,2,noi_dia,3,"{""MAU"": [""kem""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""slim fit""]}",quan-kaki,quần kaki
+B,RB11,lazada_640336944,1,quần,2,san_tmdt,2,"{""MAU"": [""kem"", ""nâu bò"", ""vàng kem"", ""xanh dương"", ""xanh ngọc"", ""xanh rêu"", ""xanh đen"", ""đen""], ""PHONG_CACH"": [""casual""]}",Quần shorts,quần short
+B,RB12,johnhenry_1067371676,1,quần,3,noi_dia,3,"{""MAU"": [""xám nhạt"", ""đen""], ""CHAT_LIEU"": [""spandex""], ""KIEU_DANG"": [""slim fit""]}",quan-lot,quần lót
+B,RB13,lazada_13497430203,1,quần,3,san_tmdt,3,"{""MAU"": [""màu camel"", ""màu mơ"", ""màu xanh navy"", ""màu đỏ đậm"", ""trắng"", ""xanh ngọc"", ""xanh quân đội"", ""xám nhạt"", ""xám đậm"", ""đen"", ""đỏ tía""], ""CHAT_LIEU"": [""polyester"", ""nỉ""], ""PHONG_CACH"": [""casual"", ""công sở"", ""thể thao""]}",Quần dài,quần dài
+B,RB14,lazada_13500471881,1,quần,3,san_tmdt,3,"{""MAU"": [""xt-hxkjgyl-h298""], ""CHAT_LIEU"": [""polyester""], ""PHONG_CACH"": [""streetwear""]}",Quần jeans,quần jean
+B,RB15,aristino_1063811608,1,áo,1,noi_dia,1,"{""CHAT_LIEU"": [""polyester""]}",ao-polo,áo polo
+B,RB16,tiki_101463378,1,áo,1,san_tmdt,2,"{""MAU"": [""xanh đen"", ""đen""], ""PHONG_CACH"": [""casual""]}",ao-vest-ao-khoac-nam,áo khoác
+B,RB17,tiki_279693392,1,áo,1,san_tmdt,1,"{""MAU"": [""be đậm"", ""kem"", ""xanh rêu nhạt""]}",ao-thun-nam,áo thun
+B,RB18,johnhenry_1056410840,1,áo,2,noi_dia,3,"{""MAU"": [""nâu"", ""xanh lá""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""casual""]}",ao-thun,áo thun
+B,RB19,tiki_249227708,1,áo,2,san_tmdt,3,"{""MAU"": [""tím than"", ""xanh macow""], ""CHAT_LIEU"": [""cotton""], ""KIEU_DANG"": [""slim fit""]}",ao-thun-nam,áo thun
+B,RB20,tiki_273231971,1,áo,2,san_tmdt,2,"{""MAU"": [""xanh đen""], ""PHONG_CACH"": [""casual""]}",ao-vest-ao-khoac-nam,áo khoác
+B,RB21,aristino_1068915848,1,áo,3,noi_dia,3,"{""CHAT_LIEU"": [""polyester"", ""spandex""], ""KIEU_DANG"": [""slim fit""], ""PHONG_CACH"": [""thể thao""]}",ao-polo,áo polo
+B,RB22,johnhenry_1071759810,1,áo,3,noi_dia,3,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""polyester""], ""KIEU_DANG"": [""slim fit""]}",ao-so-mi,áo sơ mi
+B,RB23,lazada_13496042987,1,áo,3,san_tmdt,3,"{""MAU"": [""khaki-r1054h"", ""rượu vang đỏ-r1054"", ""trắng-r1054h"", ""xanh đậm-r1054"", ""xám-r1054h"", ""đen-r1054""], ""CHAT_LIEU"": [""cotton""], ""PHONG_CACH"": [""casual""]}",Áo phông & Áo ba lỗ,áo thun
+B,RB24,tiki_178316423,1,áo,3,san_tmdt,3,"{""MAU"": [""màu da giấu nút"", ""đỏ""], ""CHAT_LIEU"": [""lụa""], ""KIEU_DANG"": [""oversize""]}",ao-so-mi-nam,áo sơ mi
+B,RB25,tiki_197675716,1,áo,3,san_tmdt,3,"{""MAU"": [""đen""], ""CHAT_LIEU"": [""cotton"", ""spandex""], ""KIEU_DANG"": [""regular fit""]}",ao-so-mi-nam,áo sơ mi

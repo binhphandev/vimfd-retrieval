@@ -1,0 +1,201 @@
+﻿query_id,category,n_attrs,kept,partial,mistranslated,lost,unchecked,problems,head_noun,head_status,untranslated_vi,mt_loss_flag,query_vi,query_en
+Q001,quần,2,0,0,0,1,1,màu=nâu:lost,quần lót,lost,0,1,quần lót nam polyamide ôm vừa,polyamide men's tights
+Q002,quần,2,2,0,0,0,0,,quần short,kept,0,0,quần short màu xám vải bò,grey shorts jeans fabric cow
+Q003,phụ kiện,1,1,0,0,0,0,,ví,kept,0,0,ví nam da PU màu đen,black pu leather men wallet
+Q004,áo,4,2,0,0,1,1,màu=xanh lá:lost,áo thun,kept,0,1,áo thun polyester dáng rộng phong cách năng động,Polyester T-shirt Wide Sleeve Dynamic Style
+Q005,áo,1,1,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi chất liệu bamboo,bamboo material shirt
+Q006,phụ kiện,2,2,0,0,0,0,,dép,kept,0,0,dép kẹp da bò màu đen,black cowhide flip - flops
+Q007,áo,3,1,1,0,1,0,màu=xanh tím than:partial; kiểu dáng=slim fit:lost,áo polo,kept,0,1,áo polo xanh tím than ôm sát thể thao,"Blue, purple, sports - hugging polo shirts."
+Q008,áo,1,1,0,0,0,0,,áo hoodie,kept,0,0,áo hoodie màu đen,black hoodie
+Q009,áo,3,1,0,0,0,2,,áo sơ mi,kept,0,0,áo sơ mi denim xanh nhạt dáng ôm,Light blue denim shirt with a hug
+Q010,quần,1,1,0,0,0,0,,quần jean,kept,0,0,quần jeans cotton,cotton jeans
+Q011,áo,1,1,0,0,0,0,,áo polo,kept,0,0,áo polo cotton màu trắng,white cotton polo shirt
+Q012,áo,4,2,0,0,1,1,màu=đen:lost,blazer,kept,0,1,blazer nam linen dáng rộng phong cách thanh lịch,Blazer men linen wide shape elegant style
+Q013,phụ kiện,2,1,0,0,0,1,,nón,kept,0,0,nón lưỡi trai xanh đen phong cách thể thao,sports style blue black baseball cap
+Q014,phụ kiện,2,1,0,0,1,0,màu=đen:lost,giày,kept,0,1,giày da PU mũi nhọn,pu leather pointed shoes
+Q015,áo,1,1,0,0,0,0,,áo khoác,kept,0,0,áo khoác da phong cách thể thao,sport style leather jacket
+Q016,quần,2,2,0,0,0,0,,quần dài,kept,0,0,quần dài polyester màu xám đậm,dark grey polyester long pants
+Q017,quần,2,2,0,0,0,0,,quần jean,kept,0,0,quần jeans cotton dáng ôm,Cotton tight jeans
+Q018,phụ kiện,1,0,0,0,0,1,,ví,kept,0,0,ví nam da PU màu cà phê,men's purse pu leather coffee color
+Q019,quần,1,1,0,0,0,0,,quần short,kept,0,0,quần short polyester,polyester shorts
+Q020,áo,2,2,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi cotton phong cách công sở,cotton office style shirts
+Q021,áo,2,1,0,0,0,1,,áo khoác,kept,0,0,áo khoác phao polyester màu rêu,moss color polyester life jacket
+Q022,quần,3,2,0,0,0,1,,quần short,kept,0,0,quần short cotton nâu dáng trên gối,Brown cotton shorts shaped on pillow
+Q023,áo,2,1,0,0,0,1,,áo ba lỗ,lost,0,1,áo ba lỗ màu xám chất co giãn,grey three - hole shirt elastic
+Q024,phụ kiện,1,1,0,0,0,0,,thắt lưng,kept,0,0,thắt lưng da PU màu đen,black pu leather belt
+Q025,quần,2,1,0,0,1,0,kiểu dáng=slim fit:lost,quần jean,kept,0,1,quần jeans đen dáng ôm,"Black, hugging jeans."
+Q026,quần,2,0,0,0,0,2,,quần,kept,0,0,quần nam vải lyocell dáng thẳng,Men's Straight Lyocell Fabric Pants
+Q027,quần,2,2,0,0,0,0,,quần jean,kept,0,0,quần jean denim màu xám,grey denim jeans
+Q028,quần,2,1,0,0,0,1,,quần short,kept,0,0,quần đùi thể thao poly màu đen,black poly sports shorts
+Q029,phụ kiện,1,1,0,0,0,0,,túi,kept,0,0,túi đeo chéo da bò màu đen,black cowhide crossbody bag
+Q030,áo,3,3,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi cotton trắng phong cách tối giản,white cotton shirt minimalist style
+Q031,áo,4,3,0,0,1,0,kiểu dáng=relax:lost,áo sơ mi,kept,0,1,áo sơ mi nhung tăm nâu dáng rộng phong cách trẻ trung,"Broad brown corduroy shirt, youthful style."
+Q032,quần,2,1,0,0,0,1,,quần short,kept,0,0,quần short thun co giãn màu đen,black elastic spandex shorts
+Q033,phụ kiện,2,2,0,0,0,0,,ví,kept,0,0,ví nam da bò màu đen,black cowhide men's wallet
+Q034,phụ kiện,2,2,0,0,0,0,,thắt lưng,kept,0,0,thắt lưng da bò màu nâu,brown cowhide belt
+Q035,áo,1,1,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi sợi tre,bamboo fiber shirt
+Q036,quần,2,2,0,0,0,0,,quần short,kept,0,0,quần short denim màu xám,grey denim shorts
+Q037,phụ kiện,1,1,0,0,0,0,,ba lô,kept,0,0,balo du lịch màu đen,black travel backpack
+Q038,phụ kiện,2,1,0,0,0,1,,cà vạt,kept,0,0,cà vạt polyester màu navy,polyester navy color tie
+Q039,phụ kiện,1,0,1,0,0,0,màu=xanh tím than:partial,túi,kept,0,0,túi tote da xanh tím than,blue purple charcoal leather tote bag
+Q040,áo,3,3,0,0,0,0,,áo polo,kept,0,0,áo polo polyester màu nâu dáng tối giản,Brown polyester polo shirt minimalist design
+Q041,áo,3,2,0,1,0,0,chất liệu=vải dù:mistranslated,áo khoác,kept,0,1,áo khoác dù màu đen phong cách năng động,black umbrella jacket dynamic style
+Q042,quần,3,1,0,0,1,1,màu=xám đậm:lost,quần dài,kept,0,1,quần thể thao lót nỉ dáng ống đứng phong cách thể thao,sports pants lining felt vertical sleeve sports style
+Q043,áo,2,2,0,0,0,0,,áo polo,kept,0,0,áo polo màu đen phong cách trẻ trung,youthful style black polo shirt
+Q044,áo,3,1,0,0,0,2,,áo sơ mi,kept,0,0,áo sơ mi màu cà phê vải gân phong cách cổ điển,coffee color shirt ribbed fabric classic style
+Q045,quần,2,1,0,0,0,1,,quần lót,kept,0,0,quần lót nam polyamide màu trắng,white polyamide men's panties
+Q046,áo,1,1,0,0,0,0,,áo khoác,kept,0,0,áo khoác polyester màu đen,black polyester jacket
+Q047,phụ kiện,2,2,0,0,0,0,,ví,kept,0,0,ví nam màu đen da PU,black men's pu leather wallet
+Q048,phụ kiện,2,2,0,0,0,0,,,na,0,0,dây lưng da bò màu nâu,brown cowhide belt
+Q049,áo,3,3,0,0,0,0,,áo thun,kept,0,0,áo thun cotton phong cách đường phố màu xám,grey street style cotton t-shirt
+Q050,áo,2,1,0,0,0,1,,áo khoác,kept,0,0,áo khoác gió màu xanh dương dáng rộng,Blue windbreaker jacket with a wide fit.
+Q051,phụ kiện,1,1,0,0,0,0,,thắt lưng,kept,0,0,thắt lưng đàn hồi màu xanh,blue elastic belt
+Q052,quần,2,1,0,0,0,1,,quần,kept,0,0,quần nam vải lanh dáng rộng,Men's pants in loose linen
+Q053,áo,4,1,0,0,1,2,kiểu dáng=regular fit:lost,áo thun,kept,0,1,áo thun nylon dáng suông phong cách nam tính,"Nylon T - shirt, casual, masculine style."
+Q054,phụ kiện,2,1,0,0,0,1,,ví,kept,0,0,ví nam da thật dáng dọc,Vertical Real Leather Mens Wallets
+Q055,áo,4,1,0,0,1,2,màu=trắng:lost,áo sơ mi,kept,0,1,áo sơ mi vải gai dầu dáng rộng phong cách trẻ trung,Wide hemp fabric shirt youthful style
+Q056,áo,1,0,0,0,1,0,kiểu dáng=slim fit:lost,áo sơ mi,kept,0,1,áo sơ mi dáng ôm vừa,Medium - fit shirts
+Q057,phụ kiện,2,1,0,1,0,0,chất liệu=vải dù:mistranslated,túi,kept,0,1,túi đeo bụng vải dù phong cách thể thao,sport style canvas umbrella belly bag
+Q058,áo,2,2,0,0,0,0,,áo vest/len,kept,0,0,áo len acrylic màu đỏ,red acrylic sweater
+Q059,quần,4,2,0,0,1,1,màu=xám:lost,quần kaki,kept,0,1,quần khaki cotton dáng ôm phong cách cổ điển,Classic style hugging cotton khaki pants
+Q060,phụ kiện,2,1,0,0,0,1,,giày,kept,0,0,giày thể thao màu đen đế dày,black sport shoes thick soles
+Q061,quần,4,1,0,0,1,2,màu=xám:lost,quần,kept,0,1,quần thun lạnh dáng suông phong cách thể thao,Cool sweatpants athletic style
+Q062,áo,3,1,0,0,0,2,,áo polo,kept,0,0,áo polo thun cá sấu màu trắng phong cách smart casual,"White crocodile polo shirt, smart casual style"
+Q063,áo,4,4,0,0,0,0,,áo thun,kept,0,0,áo thun cotton dáng slim màu nâu phong cách basic,"Slim cotton t-shirt in brown, basic style"
+Q064,áo,3,2,0,0,0,1,,áo sơ mi,kept,0,0,áo sơ mi cotton trắng dáng suông,White cotton shirt with sleeves
+Q065,quần,2,0,0,0,0,2,,quần jean,kept,0,0,quần jeans dáng ống đứng phong cách thường ngày,"Vertical leg jeans, casual style."
+Q066,quần,3,1,0,0,1,1,màu=xám:lost,quần dài,kept,0,1,quần tây polyester dáng vừa ống đứng,Vertical leg polyester trousers
+Q067,quần,1,1,0,0,0,0,,quần short,kept,0,0,quần short cotton,cotton shorts
+Q068,quần,2,1,0,0,0,1,,quần kaki,kept,0,0,quần khaki cotton dáng ôm,Khaki cotton slim pants
+Q069,phụ kiện,1,1,0,0,0,0,,ví,kept,0,0,ví da thật dáng ngang,"Real leather wallet, horizontal."
+Q070,quần,3,1,0,0,2,0,màu=đen:lost; kiểu dáng=regular:lost,quần short,kept,0,1,quần short khaki dáng vừa phong cách năng động,Khaki shorts fit dynamic style
+Q071,áo,4,2,0,0,1,1,màu=xám:lost,blazer,kept,0,1,blazer polyester dáng ôm phong cách công sở,"Polyester blazer, business style hugging"
+Q072,phụ kiện,1,0,0,1,0,0,chất liệu=vải dù:mistranslated,túi,kept,0,1,túi đeo bụng vải dù,umbrella fabric belly bag
+Q073,phụ kiện,2,1,0,0,0,1,,ba lô,kept,0,0,balo da cừu màu đen phong cách đô thị,urban style black sheepskin backpack
+Q074,phụ kiện,1,1,0,0,0,0,,giày,kept,0,0,giày da PU màu đen,black pu leather shoes
+Q075,phụ kiện,2,2,0,0,0,0,,giày,kept,0,0,giày mule da bò màu đen,black cowhide mule shoes
+Q076,phụ kiện,1,1,0,0,0,0,,ví,kept,0,0,ví nam da thật,real leather men's wallet
+Q077,quần,4,2,0,0,1,1,màu=đen:lost,quần,kept,0,1,quần linen dáng rộng phong cách tối giản,"Loose, minimalist style linen pants."
+Q078,áo,1,0,0,0,0,1,,áo hoodie,kept,0,0,áo hoodie thun nỉ màu kem,cream color sweater hoodie
+Q079,quần,1,0,0,0,0,1,,quần lót,kept,0,0,quần lót nam màu vàng,yellow men's panties
+Q080,quần,1,1,0,0,0,0,,quần,kept,0,0,quần kaki màu be dáng vừa,Medium - sized beige khaki pants
+Q081,phụ kiện,2,2,0,0,0,0,,ví,kept,0,0,ví nam da PU màu xám,grey pu leather men's wallet
+Q082,quần,4,2,0,0,1,1,màu=xám:lost,quần jean,kept,0,1,quần jeans denim ống thẳng phong cách Hàn Quốc,straight tube denim jeans korean style
+Q083,quần,3,1,0,0,0,2,,quần,kept,0,0,quần bông dáng rộng phong cách thể thao,Sports - style loose fitting cotton pants
+Q084,phụ kiện,1,0,0,0,0,1,,cà vạt,kept,0,0,cà vạt silk màu đen,black silk tie
+Q085,phụ kiện,1,1,0,0,0,0,,túi,kept,0,0,túi xách caro trắng đen,Caro Handbags White Black
+Q086,áo,4,3,0,0,1,0,màu=đen:lost,áo polo,kept,0,1,áo polo cotton dáng slim phong cách thanh lịch,slim cotton polo shirt elegant style
+Q087,phụ kiện,2,1,1,0,0,0,màu=đỏ đô:partial,cà vạt,kept,0,0,cà vạt lụa màu đỏ đô,Big red silk tie.
+Q088,áo,1,1,0,0,0,0,,áo khoác,kept,0,0,áo khoác jean phong cách Hàn Quốc,Korean style jeans jacket
+Q089,áo,4,2,0,0,1,1,màu=trắng:lost,áo polo,kept,0,1,áo polo cotton dáng rộng phong cách trẻ trung,"Wide cotton polo shirt, youthful style"
+Q090,áo,1,1,0,0,0,0,,áo khoác,kept,0,0,áo khoác dù màu đen,black umbrella jacket
+Q091,phụ kiện,1,1,0,0,0,0,,dép,kept,0,0,dép da bò màu đen,black cowhide slippers
+Q092,áo,3,2,0,0,0,1,,áo thun,kept,0,0,áo thun màu xanh lá dáng rộng phong cách trẻ trung,"Green T-shirt, wide shape, youthful style."
+Q093,áo,3,3,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi cotton màu xanh phong cách công sở,blue cotton shirt office style
+Q094,quần,3,1,0,0,1,1,phong cách=năng động:lost,quần jogger,kept,0,1,quần jogger kaki màu rêu dáng năng động,khaki jogger pants moss color dynamism
+Q095,áo,2,2,0,0,0,0,,áo polo,kept,0,0,áo polo cotton đen dáng regular,Regular black cotton polo shirt
+Q096,áo,2,2,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi màu xanh phong cách công sở,blue shirt office style
+Q097,phụ kiện,1,1,0,0,0,0,,dép,kept,0,0,dép da màu đen,black leather slippers
+Q098,áo,4,3,0,0,1,0,màu=trắng:lost,áo sơ mi,kept,0,1,áo sơ mi polyester dáng slim phong cách basic,polyester slim shirt basic style
+Q099,áo,4,2,0,0,0,2,,áo sơ mi,kept,0,0,áo sơ mi cotton màu tím dáng ôm phong cách trẻ trung,purple cotton shirt slim fit youthful style
+Q100,quần,1,1,0,0,0,0,,quần short,kept,0,0,quần short denim,denim shorts
+Q101,áo,2,1,0,0,0,1,,áo khoác,kept,0,0,áo khoác nhung nâu dáng rộng,Brown velvet broad jacket
+Q102,áo,1,1,0,0,0,0,,blazer,kept,0,0,áo blazer polyester,Polyester Blazer
+Q103,áo,2,2,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi vải tre màu trắng,white color bamboo fabric shirt
+Q104,áo,2,0,0,0,0,2,,áo polo,kept,0,0,áo polo thun cá sấu màu rêu,Moss - colored crocodile polo shirt.
+Q105,áo,3,2,0,0,0,1,,blazer,kept,0,0,blazer linen dáng ôm phong cách công sở,"Blazer linen, business style hug."
+Q106,áo,1,1,0,0,0,0,,áo khoác,kept,0,0,áo khoác bóng chày phong cách đường phố,street style baseball jacket
+Q107,phụ kiện,2,2,0,0,0,0,,cà vạt,kept,0,0,cà vạt polyester màu xám,polyester grey tie
+Q108,áo,1,1,0,0,0,0,,áo polo,kept,0,0,áo polo cotton cá sấu,Crocodile Cotton Polo Shirt
+Q109,phụ kiện,2,2,0,0,0,0,,ba lô,kept,0,0,ba lô màu đen phong cách tối giản,black backpack minimalist style
+Q110,phụ kiện,1,0,0,0,0,1,,cà vạt,kept,0,0,cà vạt lụa tơ tằm,"Silk tie, silk..."
+Q111,quần,3,2,0,0,0,1,,quần,kept,0,0,quần cotton màu đen dáng rộng,Black cotton pants in a loose fit
+Q112,áo,2,1,0,0,1,0,màu=đen:lost,,na,0,1,áo ghi lê polyester,polyester waistcoat
+Q113,quần,3,2,0,0,1,0,kiểu dáng=slim:lost,quần jean,kept,0,1,quần bò xanh đậm dáng ôm chất denim,Dark blue jeans with a denim fit.
+Q114,quần,2,2,0,0,0,0,,quần jean,kept,0,0,quần jean đen dáng slim,slim black jeans
+Q115,phụ kiện,1,0,0,1,0,0,chất liệu=vải dù:mistranslated,túi,kept,0,1,túi đeo chéo vải dù,umbrella fabric crossbody bag
+Q116,áo,3,3,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi cotton đỏ kẻ phong cách trẻ trung,red cotton plaid shirt youthful style
+Q117,áo,1,1,0,0,0,0,,áo khoác,kept,0,0,áo khoác nylon xanh quân đội,blue nylon army jacket
+Q118,quần,3,2,0,0,0,1,,quần,kept,0,0,quần nỉ màu đen dáng ống rộng phong cách thường ngày,"Black sweatpants with wide legs, casual style"
+Q119,áo,1,0,0,0,0,1,,,na,0,0,hoodie nỉ bông màu xám,gray cotton felt hoodie
+Q120,áo,3,2,0,0,0,1,,áo bomber,kept,0,0,áo bomber da dáng rộng phong cách Hàn Quốc,Leather bomber shirt wide shape Korean style
+Q121,áo,2,1,0,0,1,0,kiểu dáng=slim fit:lost,áo sơ mi,kept,0,1,áo sơ mi bamboo dáng ôm,huggable bamboo shirt
+Q122,phụ kiện,2,2,0,0,0,0,,nón,kept,0,0,nón len acrylic màu đen,black acrylic woolen hat
+Q123,phụ kiện,1,1,0,0,0,0,,túi,kept,0,0,túi đeo chéo da bò,cowhide crossbody bag
+Q124,áo,1,1,0,0,0,0,,áo thun,kept,0,0,áo thun nam màu xanh dương,Blue men's t-shirt
+Q125,áo,2,2,0,0,0,0,,blazer,kept,0,0,blazer linen màu trắng,Blazer linen white
+Q126,quần,1,1,0,0,0,0,,quần,kept,0,0,quần kaki màu đen,black khaki pants
+Q127,áo,1,1,0,0,0,0,,áo thun,kept,0,0,áo thun cotton màu đỏ,red cotton t-shirt
+Q128,phụ kiện,2,1,0,0,1,0,màu=đen:lost,giày,kept,0,1,giày sneaker da PU,pu leather sneaker shoes
+Q129,áo,1,0,0,0,0,1,,áo polo,kept,0,0,áo polo vải cool poly,Polo Shirt Cool Poly Fabric
+Q130,quần,2,2,0,0,0,0,,quần short,kept,0,0,quần short denim màu xanh,blue denim shorts
+Q131,phụ kiện,1,1,0,0,0,0,,túi,kept,0,0,túi đeo hông nylon màu đen,black nylon hip bag
+Q132,quần,2,1,0,0,0,1,,quần short,kept,0,0,quần short cotton dáng trên gối,Cotton shorts on pillows
+Q133,quần,1,0,0,0,0,1,,quần lót,kept,0,0,quần lót cotton lụa,cotton silk panties
+Q134,áo,3,1,0,0,0,2,,blazer,kept,0,0,blazer polyester dáng ôm phong cách lịch lãm,Polyester blazer embraces the elegant style
+Q135,áo,3,3,0,0,0,0,,blazer,kept,0,0,blazer wool màu xanh navy dáng slim,Blazer Wool Blue Navy Slim Shape
+Q136,phụ kiện,2,1,1,0,0,0,màu=xanh tím than:partial,cà vạt,kept,0,0,cà vạt polyester màu xanh tím than,polyester blue purple charcoal tie
+Q137,quần,3,3,0,0,0,0,,quần,kept,0,0,quần nỉ màu đen ống rộng phong cách thể thao,black felt pants wide tube sports style
+Q138,quần,1,1,0,0,0,0,,quần short,kept,0,0,quần short cotton trẻ trung,youth cotton shorts
+Q139,quần,2,2,0,0,0,0,,quần short,kept,0,0,quần short denim phong cách đường phố,street style denim shorts
+Q140,quần,3,3,0,0,0,0,,quần short,kept,0,0,quần short jean đen dáng slim chất co giãn,slim black jeans shorts stretch material
+Q141,quần,3,2,0,0,0,1,,quần dài,kept,0,0,quần tây polyester ống thẳng phong cách công sở,polyester trousers straight tube office style
+Q142,áo,1,0,0,0,0,1,,áo ba lỗ,kept,0,0,áo ba lỗ dáng suông,Three - hole tank top.
+Q143,quần,1,1,0,0,0,0,,quần short,kept,0,0,quần short jean denim,denim jeans shorts
+Q144,phụ kiện,2,2,0,0,0,0,,thắt lưng,kept,0,0,thắt lưng da bò màu đen,black cowhide belt
+Q145,quần,2,2,0,0,0,0,,quần short,kept,0,0,quần short cotton màu trắng,white cotton shorts
+Q146,quần,3,3,0,0,0,0,,quần short,kept,0,0,quần short denim màu xanh phong cách cổ điển,classic style blue denim shorts
+Q147,quần,2,0,0,0,0,2,,quần lót,kept,0,0,quần lót modal co giãn,modal stretch panties
+Q148,phụ kiện,1,1,0,0,0,0,,ba lô,kept,0,0,ba lô canvas phong cách trẻ trung,youthful style canvas backpack
+Q149,áo,4,3,0,0,1,0,kiểu dáng=regular:lost,áo thun,kept,0,1,áo thun cotton xanh đậm dáng vừa phong cách năng động,"Dark blue cotton t-shirt, fit, dynamic style"
+Q150,áo,2,2,0,0,0,0,,,na,0,0,áo giữ nhiệt nỉ màu xám dáng ôm,"grey felt heat-resistant shirt, hugging shape"
+Q151,áo,1,1,0,0,0,0,,áo polo,kept,0,0,áo polo cotton,Cotton Polo Shirts
+Q152,phụ kiện,2,2,0,0,0,0,,giày,kept,0,0,giày lười da bò phong cách công sở,cowhide loafers office style
+Q153,áo,4,2,0,0,1,1,màu=trắng:lost,áo khoác,kept,0,1,áo khoác polyester dáng rộng phong cách thể thao,sports style wide-fitting polyester jacket
+Q154,phụ kiện,1,1,0,0,0,0,,túi,kept,0,0,túi đeo hông màu đen,black hip bag
+Q155,áo,3,2,0,0,1,0,màu=đen:lost,áo ba lỗ,lost,0,1,áo ba lỗ cotton phong cách thể thao,sports style cotton three hole shirt
+Q156,phụ kiện,2,1,0,0,0,1,,túi,kept,0,0,túi đeo chéo da PU,pu leather crossbody bag
+Q157,phụ kiện,1,1,0,0,0,0,,dép,kept,0,0,dép da bò,cowhide slippers
+Q158,áo,4,1,0,0,1,2,kiểu dáng=regular:lost,áo khoác,kept,0,1,áo khoác polyester xanh xám dáng vừa phong cách thường ngày,polyester blue grey jacket fit casual style
+Q159,phụ kiện,2,2,0,0,0,0,,thắt lưng,kept,0,0,thắt lưng nylon màu đen,black nylon belt
+Q160,áo,2,2,0,0,0,0,,,na,0,0,hoodie nỉ màu đen,black felt hoodie
+Q161,áo,3,2,0,0,0,1,,áo polo,kept,0,0,áo polo cotton phong cách tối giản,Minimalist style cotton polo shirt
+Q162,phụ kiện,2,2,0,0,0,0,,thắt lưng,kept,0,0,thắt lưng màu nâu da bò,cowhide brown belt
+Q163,quần,3,2,0,0,0,1,,quần jean,kept,0,0,quần jeans cotton dáng rộng phong cách năng động,Cotton wide-fitting jeans Dynamic style
+Q164,quần,4,3,0,0,0,1,,quần short,kept,0,0,quần short jean màu xám dáng ôm phong cách đường phố,grey jeans shorts hug street style
+Q165,áo,2,1,0,0,0,1,,áo khoác,kept,0,0,áo khoác nhung màu đen dáng rộng,black velvet jacket wide shape
+Q166,phụ kiện,3,2,0,0,0,1,,ba lô,kept,0,0,ba lô da bò màu đen phong cách du lịch,travel style black cowhide backpack
+Q167,quần,2,1,0,0,0,1,,quần short,kept,0,0,quần short kaki màu đen dáng ôm,black khaki shorts with a hug
+Q168,áo,3,0,0,0,1,2,màu=đỏ:lost,áo khoác,kept,0,1,áo khoác bóng chày phong cách retro,retro style baseball jacket
+Q169,phụ kiện,1,1,0,0,0,0,,cà vạt,kept,0,0,cà vạt polyester,polyester tie
+Q170,phụ kiện,2,1,0,0,0,1,,túi,kept,0,0,túi đeo chéo nylon phong cách du lịch,travel style nylon crossbody bag
+Q171,quần,4,2,0,0,1,1,màu=đen:lost,quần lót,kept,0,1,quần boxer polyester dáng ôm phong cách thể thao,Polyester boxer shorts sport style hugging
+Q172,phụ kiện,1,1,0,0,0,0,,thắt lưng,kept,0,0,đầu khóa thắt lưng kim loại màu đen,black metal belt buckle head
+Q173,quần,3,1,0,0,0,2,,quần lót,kept,0,0,quần boxer polyamide màu đen dáng ôm,black polyamide boxer pants slim fit
+Q174,quần,2,2,0,0,0,0,,quần jean,kept,0,0,quần bò màu xám phong cách năng động ,gray jeans dynamic style
+Q175,áo,4,1,0,0,1,2,màu=đen:lost,,na,0,1,áo nỉ polyester dáng rộng phong cách thường ngày,"Polyester sweatshirt wide shape, casual style"
+Q176,áo,3,2,0,0,0,1,,áo khoác,kept,0,0,áo khoác da lộn màu xám dáng rộng,Wide - waisted grey suede jacket
+Q177,áo,3,2,0,0,0,1,,áo khoác,kept,0,0,áo khoác dù màu xám dáng rộng phong cách Hàn Quốc,grey umbrella jacket wide shape Korean style
+Q178,quần,3,1,0,0,0,2,,quần lót,kept,0,0,quần boxer polyamide màu xám dáng ôm,grey polyamide boxer pants slim fit
+Q179,phụ kiện,2,1,0,0,0,1,,túi,kept,0,0,túi đeo chéo polyester dáng đứng,vertical polyester crossbody bag
+Q180,quần,1,1,0,0,0,0,,quần short,kept,0,0,quần short jean denim màu xanh,blue denim jeans shorts
+Q181,áo,1,1,0,0,0,0,,áo sơ mi,kept,0,0,áo sơ mi bamboo màu trắng,white bamboo shirt
+Q182,quần,2,1,0,0,1,0,kiểu dáng=slim fit:lost,quần,lost,0,1,quần kaki cotton dáng ôm,"Khaki, cotton tights."
+Q183,phụ kiện,1,1,0,0,0,0,,giày,kept,0,0,giày da phong cách công sở,office style leather shoes
+Q184,áo,1,0,0,0,0,1,,áo polo,kept,0,0,áo polo vải da cá,Polo shirt fish skin fabric
+Q185,phụ kiện,2,2,0,0,0,0,,dép,kept,0,0,dép da bò phong cách tối giản,Minimalist style cowhide sandals
+Q186,áo,1,0,1,0,0,0,màu=xanh tím than:partial,,na,0,0,bộ suit màu xanh tím than phong cách lịch lãm,"Blue, purple, charcoal, elegant."
+Q187,áo,4,2,0,0,2,0,màu=xám:lost; kiểu dáng=regular:lost,áo sơ mi,kept,0,1,áo sơ mi cotton dáng vừa phong cách công sở,Medium cotton shirt office style
+Q188,quần,1,1,0,0,0,0,,quần,kept,0,0,quần kaki cotton màu đen,black cotton khaki pants
+Q189,phụ kiện,1,1,0,0,0,0,,ví,kept,0,0,ví nam da bò,cowhide men's wallet
+Q190,quần,1,1,0,0,0,0,,quần jean,kept,0,0,quần jeans cotton dáng slim,slim cotton jeans
+Q191,phụ kiện,2,1,0,0,0,1,,túi,kept,0,0,túi đeo chéo da PU màu cà phê,coffee color pu leather crossbody bag
+Q192,áo,4,3,0,0,0,1,,áo sơ mi,kept,0,0,áo sơ mi lụa màu trắng dáng rộng phong cách Hàn Quốc,white silk shirt wide shape Korean style
+Q193,phụ kiện,1,1,0,0,0,0,,thắt lưng,kept,0,0,thắt lưng da bò,cowhide belt
+Q194,phụ kiện,1,1,0,0,0,0,,túi,kept,0,0,túi tote màu đen phong cách hiện đại,modern style black tote bag
+Q195,quần,2,1,0,0,0,1,,quần,kept,0,0,quần chino màu đen dáng suông phong cách thường ngày,"Black chino pants, casual style."
+Q196,phụ kiện,2,2,0,0,0,0,,ví,kept,0,0,ví dài da PU màu đen,black pu leather long wallet
+Q197,quần,3,0,0,0,1,2,màu=đen:lost,quần lót,kept,0,1,quần lót polyamide dáng ôm,polyamide slim panties
+Q198,phụ kiện,2,2,0,0,0,0,,ví,kept,0,0,ví da màu đen dáng ngang,Horizontal black leather wallet
+Q199,áo,2,2,0,0,0,0,,áo khoác,kept,0,0,áo khoác màu đen phong cách công sở,black office style jacket
+Q200,áo,4,3,0,0,1,0,màu=trắng:lost,áo khoác,kept,0,1,áo khoác polyester dáng regular phong cách thanh lịch,Polyester Regular Jacket Elegant Style

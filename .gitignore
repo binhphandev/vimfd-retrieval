@@ -132,8 +132,8 @@ dmypy.json
 
 # Project-specific
 config.py
-data/
-models/
+data/**/images/
+#models/
 *.pkl
 *.pth
 *.pt
@@ -143,3 +143,7 @@ models/
 Thumbs.db
 .DS_Store
 *.tmp
+
+
+checkpoints/cross_encoder_best/model.safetensors
+checkpoints/cross_encoder_best_smoke/model.safetensors

@@ -1,0 +1,953 @@
+{
+  "checks": [
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "Field bắt buộc đầy đủ",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "Category ∈ {áo, quần, phụ kiện}",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "Id không trùng",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "local_path không trùng",
+      "value": 0,
+      "status": "PASS",
+      "note": "2 ảnh trỏ vào cùng một file"
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "Metadata ảnh hợp lệ (url, local_path images/*.jpg|png)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "position ảnh liên tục từ 1",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "URL ảnh không lặp trong sản phẩm",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "text_group = md5(text) (khoá chống rò rỉ đáng tin)",
+      "value": 0,
+      "status": "PASS",
+      "note": "text_group lệch thì build_splits gom nhóm sai"
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "Shop không rỗng (khoá gom anh em)",
+      "value": "0.0%",
+      "status": "PASS",
+      "note": "shop rỗng làm nhóm anh em gộp qua nhiều shop"
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "split.json khớp với 3 file jsonl",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "1. HỢP ĐỒNG DỮ LIỆU (schema common.py / build_splits.py cam kết)",
+      "name": "group_id trong split.json là id nhóm thật",
+      "value": "ok",
+      "status": "PASS",
+      "note": "không truy ngược được nhóm anh em; sửa: group_id = row_to_gid[id]"
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Tỉ lệ split ≈ 80/10/10",
+      "value": "0.03% lệch tối đa",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Mỗi (nguồn, category) chia ≈ 80/10/10",
+      "value": "0.2% lệch tối đa",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Mỗi (nguồn, category) ≥20 sp trong val/test",
+      "value": 0,
+      "status": "PASS",
+      "note": "metric theo nhóm sẽ nhiễu nếu nhóm quá nhỏ"
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Không rò rỉ id (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Không rò rỉ id (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Không rò rỉ text_group (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Không rò rỉ text_group (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Không rò rỉ URL ảnh (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Không rò rỉ URL ảnh (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Không rò rỉ anh em (nguồn|shop|tên bỏ SKU) (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Không rò rỉ anh em (nguồn|shop|tên bỏ SKU) (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Tên trùng split trước (val)",
+      "value": "2.3%",
+      "status": "PASS",
+      "note": "cùng tên có thể là cùng mẫu bán ở shop khác"
+    },
+    {
+      "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
+      "name": "Tên trùng split trước (test)",
+      "value": "2.8%",
+      "status": "PASS",
+      "note": "cùng tên có thể là cùng mẫu bán ở shop khác"
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh có file (train)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh đọc được (train)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Đuôi file khớp định dạng thật (.jpg=JPEG, .png=PNG) (train)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh đúng 224×224 (train)",
+      "value": 0,
+      "status": "PASS",
+      "note": "to_square luôn xuất đúng kích thước"
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh RGB (train)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh trắng/đồng màu (train)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Sản phẩm quá nhỏ trong khung (train)",
+      "value": "0.0%",
+      "status": "PASS",
+      "note": "vùng không-trắng < 10% khung ảnh"
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh có file (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh đọc được (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Đuôi file khớp định dạng thật (.jpg=JPEG, .png=PNG) (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh đúng 224×224 (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": "to_square luôn xuất đúng kích thước"
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh RGB (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh trắng/đồng màu (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Sản phẩm quá nhỏ trong khung (val)",
+      "value": "0.3%",
+      "status": "PASS",
+      "note": "vùng không-trắng < 10% khung ảnh"
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh có file (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh đọc được (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Đuôi file khớp định dạng thật (.jpg=JPEG, .png=PNG) (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh đúng 224×224 (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": "to_square luôn xuất đúng kích thước"
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh RGB (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Ảnh trắng/đồng màu (test)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "3. ẢNH (đầu vào nhánh ảnh)",
+      "name": "Sản phẩm quá nhỏ trong khung (test)",
+      "value": "0.0%",
+      "status": "PASS",
+      "note": "vùng không-trắng < 10% khung ảnh"
+    },
+    {
+      "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
+      "name": "Độ phủ pHash",
+      "value": "100.0%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
+      "name": "Ảnh gần trùng (≤4 bit) val → train",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "R@k cao ảo vì model đã thấy ảnh này lúc train"
+    },
+    {
+      "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
+      "name": "Ảnh gần trùng (≤4 bit) test → train+val",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "R@k cao ảo vì model đã thấy ảnh này lúc train"
+    },
+    {
+      "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
+      "name": "Ảnh trùng hệt sản phẩm khác cùng split (val)",
+      "value": "20.55%",
+      "status": "WARN",
+      "note": "query ảnh có 2 đáp án; train: 2 sản phẩm cùng ảnh nhưng text khác nhau"
+    },
+    {
+      "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
+      "name": "Text trùng hệt sản phẩm khác cùng split (val)",
+      "value": "1.10%",
+      "status": "PASS",
+      "note": "query text có nhiều đáp án đúng"
+    },
+    {
+      "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
+      "name": "Ảnh trùng hệt sản phẩm khác cùng split (test)",
+      "value": "16.15%",
+      "status": "WARN",
+      "note": "query ảnh có 2 đáp án; train: 2 sản phẩm cùng ảnh nhưng text khác nhau"
+    },
+    {
+      "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
+      "name": "Text trùng hệt sản phẩm khác cùng split (test)",
+      "value": "0.83%",
+      "status": "PASS",
+      "note": "query text có nhiều đáp án đúng"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Text bị cắt ở 256 token (train)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Text bị cắt ở 256 token (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Text bị cắt ở 256 token (test)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text bắt đầu bằng tên (train)",
+      "value": 0,
+      "status": "PASS",
+      "note": "build_text luôn đặt tên đầu tiên"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg là chữ thường (train)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg khớp text, chỉ khác dấu cách/'_'/vị trí dấu (train)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "text_seg lệch text = tách từ sai hoặc dữ liệu cũ"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg có từ ghép '_' khi text ≥8 từ (train)",
+      "value": "0.82%",
+      "status": "PASS",
+      "note": "nhiều bản ghi không có '_' = tách từ không chạy"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text bắt đầu bằng tên (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": "build_text luôn đặt tên đầu tiên"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg là chữ thường (val)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg khớp text, chỉ khác dấu cách/'_'/vị trí dấu (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "text_seg lệch text = tách từ sai hoặc dữ liệu cũ"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg có từ ghép '_' khi text ≥8 từ (val)",
+      "value": "0.83%",
+      "status": "PASS",
+      "note": "nhiều bản ghi không có '_' = tách từ không chạy"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text bắt đầu bằng tên (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": "build_text luôn đặt tên đầu tiên"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg là chữ thường (test)",
+      "value": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg khớp text, chỉ khác dấu cách/'_'/vị trí dấu (test)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "text_seg lệch text = tách từ sai hoặc dữ liệu cũ"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "text_seg có từ ghép '_' khi text ≥8 từ (test)",
+      "value": "1.17%",
+      "status": "PASS",
+      "note": "nhiều bản ghi không có '_' = tách từ không chạy"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'HTML' (train)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'HTML' (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'HTML' (test)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'URL' (train)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'URL' (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'URL' (test)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'SĐT' (train)",
+      "value": "0.16%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'SĐT' (val)",
+      "value": "0.28%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'SĐT' (test)",
+      "value": "0.21%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'emoji' (train)",
+      "value": "0.03%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'emoji' (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'emoji' (test)",
+      "value": "0.07%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'ký tự ngoại ngữ' (train)",
+      "value": "0.23%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'ký tự ngoại ngữ' (val)",
+      "value": "0.07%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'ký tự ngoại ngữ' (test)",
+      "value": "0.07%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'quảng cáo/liên hệ' (train)",
+      "value": "0.05%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'quảng cáo/liên hệ' (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'quảng cáo/liên hệ' (test)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'hướng dẫn giặt/ủi' (train)",
+      "value": "3.15%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'hướng dẫn giặt/ủi' (val)",
+      "value": "2.07%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'hướng dẫn giặt/ủi' (test)",
+      "value": "2.28%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'cỡ/cân nặng/bảng size' (train)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'cỡ/cân nặng/bảng size' (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'cỡ/cân nặng/bảng size' (test)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'mã sản phẩm trong mô tả' (train)",
+      "value": "2.75%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'mã sản phẩm trong mô tả' (val)",
+      "value": "1.79%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Rác 'mã sản phẩm trong mô tả' (test)",
+      "value": "1.93%",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Text chỉ có tên + màu (không mô tả)",
+      "value": "22.8%",
+      "status": "PASS",
+      "note": "text nghèo thông tin: model chỉ học từ tên; xem bảng theo nguồn"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Có field colors nhưng text không có màu",
+      "value": "7.9%",
+      "status": "PASS",
+      "note": "giá trị màu không chuẩn hoá được (vd 'Ngẫu nhiên'); mất tín hiệu phân biệt anh em"
+    },
+    {
+      "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
+      "name": "Sản phẩm train chứa câu boilerplate",
+      "value": "0.0%",
+      "status": "PASS",
+      "note": "câu lặp ở nhiều sản phẩm không giúp phân biệt; cân nhắc thêm vào filter trong common.py"
+    },
+    {
+      "section": "6. NHÃN VÀ CẶP (ảnh, text)",
+      "name": "Category lệch so với type (train)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "type chiếm ≥90% một category nhưng sản phẩm này khác"
+    },
+    {
+      "section": "6. NHÃN VÀ CẶP (ảnh, text)",
+      "name": "Category nghi sai theo tên (train)",
+      "value": "0.35%",
+      "status": "PASS",
+      "note": "heuristic từ khoá, cần soát mắt (validation_flags.csv)"
+    },
+    {
+      "section": "6. NHÃN VÀ CẶP (ảnh, text)",
+      "name": "Category lệch so với type (val)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "type chiếm ≥90% một category nhưng sản phẩm này khác"
+    },
+    {
+      "section": "6. NHÃN VÀ CẶP (ảnh, text)",
+      "name": "Category nghi sai theo tên (val)",
+      "value": "0.48%",
+      "status": "PASS",
+      "note": "heuristic từ khoá, cần soát mắt (validation_flags.csv)"
+    },
+    {
+      "section": "6. NHÃN VÀ CẶP (ảnh, text)",
+      "name": "Category lệch so với type (test)",
+      "value": "0.00%",
+      "status": "PASS",
+      "note": "type chiếm ≥90% một category nhưng sản phẩm này khác"
+    },
+    {
+      "section": "6. NHÃN VÀ CẶP (ảnh, text)",
+      "name": "Category nghi sai theo tên (test)",
+      "value": "0.48%",
+      "status": "PASS",
+      "note": "heuristic từ khoá, cần soát mắt (validation_flags.csv)"
+    },
+    {
+      "section": "6. NHÃN VÀ CẶP (ảnh, text)",
+      "name": "Ảnh train thuộc sản phẩm >10 ảnh",
+      "value": "20.5%",
+      "status": "PASS",
+      "note": "sản phẩm nhiều ảnh chiếm nhiều cặp positive; nên lấy mẫu theo sản phẩm hoặc giới hạn số ảnh mỗi epoch"
+    },
+    {
+      "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
+      "name": "Sản phẩm train có negative sai trong batch 64",
+      "value": "1.4%",
+      "status": "PASS",
+      "note": "dùng sampler/mask theo cụm anh em để tránh phạt oan"
+    },
+    {
+      "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
+      "name": "Số query ảnh→ảnh đánh giá được (val)",
+      "value": 806,
+      "status": "PASS",
+      "note": "ít hơn 200 thì R@k dao động mạnh"
+    },
+    {
+      "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
+      "name": "Kích thước gallery (val)",
+      "value": 1450,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
+      "name": "Số query ảnh→ảnh đánh giá được (test)",
+      "value": 766,
+      "status": "PASS",
+      "note": "ít hơn 200 thì R@k dao động mạnh"
+    },
+    {
+      "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
+      "name": "Kích thước gallery (test)",
+      "value": 1449,
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "details": {
+    "strata": {
+      "train": {
+        "local|áo": 1708,
+        "local|quần": 851,
+        "local|phụ kiện": 553,
+        "tiki|áo": 1518,
+        "tiki|quần": 672,
+        "lazada|áo": 2278,
+        "lazada|quần": 1873,
+        "lazada|phụ kiện": 2118
+      },
+      "val": {
+        "local|áo": 214,
+        "local|quần": 107,
+        "local|phụ kiện": 70,
+        "tiki|áo": 190,
+        "tiki|quần": 85,
+        "lazada|phụ kiện": 265,
+        "lazada|áo": 285,
+        "lazada|quần": 234
+      },
+      "test": {
+        "local|áo": 214,
+        "local|quần": 107,
+        "local|phụ kiện": 70,
+        "tiki|áo": 190,
+        "tiki|quần": 84,
+        "lazada|phụ kiện": 265,
+        "lazada|quần": 234,
+        "lazada|áo": 285
+      }
+    },
+    "images": {
+      "train": {
+        "inspected": 34412,
+        "total": 34412,
+        "tiny": 1,
+        "content_ratio": {
+          "p5": 0.48788265306122447,
+          "p50": 0.9910714285714286,
+          "max": 1.0
+        }
+      },
+      "val": {
+        "inspected": 5267,
+        "total": 5267,
+        "tiny": 18,
+        "content_ratio": {
+          "p5": 0.5029894770408163,
+          "p50": 0.9255420918367347,
+          "max": 1.0
+        }
+      },
+      "test": {
+        "inspected": 3857,
+        "total": 3857,
+        "content_ratio": {
+          "p5": 0.448421556122449,
+          "p50": 0.8985172193877551,
+          "max": 1.0
+        }
+      }
+    },
+    "image_mean_std": {
+      "mean": [
+        0.6600382924079895,
+        0.6408499479293823,
+        0.6356626749038696
+      ],
+      "std": [
+        0.33345484733581543,
+        0.33662641048431396,
+        0.33925920724868774
+      ]
+    },
+    "text": {
+      "train": {
+        "tokens": {
+          "p50": 118.0,
+          "p90": 152.0,
+          "p95": 160.0,
+          "p99": 174.0,
+          "max": 253.0
+        },
+        "truncated_rate": 0.0,
+        "method": "tokenizer vinai/phobert-base"
+      },
+      "val": {
+        "tokens": {
+          "p50": 114.0,
+          "p90": 151.0,
+          "p95": 158.54999999999995,
+          "p99": 169.51,
+          "max": 223.0
+        },
+        "truncated_rate": 0.0,
+        "method": "tokenizer vinai/phobert-base"
+      },
+      "test": {
+        "tokens": {
+          "p50": 110.0,
+          "p90": 153.0,
+          "p95": 160.0,
+          "p99": 173.0,
+          "max": 234.0
+        },
+        "truncated_rate": 0.0,
+        "method": "tokenizer vinai/phobert-base"
+      }
+    },
+    "text_richness": {
+      "local": {
+        "n": 3894,
+        "name_only": 13,
+        "has_color": 3568,
+        "color_field_no_text": 158
+      },
+      "tiki": {
+        "n": 2739,
+        "name_only": 415,
+        "has_color": 1442,
+        "color_field_no_text": 86
+      },
+      "lazada": {
+        "n": 7837,
+        "name_only": 2865,
+        "has_color": 6418,
+        "color_field_no_text": 902
+      }
+    },
+    "pairs": {
+      "train": {
+        "products": 11571,
+        "images": 34412,
+        "share_images_from_gt10": 0.20516099035220273
+      },
+      "val": {
+        "products": 1450,
+        "images": 5267,
+        "share_images_from_gt10": 0.34592747294475035
+      },
+      "test": {
+        "products": 1449,
+        "images": 3857,
+        "share_images_from_gt10": 0.14596836919885922
+      }
+    },
+    "retrieval": {
+      "train": {
+        "products": 11571,
+        "queries_img2img": 6164,
+        "share_in_sibling_cluster": 0.21424250280874602,
+        "r1_ceiling": 0.8327715841327457,
+        "false_negative_pairs_per_batch": 0.5134098919698137,
+        "share_with_false_negative": 0.014423430589723205
+      },
+      "val": {
+        "products": 1450,
+        "queries_img2img": 806,
+        "share_in_sibling_cluster": 0.1696551724137931,
+        "r1_ceiling": 0.876551724137931,
+        "false_negative_pairs_per_batch": 1.3855472263868065,
+        "share_with_false_negative": 0.0339934481476882
+      },
+      "test": {
+        "products": 1449,
+        "queries_img2img": 766,
+        "share_in_sibling_cluster": 0.20841959972394755,
+        "r1_ceiling": 0.8405797101449275,
+        "false_negative_pairs_per_batch": 2.0369925534470332,
+        "share_with_false_negative": 0.0499890945828575
+      }
+    }
+  },
+  "flag_counts": {
+    "ten_trung_split_truoc": 74,
+    "san_pham_qua_nho_trong_anh": 19,
+    "text_seg_khong_co_tu_ghep": 124,
+    "rac_SĐT": 26,
+    "rac_quảng_cáo/liên_hệ": 6,
+    "rac_ký_tự_ngoại_ngữ": 29,
+    "rac_emoji": 5,
+    "text_chi_co_ten_va_mau": 3293,
+    "category_nghi_sai_theo_ten": 54
+  }
+}
