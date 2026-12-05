@@ -1,0 +1,9 @@
+﻿system,system_name,ndcg_n1,ndcg_n2,ndcg_n3plus,ndcg_overall
+tfidf,TF-IDF,0.5935,0.4866,0.3981,0.4929
+bm25,BM25,0.7016,0.6677,0.5568,0.6436
+clip_vi2en,CLIP gốc + dịch máy,0.4239,0.3918,0.2816,0.3673
+bienc_text,Bi-encoder văn bản,0.4960,0.4704,0.3594,0.4436
+fashionclip_vi2en,FashionCLIP + dịch máy,0.5117,0.4842,0.3404,0.4477
+viclip_ot,ViCLIP-OT,0.1380,0.1138,0.1027,0.1181
+dual_encoder,Bộ mã hóa kép,0.4158,0.3618,0.3160,0.3647
+vimfr,ViMFR,0.5856,0.5091,0.4476,0.5142

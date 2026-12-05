@@ -1,3 +1,16 @@
+"""
+data/dataset.py — Dataset/DataLoader PyTorch cho train/val/test của ViMFR.
+
+Đầu vào: `data/splits/{train,val,test}.jsonl` (+ `split.json` cho group_id, đọc ở train.py chứ
+    không phải ở đây) và `data/processed/images/` (đường dẫn ảnh ghi trong JSONL). Mỗi dòng JSONL
+    là một sản phẩm theo schema của Báo_cáo_xử_lý_dữ_liệu_ViMFD.md.
+Đầu ra: build_dataloaders() trả {"train", "val", "test": DataLoader}, mỗi batch là dict
+    {"image": FloatTensor[B,3,224,224], "input_ids"/"attention_mask": LongTensor[B,MAX_TEXT_LENGTH],
+    "product_id": list[str]} — xem docstring ViMFDDataset bên dưới cho chi tiết.
+
+File này chỉ chịu trách nhiệm nạp dữ liệu và augment text ngắn/ảnh; không chứa logic model,
+loss hay vòng lặp train (single responsibility — xem rule_code_writing.txt mục 1).
+"""
 import heapq
 import json
 import logging
@@ -407,6 +420,9 @@ def build_dataloaders(
                 batch_sampler=sampler,
                 num_workers=num_workers,
                 pin_memory=torch.cuda.is_available(),
+                # Giữ worker process sống giữa các epoch thay vì tắt/khởi tạo lại mỗi epoch
+                # (chỉ có tác dụng khi num_workers > 0; không đổi dữ liệu/thứ tự được trả về).
+                persistent_workers=num_workers > 0,
             )
             continue
         loaders[split] = DataLoader(
@@ -416,6 +432,7 @@ def build_dataloaders(
             num_workers=num_workers,
             pin_memory=torch.cuda.is_available(),
             drop_last=(split == "train"),
+            persistent_workers=num_workers > 0,
         )
 
     return loaders

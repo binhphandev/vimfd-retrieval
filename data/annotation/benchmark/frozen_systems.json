@@ -1,0 +1,99 @@
+{
+  "created_at": "2026-12-01T20:50:39",
+  "queries_sha256": "651f4f2297722d6199576a09608dc689aaf440e390396cc0b14a94c01d9b0df0",
+  "test_sha256": "597207a41a650c9088c3e9ec569fed4ed7b877960c8ee3278d1d8ec9856ee52c",
+  "n_queries": 200,
+  "checkpoints": {
+    "dual_encoder": {
+      "file": "best_short_29112026.pt",
+      "sha256": "0577536cbc278a14f0402225ab8b572b383c0c9c542dc18ffbdbe01d446e5500"
+    },
+    "cross_encoder": {
+      "dir": "cross_encoder_best",
+      "files": {
+        "model.safetensors": "d2bffd6cf25e5efb113d2192913a838d5fd3632c24e020bdfc1305503b6c615f",
+        "linear_head.pt": "dea670e92d4da6b9f7a6fc356b41f8fadd5519438754dc6bea237c171930de10",
+        "config.json": "4020096ba31179c1c0af41a9a70ff6d8b01701422b7129180b015b00b1a2b5a0"
+      }
+    }
+  },
+  "systems": {
+    "tfidf": {
+      "path": "results\\runs\\tfidf.run",
+      "sha256": "12c581d4e3500018d12ee5dd3b34b4b8a1d2ce2ef31802fee282f407ca9fd996",
+      "n_queries": 200,
+      "depth": 50,
+      "n_lines": 10000,
+      "report": true,
+      "depends_on": []
+    },
+    "bm25": {
+      "path": "results\\runs\\bm25.run",
+      "sha256": "ba80bf0fc551cf0e25299fe7ff9d4424470f1205d6e337c2d4a19934da9e2e6f",
+      "n_queries": 200,
+      "depth": 50,
+      "n_lines": 10000,
+      "report": true,
+      "depends_on": []
+    },
+    "clip_vi2en": {
+      "path": "results\\runs\\clip_vi2en.run",
+      "sha256": "b062e8fe260332f06ed942e0f699bedc5fc2db23ea47f7babfad0ae2dc85f9b2",
+      "n_queries": 200,
+      "depth": 50,
+      "n_lines": 10000,
+      "report": true,
+      "depends_on": []
+    },
+    "bienc_text": {
+      "path": "results\\runs\\bienc_text.run",
+      "sha256": "b2e38e5b6ce8633b340a174f1219ac155742223d2cf88fa690898ec690055833",
+      "n_queries": 200,
+      "depth": 50,
+      "n_lines": 10000,
+      "report": true,
+      "depends_on": []
+    },
+    "fashionclip_vi2en": {
+      "path": "results\\runs\\fashionclip_vi2en.run",
+      "sha256": "f36f047a46fbb77a378ce78d63286e7d6105a992d452611e88b71fb9fe94145e",
+      "n_queries": 200,
+      "depth": 50,
+      "n_lines": 10000,
+      "report": true,
+      "depends_on": []
+    },
+    "viclip_ot": {
+      "path": "results\\runs\\viclip_ot.run",
+      "sha256": "2fdae8ee5014dc2847339c37118567cbf1dbf28460eb3bb4ae756104806ab2fd",
+      "n_queries": 200,
+      "depth": 50,
+      "n_lines": 10000,
+      "report": true,
+      "depends_on": []
+    },
+    "dual_encoder": {
+      "path": "results\\runs\\dual_encoder.run",
+      "sha256": "4fd4c66797b924ee6a50cf46a2919dafa772f1a3975d06615673ef07b739a5aa",
+      "n_queries": 200,
+      "depth": 50,
+      "n_lines": 10000,
+      "report": true,
+      "depends_on": [
+        "dual_encoder"
+      ]
+    },
+    "vimfr": {
+      "path": "results\\runs\\vimfr.run",
+      "sha256": "974c006e90a72cf49396bfb044b434c38fd300839c904e2375fbf1a0ae692c6e",
+      "n_queries": 200,
+      "depth": 50,
+      "n_lines": 10000,
+      "report": true,
+      "depends_on": [
+        "dual_encoder",
+        "cross_encoder"
+      ]
+    }
+  }
+}

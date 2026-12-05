@@ -1,0 +1,11 @@
+{
+  "freeze_config": "A",
+  "n_trainable": 526337,
+  "n_total": 222980609,
+  "select": "mix",
+  "epochs_run": 30,
+  "best_epoch": 27,
+  "best_score": 0.4960919519265493,
+  "train_sec_avg": 68.32076370763333,
+  "val_sec_avg": 26.638415897333385
+}

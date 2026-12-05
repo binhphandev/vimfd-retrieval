@@ -1,3 +1,15 @@
+"""
+src/models/model.py — ViMFRModel: ghép VisualEncoder/TextEncoder (encoders.py) với ProjectionHead
+(projection.py) thành dual-encoder hoàn chỉnh, cộng tiện ích nạp checkpoint tương thích phiên bản.
+
+Đầu vào forward(): pixel_values [B,3,224,224], input_ids/attention_mask [B, MAX_TEXT_LENGTH].
+Đầu ra forward() : (image_embeds, text_embeds) [B, EMBED_DIM] đã L2-normalize, cùng logit_scale
+                    (scalar) để truyền thẳng vào InfoNCELoss (loss.py) — model không tự tính loss.
+
+load_state_dict_compat(): đầu vào là state_dict từ checkpoint .pt (có thể lưu ở lần chạy trước
+với transformers phiên bản khác, khiến tên tham số CLIPVisionModel lệch nested/flat — xem
+encoders.py); đầu ra là model đã nạp trọng số, ném lỗi rõ ràng nếu còn key thật sự không khớp.
+"""
 import torch
 import torch.nn as nn
 from src.models.encoders import VisualEncoder, TextEncoder
@@ -44,7 +56,11 @@ class ViMFRModel(nn.Module):
 
         return image_embeds, text_embeds, logit_scale
 
-def load_state_dict_compat(model, state_dict):
+def load_state_dict_compat(model: "ViMFRModel", state_dict: dict) -> "ViMFRModel":
+    """Nạp state_dict vào model, tự dò và sửa lệch tên tham số CLIPVisionModel (nested
+    `.vision_model.` vs phẳng) giữa các phiên bản `transformers` khác nhau — cùng vấn đề đã
+    xử lý ở encoders.VisualEncoder._freeze_then_unfreeze. Ném RuntimeError nếu sau khi sửa
+    vẫn còn key thật sự thiếu/thừa (bỏ qua `position_ids`, vốn là buffer không cần khớp)."""
     prefix = "visual_encoder.backbone."
     nested = prefix + "vision_model."
     model_keys = set(model.state_dict().keys())

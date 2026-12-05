@@ -13,7 +13,9 @@ Trong zip có gì:
   - config.py, src/**/*.py (+ json/yaml/txt nhỏ), data/dataset.py (+ data/__init__.py)
   - data/splits/*.jsonl, split.json
   - các ảnh được train/val/test.jsonl tham chiếu (đúng đường dẫn dataset.py sẽ mở)
-Không có: .git, venv, checkpoints/, index/, results/, frontend/, vncorenlp/ (notebook tự tải),
+  - vncorenlp/ (VnCoreNLP-1.2.jar + models/) nếu có, để Colab khỏi tải lại mỗi phiên
+    (tắt bằng --no-vncorenlp; thiếu thì notebook tự tải bằng py_vncorenlp)
+Không có: .git, venv, checkpoints/, index/, results/, frontend/,
 data/raw, các *_clean.jsonl trong data/processed, __pycache__.
 
 Mọi file nằm dưới thư mục gốc `vimfd-train/` trong zip để khớp với notebook
@@ -45,6 +47,8 @@ REQUIRED = (
     "config.py",
     "data/dataset.py",
     "src/models/model.py",
+    "src/models/encoders.py",
+    "src/models/projection.py",
     "src/models/loss.py",
     "src/training/train.py",
     "src/serving/catalog.py",
@@ -86,6 +90,18 @@ def _collect_code(root: Path) -> list[Path]:
                 continue
             files.append(p)
     return [p for p in files if p.is_file()]
+
+
+def _collect_vncorenlp(root: Path) -> list[Path]:
+    """File VnCoreNLP trong dự án; rỗng (kèm cảnh báo) nếu thiếu jar hoặc thư mục nằm ngoài dự án."""
+    d = Path(config.VNCORENLP_DIR).resolve()
+    if not (d / "VnCoreNLP-1.2.jar").is_file():
+        print(f"  ⚠ không thấy VnCoreNLP-1.2.jar ở {d}: không đóng gói, notebook sẽ tự tải.")
+        return []
+    if root not in d.parents:
+        print(f"  ⚠ {d} nằm ngoài thư mục dự án: không đóng gói, notebook sẽ tự tải.")
+        return []
+    return list(_walk(d))
 
 
 def _collect_splits() -> list[Path]:
@@ -138,6 +154,7 @@ def make_train_colab_zip(
     mode: str = "full",
     top_dir: str = TOP_DIR_DEFAULT,
     extra: tuple[str, ...] = (),
+    include_vncorenlp: bool = True,
     root: str | os.PathLike = ROOT_DIR,
 ) -> Path:
     """Tạo zip cho Colab và trả về đường dẫn file zip.
@@ -146,6 +163,7 @@ def make_train_colab_zip(
           "code"   = code + splits (không ảnh)
           "images" = chỉ ảnh
     extra: đường dẫn (tương đối gốc dự án) của file/thư mục muốn thêm vào zip.
+    include_vncorenlp: đóng gói thư mục VnCoreNLP (mode "full"/"code") nếu tìm thấy.
     """
     if mode not in {"full", "code", "images"}:
         raise ValueError("mode phải là 'full', 'code' hoặc 'images'")
@@ -161,6 +179,8 @@ def make_train_colab_zip(
             raise FileNotFoundError("Thiếu file bắt buộc để chạy notebook: " + ", ".join(missing))
         entries += [(p, _rel(p, root), "code") for p in _collect_code(root)]
         entries += [(p, _rel(p, root), "splits") for p in _collect_splits()]
+        if include_vncorenlp:
+            entries += [(p, _rel(p, root), "vncorenlp") for p in _collect_vncorenlp(root)]
         for e in extra:
             base = root / e
             if not base.exists():
@@ -196,7 +216,7 @@ def make_train_colab_zip(
     tmp.replace(output)
 
     print(f"\nĐã tạo {output}  ({_fmt(output.stat().st_size)})")
-    for g in ("code", "splits", "extra", "images"):
+    for g in ("code", "splits", "vncorenlp", "extra", "images"):
         if counts[g]:
             print(f"  {g:7s}: {counts[g]:>6,} file, {_fmt(sizes[g])} (chưa nén)")
     var = "IMAGES_ZIP_PATH" if mode == "images" else "ZIP_PATH"
@@ -212,10 +232,12 @@ def main() -> None:
     ap.add_argument("-o", "--output", default=None, help="đường dẫn file zip đầu ra")
     ap.add_argument("--top-dir", default=TOP_DIR_DEFAULT,
                     help="thư mục gốc trong zip (phải khớp ROOT trong notebook)")
+    ap.add_argument("--no-vncorenlp", action="store_true", help="không đóng gói thư mục vncorenlp/")
     ap.add_argument("--extra", nargs="*", default=[], help="file/thư mục thêm vào zip (tương đối gốc dự án)")
     a = ap.parse_args()
     mode = "code" if a.no_images else "images" if a.images_only else "full"
-    make_train_colab_zip(a.output, mode=mode, top_dir=a.top_dir, extra=tuple(a.extra))
+    make_train_colab_zip(a.output, mode=mode, top_dir=a.top_dir, extra=tuple(a.extra),
+                         include_vncorenlp=not a.no_vncorenlp)
 
 
 if __name__ == "__main__":

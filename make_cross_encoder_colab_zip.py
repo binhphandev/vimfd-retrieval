@@ -2,7 +2,7 @@
 make_cross_encoder_colab_zip.py: đóng gói dự án để chạy V5, V6 trên Colab (chạy TẠI THƯ MỤC GỐC dự án, nơi có config.py).
     python make_cross_encoder_colab_zip.py
     python make_cross_encoder_colab_zip.py --ckpt checkpoints/best_24112026.pt --out vimfd-cross-encoder.zip
-Gói gồm: config.py, src/, data/splits/{train,val}.jsonl (KHÔNG có test), data/annotation/*.py,
+Gói gồm: config.py, src/, data/splits/{train,val}.jsonl (KHÔNG có test), data/annotation/**/*.py (gồm pseudo_queries/, seg_utils, attr_utils) và các __init__.py,
 data/annotation/cross_encoder/* (product_attrs.json, attr_dictionary.xlsx, pseudo_*.csv), checkpoint dual-encoder,
 và CHỈ ảnh đại diện của sản phẩm Train+Val (V5 chỉ dùng ảnh đại diện). Giữ nguyên đường dẫn tương đối.
 Sau đó tải file zip lên Google Drive (ví dụ MyDrive/vimfd/vimfd-cross-encoder.zip).
@@ -36,7 +36,9 @@ def add(path):
 
 add(ROOT / "config.py")
 for p in (ROOT / "src").rglob("*.py"): add(p)
-for p in (ROOT / "data/annotation").glob("*.py"): add(p)
+for p in (ROOT / "data/annotation").rglob("*.py"):
+    if "benchmark" not in p.parts: add(p)
+for p in (ROOT / "data").glob("__init__.py"): add(p)
 for p in (ROOT / "data/annotation/cross_encoder").glob("*"):
     if p.is_file(): add(p)
 for s in ("train", "val"): add(ROOT / f"data/splits/{s}.jsonl")

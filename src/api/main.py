@@ -3,11 +3,17 @@ Chạy từ thư mục gốc dự án:
     uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 
 Endpoints:
-    GET  /api/health
-    POST /api/search                 (multipart/form-data)
+    GET  /api/health                 (kèm `pipeline`: 1 giai đoạn dual-encoder hoặc 2 giai đoạn ViMFR)
+    POST /api/search                 (multipart/form-data: q, image, w, colors, price_min, price_max, sort,
+                                      page, page_size, rerank). Cross-encoder chỉ chạy với truy vấn thuần chữ,
+                                      sort=rel, rerank=true; kết quả có reranked / rerank_k / score_ce.
     GET  /api/products/{id}
     GET  /api/products/{id}/similar
+    /media/...                       (ảnh sản phẩm local)
     /                                (phục vụ thư mục frontend/ nếu có)
+
+Vào : config.py, checkpoint + index ảnh + cross-encoder (nạp một lần ở lifespan).
+Ra  : JSON theo src/api/schemas.py; log INFO của engine ra stderr.
 """
 
 import io
@@ -28,6 +34,8 @@ from src.api.schemas import Item, ProductOut, SearchOut
 from src.serving.engine import SearchEngine
 import config as cfg
 
+# uvicorn chỉ cấu hình logger của chính nó; không có dòng này thì log.info của engine/reranker bị ẩn.
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger(__name__)
 
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
@@ -74,6 +82,7 @@ def health(request: Request):
         "checkpoint": Path(cfg.CHECKPOINT_BEST).name,
         "split_dir": Path(cfg.SPLIT_DIR).name,
         "index": e.meta,
+        "pipeline": e.pipeline_info(),
     }
 
 
@@ -89,13 +98,14 @@ def search(
     sort: str = Form("rel", pattern="^(rel|asc|desc)$"),
     page: int = Form(1, ge=1),
     page_size: int = Form(12, ge=1, le=48),
+    rerank: bool = Form(True),                  # False = chỉ giai đoạn 1 (so sánh A/B); bỏ qua nếu truy vấn có ảnh
 ):
     img = _read_image(image) if image is not None and image.filename else None
     try:
         return _engine(request).search(
             text=q, image=img, w=w, colors=colors,
             price_min=price_min, price_max=price_max,
-            sort=sort, page=page, page_size=page_size,
+            sort=sort, page=page, page_size=page_size, rerank=rerank,
         )
     except ValueError as e:
         raise HTTPException(400, str(e))

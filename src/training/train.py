@@ -1,15 +1,30 @@
-# src/training/train.py
-# Hướng đánh giá: Text → Image (text đầy đủ + text NGẮN)  và  Image → Image
-#   - Gallery  : ảnh đại diện của mọi sản phẩm (val set)
-#   - T→I query: text mô tả sản phẩm
-#   - I→I query: MỘT ẢNH KHÁC (ảnh phụ) của cùng sản phẩm  (không dùng lại ảnh đại diện,
-#                nếu không query sẽ khớp chính nó và R@1 ≈ 100%)
+"""
+src/training/train.py — Vòng lặp huấn luyện dual-encoder (ViMFR giai đoạn 1) và validate.
+
+Đầu vào: DataLoader từ dataset.build_dataloaders() (train/val), split.json qua load_group_map()
+    để lấy group_id cho mức-nhóm, và mọi tham số mặc định đọc từ config.py (có thể ghi đè bằng
+    đối số dòng lệnh — xem argparse ở cuối file).
+Đầu ra: checkpoint .pt tại CHECKPOINT_BEST/CHECKPOINT_LATEST (định dạng xem save_ckpt()) và
+    results/loss_log.csv (một dòng/epoch, đủ số liệu để đối chiếu — xem rule_code_writing.txt mục 3;
+    hai cột cuối train_sec/val_sec là thời gian train và thời gian validate của epoch, tính bằng giây).
+    Cùng thư mục với loss_log.csv còn có run_meta.json (freeze_config, số tham số cập nhật, best_epoch,
+    thời gian trung bình/epoch) để điền Bảng 4.11. Tham số freeze_config chọn cấu hình đóng băng
+    A/B/C; mặc định "B" giữ NGUYÊN hành vi cũ (do encoders.py tự đóng băng), nên không đổi kết quả
+    của lần train cấu hình B đã có.
+
+Hướng đánh giá trong validate(): Text → Image (text đầy đủ + text NGẮN) và Image → Image
+  - Gallery  : ảnh đại diện của mọi sản phẩm (val set)
+  - T→I query: text mô tả sản phẩm
+  - I→I query: MỘT ẢNH KHÁC (ảnh phụ) của cùng sản phẩm (không dùng lại ảnh đại diện,
+               nếu không query sẽ khớp chính nó và R@1 ≈ 100%)
+"""
 
 import os
 import sys
 import csv
 import json
 import math
+import time
 import argparse
 from pathlib import Path
 
@@ -125,11 +140,14 @@ def get_optimizer(model: ViMFRModel) -> AdamW:
         list(model.visual_proj.parameters())
         + list(model.text_proj.parameters())
     )
-    return AdamW([
+    groups = [
         {"params": backbone_params,     "lr": LR_BACKBONE, "weight_decay": WEIGHT_DECAY},
         {"params": head_params,         "lr": LR_HEAD,     "weight_decay": WEIGHT_DECAY},
         {"params": [model.logit_scale], "lr": LR_HEAD,     "weight_decay": 0.0},
-    ])
+    ]
+    # Cấu hình A đóng băng toàn bộ backbone nên nhóm backbone rỗng: bỏ nhóm rỗng cho AdamW.
+    # Cấu hình B/C luôn có tham số backbone nên danh sách nhóm giữ nguyên như cũ.
+    return AdamW([g for g in groups if g["params"]])
 
 
 def get_scheduler(
@@ -147,6 +165,30 @@ def get_scheduler(
         return 0.5 * (1.0 + math.cos(math.pi * progress))
 
     return LambdaLR(optimizer, lr_lambda)
+
+
+def apply_freeze_config(model: ViMFRModel, freeze_config: str) -> dict:
+    """Chọn mức đóng băng backbone cho Bảng 4.11, rồi đếm tham số cập nhật.
+
+    A = đóng băng toàn bộ CLIP + PhoBERT, chỉ train hai projection head và logit_scale.
+    B = giữ nguyên như encoders.py đã dựng (UNFREEZE_LAST_N block cuối + layer-norm liên quan);
+        KHÔNG đụng requires_grad để lần train B cũ và lần chạy lại B luôn trùng nhau.
+    C = tinh chỉnh toàn bộ hai backbone.
+    Gọi SAU khi tạo model và TRƯỚC khi tạo optimizer (optimizer chỉ nhận tham số requires_grad).
+    """
+    cfg_name = str(freeze_config).upper()
+    if cfg_name not in ("A", "B", "C"):
+        raise ValueError(f"freeze_config không hợp lệ: {freeze_config!r} (chỉ nhận A/B/C)")
+    if cfg_name in ("A", "C"):
+        trainable = cfg_name == "C"
+        for enc in (model.visual_encoder, model.text_encoder):
+            for p in enc.parameters():
+                p.requires_grad = trainable
+    n_trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    n_total = sum(p.numel() for p in model.parameters())
+    print(f"[freeze_config={cfg_name}] tham số cập nhật: {n_trainable:,} / {n_total:,} "
+          f"({100 * n_trainable / n_total:.2f}%)")
+    return {"freeze_config": cfg_name, "n_trainable": n_trainable, "n_total": n_total}
 
 
 # ------------------------------------------------------------------
@@ -227,9 +269,11 @@ def validate(
     for batch_index, batch in enumerate(loader):
         if max_batches is not None and batch_index >= max_batches:
             break
-        pixel_values   = batch["image"].to(device)
-        input_ids      = batch["input_ids"].to(device)
-        attention_mask = batch["attention_mask"].to(device)
+        # non_blocking=True chỉ có hiệu lực vì DataLoader bật pin_memory (dataset.py); nhờ đó việc
+        # copy CPU->GPU chồng lấp với tính toán thay vì chặn luồng, không đổi giá trị trả về.
+        pixel_values   = batch["image"].to(device, non_blocking=True)
+        input_ids      = batch["input_ids"].to(device, non_blocking=True)
+        attention_mask = batch["attention_mask"].to(device, non_blocking=True)
 
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
             img, txt, logit_scale = model(pixel_values, input_ids, attention_mask)
@@ -260,7 +304,7 @@ def validate(
             if max_batches is not None and batch_index >= max_batches:
                 break
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
-                e = model.encode_image(batch["image"].to(device))
+                e = model.encode_image(batch["image"].to(device, non_blocking=True))
             q_embs.append(e.float().cpu())
             q_ids.extend(_to_str_list(batch["product_id"]))
         q = torch.cat(q_embs)
@@ -286,7 +330,8 @@ def validate(
             if max_batches is not None and batch_index >= max_batches:
                 break
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
-                e = model.encode_text(batch["input_ids"].to(device), batch["attention_mask"].to(device))
+                e = model.encode_text(batch["input_ids"].to(device, non_blocking=True),
+                                       batch["attention_mask"].to(device, non_blocking=True))
             q_embs.append(e.float().cpu())
             q_ids.extend(_to_str_list(batch["product_id"]))
         if not q_embs:
@@ -330,6 +375,7 @@ def train(
     patience=5,
     select="mix",
     use_group_sampler=True,
+    freeze_config="B",
 ):
     if num_epochs < 1:
         raise ValueError("num_epochs must be at least 1.")
@@ -339,9 +385,16 @@ def train(
         raise ValueError("max_train_batches must be at least 1.")
     if max_val_batches is not None and max_val_batches < 1:
         raise ValueError("max_val_batches must be at least 1.")
+    if str(freeze_config).upper() not in ("A", "B", "C"):
+        raise ValueError("freeze_config must be one of A, B, C.")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     use_amp = device.type == "cuda"
+    if device.type == "cuda":
+        # Ảnh đầu vào luôn cố định IMAGE_SIZE x IMAGE_SIZE (không đổi theo batch) nên cho phép
+        # cuDNN benchmark các thuật toán conv để chọn cái nhanh nhất cho shape này — chỉ ảnh
+        # hưởng thuật toán thực thi, không đổi giá trị forward/backward.
+        torch.backends.cudnn.benchmark = True
     print(
         f"Device: {device} | AMP: {use_amp} | batch_size: {batch_size} "
         f"| epochs: {num_epochs}"
@@ -354,6 +407,7 @@ def train(
         )
 
     model = ViMFRModel().to(device)
+    freeze_info = apply_freeze_config(model, freeze_config)
     loss_fn = InfoNCELoss()
 
     group_map = load_group_map(Path(SPLIT_DIR))
@@ -386,7 +440,10 @@ def train(
     alt_loader = None
     if len(alt_ds) > 0:
         alt_loader = DataLoader(alt_ds, batch_size=batch_size, shuffle=False,
-                                num_workers=NUM_WORKERS)
+                                num_workers=NUM_WORKERS,
+                                # alt_loader được duyệt lại mỗi epoch (trong validate()) nên giữ
+                                # worker sống giữa các lần gọi thay vì khởi tạo lại mỗi lần.
+                                persistent_workers=NUM_WORKERS > 0)
     else:
         print("  ⚠ Không tìm được ảnh phụ nào -> bỏ qua I→I. "
               "Kiểm tra IMAGE_PATH_FIELD / đường dẫn ảnh trong config.")
@@ -428,21 +485,45 @@ def train(
             "epoch", "train_loss", "val_loss", "logit_scale",
             "t2i_pR1", "t2i_pR5", "t2i_pR10", "t2i_gR1", "t2i_gR5", "t2i_gR10",
             "i2i_pR1", "i2i_pR5", "i2i_pR10", "i2i_gR1", "i2i_gR5", "i2i_gR10",
-        ] + [c for v in SHORT_VARIANTS for c in (f"short_{v}_gR10", f"short_{v}_catP10")])
+        ] + [c for v in SHORT_VARIANTS for c in (f"short_{v}_gR10", f"short_{v}_catP10")]
+        + ["train_sec", "val_sec"])
 
     best_score, bad_epochs = -1.0, 0
+    run_start = time.perf_counter()
+
+    # run_meta.json: số tham số cập nhật, best_epoch và thời gian/epoch cho Bảng 4.11. Ghi ngay từ đầu
+    # (số tham số đã biết) để còn file nếu Colab bị ngắt giữa chừng; ghi lại đầy đủ khi vòng lặp kết thúc.
+    run_meta_path = log_path.parent / "run_meta.json"
+    train_secs, val_secs = [], []
+    best_epoch = 0
+
+    def _write_run_meta():
+        meta = dict(freeze_info)
+        meta.update({
+            "select": select,
+            "epochs_run": len(train_secs),
+            "best_epoch": best_epoch,
+            "best_score": best_score,
+            "train_sec_avg": sum(train_secs) / len(train_secs) if train_secs else None,
+            "val_sec_avg": sum(val_secs) / len(val_secs) if val_secs else None,
+        })
+        with open(run_meta_path, "w", encoding="utf-8") as f:
+            json.dump(meta, f, ensure_ascii=False, indent=2)
+
+    _write_run_meta()
 
     for epoch in range(1, num_epochs + 1):
         # --- Train ---
+        t0 = time.perf_counter()
         model.train()
         train_loss, n_batches = 0.0, 0
 
         for batch_index, batch in enumerate(train_loader):
             if max_train_batches is not None and batch_index >= max_train_batches:
                 break
-            pixel_values   = batch["image"].to(device)
-            input_ids      = batch["input_ids"].to(device)
-            attention_mask = batch["attention_mask"].to(device)
+            pixel_values   = batch["image"].to(device, non_blocking=True)
+            input_ids      = batch["input_ids"].to(device, non_blocking=True)
+            attention_mask = batch["attention_mask"].to(device, non_blocking=True)
 
             if pixel_values.size(0) < 2:
                 continue
@@ -469,6 +550,9 @@ def train(
 
         train_loss /= max(1, n_batches)
 
+        # loss.item() mỗi bước đã đồng bộ GPU nên mốc thời gian này phản ánh đúng thời gian train
+        t1 = time.perf_counter()
+
         # --- Validation ---
         val_loss, t2i, i2i, short = validate(
             model,
@@ -483,12 +567,16 @@ def train(
             cat_map=cat_map,
         )
         scale_val = model.logit_scale.exp().item()
+        train_sec, val_sec = t1 - t0, time.perf_counter() - t1
+        train_secs.append(train_sec)
+        val_secs.append(val_sec)
 
         def fmt(m):
             return (f"sp {m[('p',1)]:.3f}/{m[('p',5)]:.3f}/{m[('p',10)]:.3f}"
                     f" | nhóm {m[('g',1)]:.3f}/{m[('g',5)]:.3f}/{m[('g',10)]:.3f}")
         msg = (f"Epoch {epoch:03d}/{num_epochs} | train: {train_loss:.4f} | "
-               f"val: {val_loss:.4f} | scale: {scale_val:.1f}\n"
+               f"val: {val_loss:.4f} | scale: {scale_val:.1f} | "
+               f"thời gian: train {train_sec:.0f}s + val {val_sec:.0f}s\n"
                f"   T→I R@1/5/10: {fmt(t2i)}")
         if i2i is not None:
             msg += f"\n   I→I R@1/5/10: {fmt(i2i)}"
@@ -505,7 +593,8 @@ def train(
                 + [round(t2i[(t, k)], 4) for t in "pg" for k in (1, 5, 10)]
                 + [round(i2i_row[(t, k)], 4) for t in "pg" for k in (1, 5, 10)]
                 + [round(short.get(v, {}).get(key, 0.0), 4) for v in SHORT_VARIANTS
-                   for key in (("g", 10), ("c", 10))])
+                   for key in (("g", 10), ("c", 10))]
+                + [round(train_sec, 1), round(val_sec, 1)])
 
         save_ckpt(latest_checkpoint, model, epoch, val_loss)
 
@@ -522,7 +611,7 @@ def train(
         else:
             score = t2i[("g", 10)]
         if score > best_score:
-            best_score, bad_epochs = score, 0
+            best_score, bad_epochs, best_epoch = score, 0, epoch
             save_ckpt(best_checkpoint, model, epoch, val_loss, extra={"val_recall10": score})
             print(f"  ✓ Saved best checkpoint (val {select} R@10 nhóm = {score:.4f})")
         else:
@@ -530,6 +619,10 @@ def train(
             if patience and bad_epochs >= patience:
                 print(f"  Early stopping: {bad_epochs} epoch không cải thiện (best = {best_score:.4f}).")
                 break
+
+    _write_run_meta()
+    print(f"Tổng thời gian các epoch (train + val, không gồm khởi tạo): "
+          f"{(time.perf_counter() - run_start) / 60:.1f} phút")
 
 
 if __name__ == "__main__":
@@ -550,6 +643,9 @@ if __name__ == "__main__":
         default=None,
         help="Separate directory for loss_log.csv and checkpoints.",
     )
+    parser.add_argument("--freeze-config", choices=["A", "B", "C"], default="B",
+                        help="A = đóng băng toàn bộ backbone; B = mở N block cuối (mặc định, như lần train cũ); "
+                             "C = tinh chỉnh toàn bộ")
     args = parser.parse_args()
     train(
         batch_size=args.batch_size,
@@ -560,4 +656,5 @@ if __name__ == "__main__":
         patience=args.patience,
         select=args.select,
         use_group_sampler=not args.no_group_sampler,
+        freeze_config=args.freeze_config,
     )

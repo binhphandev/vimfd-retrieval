@@ -80,15 +80,15 @@
     {
       "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
       "name": "Tỉ lệ split ≈ 80/10/10",
-      "value": "8.08% lệch tối đa",
-      "status": "WARN",
+      "value": "0.03% lệch tối đa",
+      "status": "PASS",
       "note": ""
     },
     {
       "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
       "name": "Mỗi (nguồn, category) chia ≈ 80/10/10",
-      "value": "37.2% lệch tối đa",
-      "status": "WARN",
+      "value": "0.2% lệch tối đa",
+      "status": "PASS",
       "note": ""
     },
     {
@@ -157,14 +157,14 @@
     {
       "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
       "name": "Tên trùng split trước (val)",
-      "value": "0.9%",
+      "value": "2.3%",
       "status": "PASS",
       "note": "cùng tên có thể là cùng mẫu bán ở shop khác"
     },
     {
       "section": "2. CHẤT LƯỢNG SPLIT VÀ RÒ RỈ THEO KHOÁ GOM NHÓM",
       "name": "Tên trùng split trước (test)",
-      "value": "1.7%",
+      "value": "2.8%",
       "status": "PASS",
       "note": "cùng tên có thể là cùng mẫu bán ở shop khác"
     },
@@ -213,7 +213,7 @@
     {
       "section": "3. ẢNH (đầu vào nhánh ảnh)",
       "name": "Sản phẩm quá nhỏ trong khung (train)",
-      "value": "0.1%",
+      "value": "0.0%",
       "status": "PASS",
       "note": "vùng không-trắng < 10% khung ảnh"
     },
@@ -262,7 +262,7 @@
     {
       "section": "3. ẢNH (đầu vào nhánh ảnh)",
       "name": "Sản phẩm quá nhỏ trong khung (val)",
-      "value": "0.0%",
+      "value": "0.3%",
       "status": "PASS",
       "note": "vùng không-trắng < 10% khung ảnh"
     },
@@ -339,51 +339,51 @@
     {
       "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
       "name": "Ảnh trùng hệt sản phẩm khác cùng split (val)",
-      "value": "18.76%",
+      "value": "20.55%",
       "status": "WARN",
       "note": "query ảnh có 2 đáp án; train: 2 sản phẩm cùng ảnh nhưng text khác nhau"
     },
     {
       "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
       "name": "Text trùng hệt sản phẩm khác cùng split (val)",
-      "value": "0.54%",
+      "value": "1.10%",
       "status": "PASS",
       "note": "query text có nhiều đáp án đúng"
     },
     {
       "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
       "name": "Ảnh trùng hệt sản phẩm khác cùng split (test)",
-      "value": "23.42%",
+      "value": "16.15%",
       "status": "WARN",
       "note": "query ảnh có 2 đáp án; train: 2 sản phẩm cùng ảnh nhưng text khác nhau"
     },
     {
       "section": "4. RÒ RỈ VÀ TRÙNG LẶP THEO NỘI DUNG ẢNH (pHash 64-bit tính từ file ảnh)",
       "name": "Text trùng hệt sản phẩm khác cùng split (test)",
-      "value": "0.55%",
+      "value": "0.83%",
       "status": "PASS",
       "note": "query text có nhiều đáp án đúng"
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Text bị cắt ở 256 token (train)",
-      "value": "0.05%",
+      "value": "0.00%",
       "status": "PASS",
-      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả (số ước lượng)"
+      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả"
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Text bị cắt ở 256 token (val)",
-      "value": "0.12%",
+      "value": "0.00%",
       "status": "PASS",
-      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả (số ước lượng)"
+      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả"
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Text bị cắt ở 256 token (test)",
       "value": "0.00%",
       "status": "PASS",
-      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả (số ước lượng)"
+      "note": "tên và màu nằm đầu nên không mất; chỉ mất đuôi mô tả"
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
@@ -409,7 +409,7 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "text_seg có từ ghép '_' khi text ≥8 từ (train)",
-      "value": "0.90%",
+      "value": "0.82%",
       "status": "PASS",
       "note": "nhiều bản ghi không có '_' = tách từ không chạy"
     },
@@ -437,7 +437,7 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "text_seg có từ ghép '_' khi text ≥8 từ (val)",
-      "value": "0.65%",
+      "value": "0.83%",
       "status": "PASS",
       "note": "nhiều bản ghi không có '_' = tách từ không chạy"
     },
@@ -465,7 +465,7 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "text_seg có từ ghép '_' khi text ≥8 từ (test)",
-      "value": "0.89%",
+      "value": "1.17%",
       "status": "PASS",
       "note": "nhiều bản ghi không có '_' = tách từ không chạy"
     },
@@ -514,21 +514,21 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'SĐT' (train)",
-      "value": "0.19%",
+      "value": "0.16%",
       "status": "PASS",
       "note": ""
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'SĐT' (val)",
-      "value": "0.19%",
+      "value": "0.28%",
       "status": "PASS",
       "note": ""
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'SĐT' (test)",
-      "value": "0.07%",
+      "value": "0.21%",
       "status": "PASS",
       "note": ""
     },
@@ -542,7 +542,7 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'emoji' (val)",
-      "value": "0.04%",
+      "value": "0.00%",
       "status": "PASS",
       "note": ""
     },
@@ -556,21 +556,21 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'ký tự ngoại ngữ' (train)",
-      "value": "0.24%",
+      "value": "0.23%",
       "status": "PASS",
       "note": ""
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'ký tự ngoại ngữ' (val)",
-      "value": "0.00%",
+      "value": "0.07%",
       "status": "PASS",
       "note": ""
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'ký tự ngoại ngữ' (test)",
-      "value": "0.27%",
+      "value": "0.07%",
       "status": "PASS",
       "note": ""
     },
@@ -584,7 +584,7 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'quảng cáo/liên hệ' (val)",
-      "value": "0.04%",
+      "value": "0.00%",
       "status": "PASS",
       "note": ""
     },
@@ -598,21 +598,21 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'hướng dẫn giặt/ủi' (train)",
-      "value": "2.54%",
+      "value": "3.15%",
       "status": "PASS",
       "note": ""
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'hướng dẫn giặt/ủi' (val)",
-      "value": "5.29%",
-      "status": "WARN",
+      "value": "2.07%",
+      "status": "PASS",
       "note": ""
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'hướng dẫn giặt/ủi' (test)",
-      "value": "1.72%",
+      "value": "2.28%",
       "status": "PASS",
       "note": ""
     },
@@ -640,21 +640,21 @@
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'mã sản phẩm trong mô tả' (train)",
-      "value": "2.81%",
+      "value": "2.75%",
       "status": "PASS",
       "note": ""
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'mã sản phẩm trong mô tả' (val)",
-      "value": "2.11%",
+      "value": "1.79%",
       "status": "PASS",
       "note": ""
     },
     {
       "section": "5. TEXT (đầu vào nhánh PhoBERT: text_seg)",
       "name": "Rác 'mã sản phẩm trong mô tả' (test)",
-      "value": "1.72%",
+      "value": "1.93%",
       "status": "PASS",
       "note": ""
     },
@@ -689,7 +689,7 @@
     {
       "section": "6. NHÃN VÀ CẶP (ảnh, text)",
       "name": "Category nghi sai theo tên (train)",
-      "value": "0.44%",
+      "value": "0.35%",
       "status": "PASS",
       "note": "heuristic từ khoá, cần soát mắt (validation_flags.csv)"
     },
@@ -703,7 +703,7 @@
     {
       "section": "6. NHÃN VÀ CẶP (ảnh, text)",
       "name": "Category nghi sai theo tên (val)",
-      "value": "0.08%",
+      "value": "0.48%",
       "status": "PASS",
       "note": "heuristic từ khoá, cần soát mắt (validation_flags.csv)"
     },
@@ -717,7 +717,7 @@
     {
       "section": "6. NHÃN VÀ CẶP (ảnh, text)",
       "name": "Category nghi sai theo tên (test)",
-      "value": "0.41%",
+      "value": "0.48%",
       "status": "PASS",
       "note": "heuristic từ khoá, cần soát mắt (validation_flags.csv)"
     },
@@ -731,35 +731,35 @@
     {
       "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
       "name": "Sản phẩm train có negative sai trong batch 64",
-      "value": "0.8%",
+      "value": "1.4%",
       "status": "PASS",
       "note": "dùng sampler/mask theo cụm anh em để tránh phạt oan"
     },
     {
       "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
       "name": "Số query ảnh→ảnh đánh giá được (val)",
-      "value": 1005,
+      "value": 806,
       "status": "PASS",
       "note": "ít hơn 200 thì R@k dao động mạnh"
     },
     {
       "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
       "name": "Kích thước gallery (val)",
-      "value": 2607,
+      "value": 1450,
       "status": "PASS",
       "note": ""
     },
     {
       "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
       "name": "Số query ảnh→ảnh đánh giá được (test)",
-      "value": 784,
+      "value": 766,
       "status": "PASS",
       "note": "ít hơn 200 thì R@k dao động mạnh"
     },
     {
       "section": "7. GIÁ TRỊ DỮ LIỆU CHO BÀI TOÁN RETRIEVAL ẢNH ↔ TEXT",
       "name": "Kích thước gallery (test)",
-      "value": 1456,
+      "value": 1449,
       "status": "PASS",
       "note": ""
     }
@@ -767,112 +767,112 @@
   "details": {
     "strata": {
       "train": {
-        "local|áo": 1002,
-        "local|quần": 513,
-        "local|phụ kiện": 432,
+        "local|áo": 1708,
+        "local|quần": 851,
+        "local|phụ kiện": 553,
         "tiki|áo": 1518,
-        "tiki|quần": 673,
+        "tiki|quần": 672,
         "lazada|áo": 2278,
         "lazada|quần": 1873,
         "lazada|phụ kiện": 2118
       },
       "val": {
-        "local|áo": 1008,
-        "local|quần": 487,
-        "local|phụ kiện": 54,
+        "local|áo": 214,
+        "local|quần": 107,
+        "local|phụ kiện": 70,
         "tiki|áo": 190,
-        "tiki|quần": 84,
-        "lazada|quần": 234,
-        "lazada|phụ kiện": 265,
-        "lazada|áo": 285
-      },
-      "test": {
-        "local|áo": 126,
-        "local|quần": 65,
-        "local|phụ kiện": 207,
-        "tiki|áo": 190,
-        "tiki|quần": 84,
+        "tiki|quần": 85,
         "lazada|phụ kiện": 265,
         "lazada|áo": 285,
         "lazada|quần": 234
+      },
+      "test": {
+        "local|áo": 214,
+        "local|quần": 107,
+        "local|phụ kiện": 70,
+        "tiki|áo": 190,
+        "tiki|quần": 84,
+        "lazada|phụ kiện": 265,
+        "lazada|quần": 234,
+        "lazada|áo": 285
       }
     },
     "images": {
       "train": {
-        "inspected": 32493,
-        "total": 32493,
-        "tiny": 18,
+        "inspected": 34412,
+        "total": 34412,
+        "tiny": 1,
         "content_ratio": {
-          "p5": 0.4879544005102041,
-          "p50": 0.9822026466836735,
+          "p5": 0.48788265306122447,
+          "p50": 0.9910714285714286,
           "max": 1.0
         }
       },
       "val": {
-        "inspected": 6378,
-        "total": 6378,
-        "tiny": 1,
+        "inspected": 5267,
+        "total": 5267,
+        "tiny": 18,
         "content_ratio": {
-          "p5": 0.4731186224489796,
-          "p50": 1.0,
+          "p5": 0.5029894770408163,
+          "p50": 0.9255420918367347,
           "max": 1.0
         }
       },
       "test": {
-        "inspected": 4718,
-        "total": 4718,
+        "inspected": 3857,
+        "total": 3857,
         "content_ratio": {
-          "p5": 0.5041244818239795,
-          "p50": 0.859375,
+          "p5": 0.448421556122449,
+          "p50": 0.8985172193877551,
           "max": 1.0
         }
       }
     },
     "image_mean_std": {
       "mean": [
-        0.6519321799278259,
-        0.6317299008369446,
-        0.625505268573761
+        0.6600382924079895,
+        0.6408499479293823,
+        0.6356626749038696
       ],
       "std": [
-        0.33462873101234436,
-        0.3375363051891327,
-        0.3405967652797699
+        0.33345484733581543,
+        0.33662641048431396,
+        0.33925920724868774
       ]
     },
     "text": {
       "train": {
         "tokens": {
-          "p50": 134.0,
-          "p90": 181.0,
-          "p95": 190.0,
-          "p99": 206.0,
-          "max": 306.0
+          "p50": 118.0,
+          "p90": 152.0,
+          "p95": 160.0,
+          "p99": 174.0,
+          "max": 253.0
         },
-        "truncated_rate": 0.0004804458537522821,
-        "method": "ƯỚC LƯỢNG 1.3 token/từ"
+        "truncated_rate": 0.0,
+        "method": "tokenizer vinai/phobert-base"
       },
       "val": {
         "tokens": {
-          "p50": 151.0,
-          "p90": 180.0,
-          "p95": 187.0,
-          "p99": 203.0,
-          "max": 276.0
+          "p50": 114.0,
+          "p90": 151.0,
+          "p95": 158.54999999999995,
+          "p99": 169.51,
+          "max": 223.0
         },
-        "truncated_rate": 0.0011507479861910242,
-        "method": "ƯỚC LƯỢNG 1.3 token/từ"
+        "truncated_rate": 0.0,
+        "method": "tokenizer vinai/phobert-base"
       },
       "test": {
         "tokens": {
-          "p50": 141.0,
-          "p90": 180.0,
-          "p95": 189.0,
-          "p99": 202.0,
+          "p50": 110.0,
+          "p90": 153.0,
+          "p95": 160.0,
+          "p99": 173.0,
           "max": 234.0
         },
         "truncated_rate": 0.0,
-        "method": "ƯỚC LƯỢNG 1.3 token/từ"
+        "method": "tokenizer vinai/phobert-base"
       }
     },
     "text_richness": {
@@ -897,55 +897,55 @@
     },
     "pairs": {
       "train": {
-        "products": 10407,
-        "images": 32493,
-        "share_images_from_gt10": 0.20530575816329671
+        "products": 11571,
+        "images": 34412,
+        "share_images_from_gt10": 0.20516099035220273
       },
       "val": {
-        "products": 2607,
-        "images": 6378,
-        "share_images_from_gt10": 0.21072436500470368
+        "products": 1450,
+        "images": 5267,
+        "share_images_from_gt10": 0.34592747294475035
       },
       "test": {
-        "products": 1456,
-        "images": 4718,
-        "share_images_from_gt10": 0.30309453158117844
+        "products": 1449,
+        "images": 3857,
+        "share_images_from_gt10": 0.14596836919885922
       }
     },
     "retrieval": {
       "train": {
-        "products": 10407,
-        "queries_img2img": 6000,
-        "share_in_sibling_cluster": 0.14538291534544057,
-        "r1_ceiling": 0.8938214663207457,
-        "false_negative_pairs_per_batch": 0.2918953724670563,
-        "share_with_false_negative": 0.008007006391686016
+        "products": 11571,
+        "queries_img2img": 6164,
+        "share_in_sibling_cluster": 0.21424250280874602,
+        "r1_ceiling": 0.8327715841327457,
+        "false_negative_pairs_per_batch": 0.5134098919698137,
+        "share_with_false_negative": 0.014423430589723205
       },
       "val": {
-        "products": 2607,
-        "queries_img2img": 1005,
-        "share_in_sibling_cluster": 0.47257383966244726,
-        "r1_ceiling": 0.6118143459915611,
-        "false_negative_pairs_per_batch": 4.6855137343494295,
-        "share_with_false_negative": 0.1106869526371997
+        "products": 1450,
+        "queries_img2img": 806,
+        "share_in_sibling_cluster": 0.1696551724137931,
+        "r1_ceiling": 0.876551724137931,
+        "false_negative_pairs_per_batch": 1.3855472263868065,
+        "share_with_false_negative": 0.0339934481476882
       },
       "test": {
-        "products": 1456,
-        "queries_img2img": 784,
-        "share_in_sibling_cluster": 0.1936813186813187,
-        "r1_ceiling": 0.8434065934065934,
-        "false_negative_pairs_per_batch": 5.888659793814433,
-        "share_with_false_negative": 0.08240311393996612
+        "products": 1449,
+        "queries_img2img": 766,
+        "share_in_sibling_cluster": 0.20841959972394755,
+        "r1_ceiling": 0.8405797101449275,
+        "false_negative_pairs_per_batch": 2.0369925534470332,
+        "share_with_false_negative": 0.0499890945828575
       }
     }
   },
   "flag_counts": {
-    "ten_trung_split_truoc": 49,
+    "ten_trung_split_truoc": 74,
     "san_pham_qua_nho_trong_anh": 19,
     "text_seg_khong_co_tu_ghep": 124,
     "rac_SĐT": 26,
-    "rac_ký_tự_ngoại_ngữ": 29,
     "rac_quảng_cáo/liên_hệ": 6,
+    "rac_ký_tự_ngoại_ngữ": 29,
     "rac_emoji": 5,
     "text_chi_co_ten_va_mau": 3293,
     "category_nghi_sai_theo_ten": 54

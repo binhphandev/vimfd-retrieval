@@ -1,3 +1,15 @@
+"""
+src/models/loss.py — Symmetric InfoNCE loss cho huấn luyện dual-encoder.
+
+Đầu vào: image_embeds, text_embeds [B, EMBED_DIM] đã L2-normalize (đầu ra của ProjectionHead,
+         xem projection.py) và logit_scale (scalar, từ ViMFRModel.forward — xem model.py).
+Đầu ra : loss scalar — trung bình cross-entropy hai chiều image→text và text→image.
+
+Giả định bắt buộc: các cặp cùng vị trí i trong batch là positive (ảnh thứ i khớp text thứ i),
+phần còn lại trong batch được xem là negative. Đây là lý do GroupBatchSampler (dataset.py) cần
+tồn tại: sản phẩm cùng group_id lọt chung batch sẽ bị coi là "negative sai" (xem mục 4.3/5,
+PROJECT_OVERVIEW.md).
+"""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

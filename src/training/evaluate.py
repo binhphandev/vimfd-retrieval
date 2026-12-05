@@ -1,28 +1,35 @@
-# Đánh giá trên EVALUATION_SPLIT (mặc định test), gallery = image index (ảnh đại diện).
-#
-# Hướng đánh giá:
-#   Text → Image : query = text_seg đầy đủ ("full") và 3 biến thể NGẮN của dataset.SHORT_VARIANTS
-#                  (name / head4 / head3_color), giống cách người dùng gõ thật.
-#   Image → Image: query = MỘT ảnh phụ của mỗi sản phẩm (đúng AltImageDataset trong train.py).
-#                  Báo hai bản: tất cả query, và bỏ query có ảnh phụ trùng hệt ảnh đại diện
-#                  (điểm cosine với chính sản phẩm đó >= IDENTICAL_THR) vì các query này quá dễ.
-# Hai kiểu gallery: "full" (toàn bộ index) và "test-only" (chỉ sản phẩm của split đánh giá).
-#
-# Cách tính khớp với validate() trong train.py:
-#   - Mức SẢN PHẨM: hạng của đúng sản phẩm đó; điểm HÒA tính là THUA (ảnh trùng hệt cho cùng điểm).
-#   - Mức NHÓM    : sản phẩm cùng group_id (split.json) đều là đáp án đúng; hạng = hạng của sản phẩm
-#                   cùng nhóm đứng cao nhất. Đây là số nên dùng để báo cáo, vì có sản phẩm trùng ảnh.
-#   - Chỉ số: Recall@1/5/10, MRR@10, NDCG@10 (MRR và NDCG giới hạn trong top-10).
-#   - Khoảng tin cậy 95%: bootstrap theo NHÓM (evaluation_metrics.cluster_bootstrap_mean_ci).
-#
-# Trước khi chạy: build lại index từ ĐÚNG checkpoint (build_index.py). Script so fingerprint
-# checkpoint với index_meta và dừng nếu lệch (dùng --allow-stale để bỏ qua).
-#
-# Chạy từ thư mục gốc dự án (đặt cùng thư mục với evaluation_metrics.py):
-#     python -m <đường.dẫn.module>.evaluate [--checkpoint ...] [--bootstrap 2000]
+"""
+evaluate.py — Đánh giá dual-encoder trên EVALUATION_SPLIT (mặc định test), gallery = image index (ảnh đại diện).
+
+Đầu vào: checkpoint (--checkpoint, mặc định config.CHECKPOINT_BEST), FAISS image index + mapping + meta do
+    build_index.py ghi, data/splits/{split}.jsonl và split.json (group_id).
+Đầu ra: results/metrics.txt (bảng dễ copy sang báo cáo) và results/metrics.json (bản cũ đổi thành .bak).
+
+Hướng đánh giá:
+  Text → Image : query = text_seg đầy đủ ("full") và 3 biến thể NGẮN của dataset.SHORT_VARIANTS
+                 (name / head4 / head3_color), giống cách người dùng gõ thật.
+  Image → Image: query = MỘT ảnh phụ của mỗi sản phẩm (đúng AltImageDataset trong train.py).
+                 Báo hai bản: tất cả query, và bỏ query có ảnh phụ trùng hệt ảnh đại diện
+                 (điểm cosine với chính sản phẩm đó >= IDENTICAL_THR) vì các query này quá dễ.
+Hai kiểu gallery: "full" (toàn bộ index) và "test-only" (chỉ sản phẩm của split đánh giá).
+
+Cách tính khớp với validate() trong train.py:
+  - Mức SẢN PHẨM: hạng của đúng sản phẩm đó; điểm HÒA tính là THUA (ảnh trùng hệt cho cùng điểm).
+  - Mức NHÓM    : sản phẩm cùng group_id (split.json) đều là đáp án đúng; hạng = hạng của sản phẩm
+                  cùng nhóm đứng cao nhất. Đây là số nên dùng để báo cáo, vì có sản phẩm trùng ảnh.
+  - Chỉ số: Recall@1/5/10, MRR@10, NDCG@10 (MRR và NDCG giới hạn trong top-10).
+  - Khoảng tin cậy 95%: bootstrap theo NHÓM (evaluation_metrics.cluster_bootstrap_mean_ci).
+
+Trước khi chạy: build lại index từ ĐÚNG checkpoint (build_index.py). Script so fingerprint
+checkpoint với index_meta và dừng nếu lệch (dùng --allow-stale để bỏ qua).
+
+Chạy từ thư mục gốc dự án (đặt cùng thư mục với evaluation_metrics.py):
+    python -m <đường.dẫn.module>.evaluate [--checkpoint ...] [--bootstrap 2000] [--num-workers 4]
+"""
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -80,7 +87,11 @@ class SafeAltImageDataset(AltImageDataset):
 # ------------------------------------------------------------------
 def load_model(checkpoint_path: Path, device) -> ViMFRModel:
     model = ViMFRModel()
-    ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+    try:
+        ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+    except Exception:   # checkpoint cũ chứa đối tượng ngoài tensor/số: chỉ nạp kiểu cũ với file tin cậy
+        print("⚠ weights_only=True thất bại, nạp lại với weights_only=False (chỉ an toàn với checkpoint tự train).")
+        ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     load_state_dict_compat(model, ckpt[cfg.CKPT_MODEL_KEY])
     model.to(device).eval()
     val_loss = ckpt.get(cfg.CKPT_VAL_LOSS_KEY)
@@ -128,11 +139,41 @@ def group_codes(ids, group_map) -> np.ndarray:
     return np.array([codes.setdefault(group_map.get(p, "pid:" + p), len(codes)) for p in ids], dtype=np.int64)
 
 
+def make_gallery(emb, ids, grp) -> dict:
+    """Gallery + bảng tra id→hàng (tính một lần, dùng cho mọi hướng đánh giá)."""
+    return {"emb": emb, "ids": ids, "grp": grp, "pos": {p: i for i, p in enumerate(ids)}}
+
+
+def default_num_workers() -> int:
+    # Windows dùng spawn (khởi tạo worker chậm, dataset phải pickle được) -> mặc định tắt.
+    return 0 if os.name == "nt" else min(4, os.cpu_count() or 1)
+
+
+@torch.no_grad()
+def encode_texts(ds, tok, model, device, bs, desc):
+    """Mã hóa toàn bộ query text của một ShortQueryDataset/FullTextQueryDataset.
+    Tokenize theo lô, xếp theo độ dài và pad theo câu dài nhất của lô (không pad cứng 256 token cho query ngắn)."""
+    texts = [ds.text(i) for i in range(len(ds))]
+    ids = [str(p.get(cfg.PRODUCT_ID_FIELD, "<missing id>")) for p in ds.data]
+    if not texts:
+        return {"emb": np.zeros((0, cfg.EMBED_DIM), np.float32), "ids": [], "ok": []}
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    chunks = []
+    for s in tqdm(range(0, len(order), bs), desc=desc, leave=False):
+        enc = tok([texts[i] for i in order[s:s + bs]], max_length=cfg.MAX_TEXT_LENGTH,
+                  padding="longest", truncation=True, return_tensors="pt").to(device)
+        chunks.append(model.encode_text(enc["input_ids"], enc["attention_mask"]).float().cpu().numpy())
+    sorted_emb = np.concatenate(chunks).astype(np.float32)
+    emb = np.empty_like(sorted_emb)
+    emb[order] = sorted_emb          # trả về đúng thứ tự query để khớp `ids`
+    return {"emb": emb, "ids": ids, "ok": [1] * len(ids)}
+
+
 @torch.no_grad()
 def encode(loader, encode_fn, keys, device, desc):
     embs, ids, oks = [], [], []
     for batch in tqdm(loader, desc=desc, leave=False):
-        e = encode_fn(*[batch[k].to(device) for k in keys])
+        e = encode_fn(*[batch[k].to(device, non_blocking=True) for k in keys])
         embs.append(e.float().cpu().numpy())
         pids = [str(x) for x in batch["product_id"]]
         ids.extend(pids)
@@ -180,7 +221,7 @@ def summarize(rank_prod, rank_grp, clusters, n_bootstrap, seed):
 
 def evaluate_queries(queries, gallery, *, identical_view, n_bootstrap, seed):
     """Chấm một tập query trên một gallery. identical_view=True thì thêm bản bỏ query trùng hệt ảnh đại diện."""
-    pos = {p: i for i, p in enumerate(gallery["ids"])}
+    pos = gallery["pos"]
     keep, tgt = [], []
     n_unreadable = n_missing = 0
     for j, pid in enumerate(queries["ids"]):
@@ -246,9 +287,12 @@ def main():
     ap.add_argument("--bootstrap", type=int, default=2000, help="số lần bootstrap theo nhóm cho CI95; 0 = tắt")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out-dir", default=str(ROOT / "results"))
+    ap.add_argument("--num-workers", type=int, default=default_num_workers(),
+                    help="số worker giải mã ảnh phụ cho Image→Image (mặc định %(default)s; 0 = tiến trình chính)")
     ap.add_argument("--allow-stale", action="store_true", help="bỏ qua kiểm tra fingerprint index (không khuyên dùng)")
     args = ap.parse_args()
 
+    t_start = time.perf_counter()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
     ckpt_path = Path(args.checkpoint)
@@ -263,11 +307,11 @@ def main():
 
     group_map = load_group_map(split_dir)
     grp = group_codes(gal_ids, group_map)
-    full = {"emb": gal_emb, "ids": gal_ids, "grp": grp}
+    full = make_gallery(gal_emb, gal_ids, grp)
 
     eval_ids = {str(p[cfg.PRODUCT_ID_FIELD]) for p in load_jsonl(split_path)}
     rows = np.array([i for i, p in enumerate(gal_ids) if p in eval_ids], dtype=np.int64)
-    test_only = {"emb": gal_emb[rows], "ids": [gal_ids[i] for i in rows], "grp": grp[rows]}
+    test_only = make_gallery(gal_emb[rows], [gal_ids[i] for i in rows], grp[rows])
     galleries = {"full": full, "test-only": test_only}
     print(f"Gallery full={len(gal_ids)} | test-only={len(rows)}/{len(eval_ids)} sản phẩm của split | "
           f"{len(set(grp.tolist()))} nhóm")
@@ -280,15 +324,15 @@ def main():
     for v in SHORT_VARIANTS:
         text_sets[v] = ShortQueryDataset(split, tok, v, split_dir=split_dir)
     for name, ds in text_sets.items():
-        q = encode(DataLoader(ds, batch_size=bs, shuffle=False, num_workers=0),
-                   model.encode_text, ["input_ids", "attention_mask"], device, f"T→I [{name}]")
+        q = encode_texts(ds, tok, model, device, bs, f"T→I [{name}]")
         directions.append((f"Text[{name}] → Image", q, False))
 
     alt_ds = SafeAltImageDataset(split_path)
     print(f"I→I: {len(alt_ds)} sản phẩm có ảnh phụ (mỗi sản phẩm một ảnh phụ)")
     if len(alt_ds):
-        q = encode(DataLoader(alt_ds, batch_size=bs, shuffle=False, num_workers=0),
-                   model.encode_image, ["image"], device, "I→I")
+        loader = DataLoader(alt_ds, batch_size=bs, shuffle=False, num_workers=args.num_workers,
+                            pin_memory=device.type == "cuda")
+        q = encode(loader, model.encode_image, ["image"], device, "I→I")
         directions.append(("Image → Image", q, True))
     else:
         print("⚠ Không có ảnh phụ nào: bỏ qua Image → Image.")
@@ -323,7 +367,8 @@ def main():
         if p.exists():
             p.replace(p.with_name(name + ".bak"))
         p.write_text(content, encoding="utf-8")
-    print(f"\nĐã lưu: {out / 'metrics.txt'} và {out / 'metrics.json'} (bản cũ, nếu có, đổi tên thành .bak)")
+    print(f"\nĐã lưu: {out / 'metrics.txt'} và {out / 'metrics.json'} (bản cũ, nếu có, đổi tên thành .bak)"
+          f" | tổng thời gian {(time.perf_counter() - t_start) / 60:.1f} phút")
     print("Lưu ý: không so trực tiếp với evaluate.py cũ — cách tính hòa điểm, bộ query và gallery đã đổi.")
 
 
