@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ao-phong-ba-lo",
+    "name": "Áo phông & Áo ba lỗ",
+    "url": "https://www.lazada.vn/shop-t-shirts-&-tanks/"
+  },
+  {
+    "id": "ao-so-mi",
+    "name": "Áo sơ mi",
+    "url": "https://www.lazada.vn/shop-mens-shirts/"
+  },
+  {
+    "id": "ao-polo",
+    "name": "Áo polo",
+    "url": "https://www.lazada.vn/ao-thun-polo-shirts-thoi-trang-nam/"
+  },
+  {
+    "id": "ao-khoac-nhe",
+    "name": "Áo khoác nhẹ",
+    "url": "https://www.lazada.vn/ao-gio-co-mu-nam/"
+  },
+  {
+    "id": "ao-khoac-bomber",
+    "name": "Áo khoác bomber",
+    "url": "https://www.lazada.vn/ao-khoac-bomber-nam/"
+  },
+  {
+    "id": "hoodie-sweatshirt",
+    "name": "Áo hoodie & Sweatshirt",
+    "url": "https://www.lazada.vn/ao-hoodie-cua-nam/"
+  },
+  {
+    "id": "quan-jeans",
+    "name": "Quần jeans",
+    "url": "https://www.lazada.vn/shop-men-jeans/"
+  },
+  {
+    "id": "quan-ngan",
+    "name": "Quần shorts",
+    "url": "https://www.lazada.vn/shop-mens-short/"
+  },
+  {
+    "id": "quan",
+    "name": "Quần dài",
+    "url": "https://www.lazada.vn/shop-mens-pants/"
+  },
+  {
+    "id": "giay-sneaker",
+    "name": "Giày sneaker",
+    "url": "https://www.lazada.vn/giay-sneaker-nam/"
+  },
+  {
+    "id": "giay-chay-bo",
+    "name": "Giày chạy bộ",
+    "url": "https://www.lazada.vn/giay-chay-bo-cho-nam/"
+  },
+  {
+    "id": "dep-xo-ngon",
+    "name": "Dép xỏ ngón",
+    "url": "https://www.lazada.vn/shop-mens-slides-&-flip-flops/"
+  },
+  {
+    "id": "giay-cong-so",
+    "name": "Giày công sở",
+    "url": "https://www.lazada.vn/giay-cong-so-nam-thoi-trang/"
+  },
+  {
+    "id": "ba-lo",
+    "name": "Ba lô nam",
+    "url": "https://www.lazada.vn/ba-lo-nam/"
+  },
+  {
+    "id": "tui-deo-cheo",
+    "name": "Túi đeo chéo & đeo vai",
+    "url": "https://www.lazada.vn/shop-men-crossbody-&-shoulder-bags/"
+  },
+  {
+    "id": "vi-nam",
+    "name": "Ví nam",
+    "url": "https://www.lazada.vn/vi-nam/"
+  },
+  {
+    "id": "that-lung",
+    "name": "Thắt lưng",
+    "url": "https://www.lazada.vn/that-lung-nu/"
+  },
+  {
+    "id": "mat-kinh",
+    "name": "Mắt kính",
+    "url": "https://www.lazada.vn/mat-kinh/"
+  }
+]

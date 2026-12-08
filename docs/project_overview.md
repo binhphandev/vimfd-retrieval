@@ -79,13 +79,15 @@ Truy vấn ảnh ─ to_square ─ transform ─ CLIP Vision ─ projection ─�
 **Thứ tự xử lý của `search`:**
 1. Chính sách màu: nếu truy vấn có màu không trùng màu nào đang lọc thì xóa từ màu đó trước khi mã hóa (`query_colors`, `dropped`). Nếu xóa xong truy vấn rỗng thì giữ nguyên.
 2. Tách từ một lần (`qseg`), dùng cho cả hai giai đoạn. Truy vấn được pad đến `MAX_TEXT_LENGTH`, chạy fp32.
-3. Điểm: nhân ma trận numpy trên toàn gallery (**không gọi `faiss.search`**). Chữ và ảnh cùng có: `(1-w)·z(T→I) + w·z(I→I)`; một loại: cosine thô. Không có cả hai: chế độ duyệt, thứ tự là hoán vị cố định (seed 0).
+3. Điểm: truy vấn được tìm bằng FAISS `IndexFlatIP.search` trên toàn gallery. Chữ và ảnh cùng có: `(1-w)·z(T→I) + w·z(I→I)`; một loại: cosine thô. Không có cả hai: chế độ duyệt, thứ tự là hoán vị cố định (seed 0).
 4. Lọc giá (khi có bộ lọc giá, sản phẩm giá 0 bị loại) rồi xếp hạng.
 5. `facets` đếm màu trên `CANDIDATES = 200` ứng viên đầu, **trước** khi lọc màu.
 6. Lọc màu (nhiều màu là phép OR) áp trên **toàn bộ danh sách đã xếp hạng**, sau đó mới cắt 200. Vì vậy số kết quả khi chọn một màu có thể lớn hơn số ở facet.
 7. Rerank (nếu đủ điều kiện), sắp xếp giá, phân trang. `total` tối đa 200; chế độ duyệt không giới hạn.
 
-**Giai đoạn 2 (ViMFR).** Bật khi `CE_ENABLED = True`; thiếu thư mục cross-encoder thì dừng. `CE_ENABLED = False` chạy một giai đoạn và cảnh báo. `CE_CHECKPOINT_DIR` tương đối được tính từ gốc dự án. Chỉ rerank khi truy vấn **thuần chữ**, `sort = rel`, `rerank = true`. Chấm `CE_TOP_K = 50` ứng viên đầu sau khi lọc giá và màu; hòa điểm giữ thứ tự dual-encoder; hạng 51 đến 200 giữ nguyên. Trường `score` vẫn là điểm giai đoạn 1, điểm giai đoạn 2 ở `score_ce`. Bộ nhớ đệm theo (`qseg`, 50 sản phẩm đầu), `CE_CACHE_SIZE = 64`.
+**Giai đoạn 2 (ViMFR).** Bật khi `CE_ENABLED = True`; thiếu thư mục cross-encoder thì dừng. `CE_ENABLED = False` chạy một giai đoạn và cảnh báo. `CE_CHECKPOINT_DIR` tương đối được tính từ gốc dự án. Chỉ rerank khi truy vấn **thuần chữ**, `sort = rel`, `rerank = true`. Mặc định chấm `CE_TOP_K = 50` ứng viên đầu sau khi lọc giá và màu; có thể ghi đè bằng biến môi trường `CE_TOP_K` trước khi khởi động API. Hòa điểm giữ thứ tự dual-encoder; hạng K+1 đến 200 giữ nguyên. Trường `score` vẫn là điểm giai đoạn 1, điểm giai đoạn 2 ở `score_ce`. Bộ nhớ đệm theo (`qseg`, K sản phẩm đầu), `CE_CACHE_SIZE = 64`.
+
+Đo chất lượng và độ trễ theo đúng `SearchEngine` với các K=10/20/30/50: `python -m data.annotation.benchmark_runs.run_serving_k_sweep`. Script dùng gallery Test khớp với qrels, xuất summary và từng query vào `results/`; `judged@10` cho biết độ phủ nhãn. Thời gian là của engine, không gồm HTTP/network, và không thay thế đo tải trên gallery production. Có thể chạy nhanh một smoke test bằng `--limit 10 --warmup 2`; hãy dùng cùng môi trường Python/CUDA dự định chạy API.
 
 **Hàm khác.**
 - Màu sản phẩm = màu từ trường `colors` ∪ màu trong tên (không dùng mô tả). Brand lấy từ `BRAND_FIELD` (mặc định `shop`).
@@ -144,7 +146,7 @@ HTML, CSS và JS thuần (ES module), không cần bước build. Giao diện ti
 | `data/data_validation.py` | Kiểm định 7 nhóm (hợp đồng dữ liệu 11 mục, split 13, ảnh 21, rò rỉ theo ảnh 7, text 45, nhãn và cặp 7, retrieval 5; tổng 109). Tùy chọn: `--splits-dir`, `--manifest`, `--image-root` (mặc định `data/processed`), `--out-dir` (mặc định `data/validation`), `--image-size`, `--max-text-length`, `--tokenizer`, `--no-tokenizer`, `--near-hamming` (mặc định 4), `--batch-size` (mặc định 64), `--skip-images`, `--max-images N`, `--workers` (mặc định 8); thoát mã 1 nếu có FAIL | 4.3 |
 | `data/dataset.py` | `ViMFDDataset`, `ShortQueryDataset`, `GroupBatchSampler`, `build_dataloaders`; text ngắn (`split_name_color`, `make_short_text`, `SHORT_VARIANTS`); `get_image_transform`, `load_jsonl`; smoke test `python data/dataset.py` | 4.2 |
 | `data/splits/`, `data/processed/`, `data/validation/` | `train/val/test.jsonl`; `split.json` (14.470 mục `{split, group_id}`, 9.282 nhóm, không nhóm nào nằm ở hai split); `*_clean.jsonl` và ảnh; `validation_report.json` (109 mục: 107 PASS, 2 WARN; khóa `checks`, `details`, `flag_counts`); `validation_flags.csv` (3.630 dòng cờ, chín loại: 3.293 `text_chi_co_ten_va_mau`, 124 `text_seg_khong_co_tu_ghep`, 74 `ten_trung_split_truoc`, 54 `category_nghi_sai_theo_ten`, 29 `rac_ký_tự_ngoại_ngữ`, 26 `rac_SĐT`, 19 `san_pham_qua_nho_trong_anh`, 6 `rac_quảng_cáo/liên_hệ`, 5 `rac_emoji`) | 4 |
-| `common.py`, `process_*.py`, `build_splits.py` | Làm sạch và chia split; ở repo khác, mô tả trong `Báo_cáo_xử_lý_dữ_liệu_ViMFD.md` (chú ý `--root` khi chạy lại `process_local.py` để tránh lặp tiền tố đường dẫn ảnh) | 4 |
+| `data/pipeline/crawl/`, `data/pipeline/processing/`, `data/data_validation.py` | Thu thập dữ liệu, chuẩn hóa theo nguồn, chia split và kiểm định | 4.2 |
 | `src/models/` | `encoders.py`, `projection.py`, `model.py` (`ViMFRModel`, `load_state_dict_compat`), `loss.py`, `cross_encoder.py` (`CrossEncoder`, `load_cross_encoder`) | 5, 9.5 |
 | `src/training/train.py` | Train và validate (cờ ở 6.1); ghi `loss_log.csv` (24 cột) và `run_meta.json`; cung cấp `AltImageDataset`, `load_group_map`, `apply_freeze_config` | 6, 9.12 |
 | `src/training/evaluate.py`, `evaluation_metrics.py` | Đánh giá dual-encoder trên test, bootstrap theo nhóm (cờ ở 8.1). `evaluation_metrics.py` chỉ phục vụ `evaluate.py`; V11 và `evaluation/tables/` tự cài bootstrap và NDCG | 8 |
@@ -273,7 +275,31 @@ Tiki không có `phụ kiện`. Split chia theo nhóm bằng union-find trên `t
 
 Lệch tỉ lệ lớn nhất so với 80/10/10 là 0,03 điểm %, lệch theo ô lớn nhất 0,2 điểm; mọi ô có ≥ 70 sản phẩm ở val và test (ví dụ local-phụ kiện 553/70/70; tiki-quần 672/85/84). Test gồm 391 local (27,0%), 274 tiki, 784 lazada; val 391 / 275 / 784. Mỗi record có các trường `id`, `name`, `url`, `source`, `shop`, `category`, `type`, `colors`, `sizes`, `price` (dict `current`, `original`, `currency`), `description`, `images` (mỗi ảnh có `url`, `position`, `alt`, `local_path`, `phash`), `text`, `text_seg`, `text_group`, `crawl_date`; không có trường chất liệu. Mô hình dùng `text_seg`. `split.json` có 7.384 nhóm ở train; tổng 9.282 nhóm khớp log huấn luyện (6.3).
 
-### 4.2 Tiền xử lý theo mã nguồn
+### 4.2 Thu thập, chia tập và tiền xử lý
+
+#### Thu thập và chuẩn bị dữ liệu
+
+Mã nguồn pipeline được lưu trong repository, nhưng dữ liệu sản phẩm và ảnh thu thập không được phân phối kèm. Người chạy cần tự chuẩn bị dữ liệu đầu vào và tuân thủ điều khoản của từng nguồn.
+
+| Nguồn/bước | Script chính | Mục đích |
+|---|---|---|
+| Tiki | `data/pipeline/crawl/tiki_crawl.py`, `data/pipeline/crawl/tiki_download_images.py` | Thu thập thông tin sản phẩm và tải ảnh |
+| Lazada | `data/pipeline/crawl/lazada_listing_crawler.py`, `data/pipeline/crawl/lazada_pdp_crawler.py`, `data/pipeline/crawl/lazada_download_images.py` | Thu thập danh sách, thông tin chi tiết và ảnh sản phẩm |
+| Thương hiệu nội địa | `data/pipeline/crawl/local_brand_crawl.py` | Thu thập dữ liệu từ các thương hiệu được cấu hình |
+| Chuẩn hóa | `data/pipeline/processing/common.py`, `process_tiki.py`, `process_lazada.py`, `process_local.py` | Làm sạch dữ liệu theo nguồn, chuẩn hóa văn bản và ảnh |
+| Chia tập | `data/pipeline/processing/build_splits.py` | Tạo các tập train/validation/test |
+| Kiểm định | `data/data_validation.py` | Kiểm tra cấu trúc, ảnh, văn bản và nguy cơ rò rỉ giữa các tập |
+
+Quy trình tổng quát:
+
+1. Crawl dữ liệu sản phẩm và tải ảnh vào `data/raw/`.
+2. Chạy script xử lý tương ứng với từng nguồn; dữ liệu đã chuẩn hóa được ghi vào `data/processed/`.
+3. Chạy `data/pipeline/processing/build_splits.py` để tạo các tập trong `data/splits/`.
+4. Chạy `data/data_validation.py` để kiểm định các tập.
+
+Mặc định, bước chia tập dùng tỷ lệ train/validation/test là 80/10/10 và seed 42. Các sản phẩm liên quan được gom nhóm trước khi chia nhằm hạn chế sản phẩm trùng hoặc gần trùng xuất hiện ở nhiều tập.
+
+#### Tiền xử lý theo mã nguồn
 
 - **Ảnh.** Ảnh gallery đã được xuất thành ảnh vuông 224×224 RGB đệm nền trắng; kiểm định xác nhận cả 43.536 ảnh có file, đọc được, đúng 224×224, RGB, đuôi khớp định dạng. `dataset.py` chỉ resize (BICUBIC) + center-crop 224, chuẩn hóa bằng `IMAGE_MEAN`/`IMAGE_STD` của CLIP trong `config.py`. Val/test không augment; train thêm lật ngang và `ColorJitter` 0,1.
 - **Ảnh đại diện.** Mỗi sản phẩm dùng đúng một ảnh ở mọi split: chọn theo quy tắc ở `catalog.py` (2.1); `train.py` và index dùng cùng quy tắc. Trong dữ liệu hiện tại không ảnh nào có `is_featured` (0/5.267 ảnh val, 0/3.857 ảnh test; train chưa đếm), nên ảnh đại diện là ảnh `position` nhỏ nhất. `local_path` luôn bắt đầu bằng `images/` (`dataset.py` bỏ tiền tố này rồi nối `IMAGE_DIR`), đuôi `.jpg` hoặc `.png`. Do train chỉ lấy ảnh đại diện nên hiện tượng ảnh tập trung ở sản phẩm nhiều ảnh (4.3) chỉ ảnh hưởng truy vấn ảnh phụ lúc đánh giá.

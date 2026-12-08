@@ -127,10 +127,10 @@ PRODUCT_META_FIELDS = ["id", "name", "price", "images"]
 
 CE_ENABLED = True                                  # False = chỉ dual-encoder (engine ghi cảnh báo khi khởi động)
 CE_CHECKPOINT_DIR = "checkpoints/cross_encoder_best"   # thư mục V6: model.safetensors, tokenizer, linear_head.pt
-CE_TOP_K = 50          # K1: V5 huấn luyện trên top-50 của dual-encoder, V8 đánh giá với top-50.
-                       # Cũng là số cặp cross-encoder chấm mỗi truy vấn thuần chữ: CPU ~21 giây (K1=50, Bảng 4.14),
-                       # nên API cần GPU để đạt < 2 giây/truy vấn.
+CE_TOP_K = int(os.environ.get("CE_TOP_K", "50"))
+if CE_TOP_K < 1:
+    raise ValueError("CE_TOP_K must be at least 1")
 CE_CACHE_SIZE = 64     # số truy vấn giữ điểm cross-encoder trong bộ nhớ (đổi trang không phải chấm lại); 0 = tắt
 CE_MAX_LENGTH = 256    # = MAX_LEN lúc huấn luyện V6 và lúc chạy V8
-CE_BATCH_SIZE = 50     # = CE_TOP_K: một lô, như V8. Giảm xuống (25, 10) nếu thiếu VRAM
+CE_BATCH_SIZE = 50     # số cặp mỗi lô; độc lập với CE_TOP_K, giảm xuống (25, 10) nếu thiếu VRAM
 CE_FP16 = True         # chỉ có tác dụng trên GPU (V8 chạy FP16 trên T4)
