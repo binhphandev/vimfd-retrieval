@@ -270,7 +270,7 @@ def build_and_save_index(
     mapping_path: Path,
 ) -> None:
     """Build IndexFlatIP (vector L2-norm → cosine) và lưu kèm mapping {"0": "id", ...}.
-    engine.py dùng index.reconstruct_n nên bắt buộc là IndexFlat*."""
+    engine.py dùng IndexFlatIP.search nên index bắt buộc là IndexFlat*."""
     n, dim = embeddings.shape
     assert dim == EMBED_DIM, f"Embedding dim {dim} != EMBED_DIM {EMBED_DIM}"
     assert n == len(product_ids), f"{n} vector nhưng {len(product_ids)} id"

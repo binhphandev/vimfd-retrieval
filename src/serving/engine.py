@@ -17,7 +17,7 @@ Chỉ có một loại truy vấn thì score = cosine thô (xếp hạng y hệt
 Giai đoạn 2 (ViMFR, CE_ENABLED=True): sau khi lọc giá/màu, cross-encoder (reranker.py) chấm lại CE_TOP_K
 ứng viên đầu; hạng còn lại (tới CANDIDATES) giữ thứ tự dual-encoder. Chỉ áp dụng cho truy vấn THUẦN CHỮ,
 sort="rel", rerank=True (cross-encoder chỉ đọc văn bản). Điểm được nhớ đệm theo (truy vấn tách từ, K1 sản phẩm đầu).
-Tìm kiếm là nhân ma trận numpy trên embedding nạp từ index (reconstruct_n), không gọi faiss.search.
+Tìm kiếm dùng FAISS `IndexFlatIP.search` trên embedding ảnh hiện hành; kết quả được ánh xạ về thứ tự catalog.
 
 Vào : config.py, checkpoint dual-encoder, product_image.index + mapping + .meta.json, SPLIT_DIR/*.jsonl,
       checkpoints/cross_encoder_best/ (nếu CE_ENABLED).
@@ -95,12 +95,12 @@ def _price(p: dict) -> float:
         return 0.0
 
 
-def _load_index(index_file, mapping_file) -> tuple[np.ndarray, list[str]]:
+def _load_index(index_file, mapping_file) -> tuple[faiss.Index, np.ndarray, list[str]]:
     index = faiss.read_index(str(index_file))
     emb = index.reconstruct_n(0, index.ntotal).astype(np.float32)  # chỉ dùng được với IndexFlat*
     with open(mapping_file, encoding="utf-8") as f:
         mapping = json.load(f)
-    return emb, [str(mapping[str(i)]) for i in range(index.ntotal)]
+    return index, emb, [str(mapping[str(i)]) for i in range(index.ntotal)]
 
 
 class SearchEngine:
@@ -119,7 +119,10 @@ class SearchEngine:
         preprocess_query("áo sơ mi")  # nạp sẵn VnCoreNLP (JVM) lúc khởi động
 
         # --- index ảnh ---
-        emb, ids = _load_index(cfg.FAISS_IMAGE_INDEX_FILE, cfg.FAISS_IMAGE_MAPPING_FILE)
+        _stored_index, emb, ids = _load_index(
+            cfg.FAISS_IMAGE_INDEX_FILE,
+            cfg.FAISS_IMAGE_MAPPING_FILE,
+        )
         self.meta = self._check_checkpoint(allow_stale)
 
         # --- dữ liệu hiện tại (SPLIT_DIR) ---
@@ -136,6 +139,8 @@ class SearchEngine:
         self.pids = [ids[r] for r in rows]
         self.pos = {p: n for n, p in enumerate(self.pids)}
         self.items = [catalog[p] for p in self.pids]
+        self.faiss_index = faiss.IndexFlatIP(self.emb.shape[1])
+        self.faiss_index.add(np.ascontiguousarray(self.emb, dtype=np.float32))
         not_indexed = len(catalog) - len(self.pids)
         if not_indexed:
             log.warning(f"{not_indexed} sản phẩm không có trong image index (thiếu ảnh) nên không tìm được")
@@ -220,7 +225,7 @@ class SearchEngine:
     @torch.inference_mode()
     def _enc_text(self, qseg: str) -> np.ndarray:
         """qseg = truy vấn ĐÃ qua preprocess_query (tách từ một lần ở search(), dùng cho cả hai giai đoạn)."""
-        enc = self.tok(qseg, max_length=cfg.MAX_TEXT_LENGTH, padding="max_length",
+        enc = self.tok(qseg, max_length=cfg.MAX_TEXT_LENGTH, padding=True,
                        truncation=True, return_tensors="pt")
         e = self.model.encode_text(enc["input_ids"].to(self.dev), enc["attention_mask"].to(self.dev))
         return e[0].float().cpu().numpy()
@@ -274,6 +279,18 @@ class SearchEngine:
             m &= self.price <= price_max
         return m
 
+    def _faiss_scores(self, query_embedding: np.ndarray) -> np.ndarray:
+        """Dùng FAISS cho cosine search và ánh xạ điểm về đúng thứ tự gallery."""
+        if len(self.pids) == 0:
+            return np.empty(0, dtype=np.float32)
+        query = np.ascontiguousarray(query_embedding.reshape(1, -1), dtype=np.float32)
+        norm = np.linalg.norm(query, axis=1, keepdims=True)
+        query = query / np.clip(norm, 1e-9, None)
+        scores, indices = self.faiss_index.search(query, len(self.pids))
+        result = np.full(len(self.pids), -np.inf, dtype=np.float32)
+        result[indices[0]] = scores[0]
+        return result
+
     @staticmethod
     def _color_policy(q: str, colors: list[str]) -> tuple[str, list[str], list[str]]:
         """Bộ lọc màu người dùng chọn THẮNG màu trong mô tả: nếu query có màu nhưng không trùng màu đang lọc
@@ -294,8 +311,8 @@ class SearchEngine:
         q0 = text.strip() if text else ""
         q, query_colors, dropped = self._color_policy(q0, colors)
         qseg = preprocess_query(q) if q else ""   # tách từ MỘT lần, dùng cho cả dual-encoder và cross-encoder
-        st = self.emb @ self._enc_text(qseg) if q else None                     # T -> I
-        si = self.emb @ self._enc_image(image) if image is not None else None   # I -> I
+        st = self._faiss_scores(self._enc_text(qseg)) if q else None            # T -> I
+        si = self._faiss_scores(self._enc_image(image)) if image is not None else None  # I -> I
         # Không có chữ lẫn ảnh = chế độ duyệt: trả toàn bộ sản phẩm (không xếp hạng, không giới hạn 200)
         browse = st is None and si is None
         if browse:
@@ -383,7 +400,10 @@ class SearchEngine:
         n = self.pos.get(pid)
         if n is None:
             return None
-        s = self.emb @ self.emb[n]
+        query = np.ascontiguousarray(self.emb[n:n + 1], dtype=np.float32)
+        scores, indices = self.faiss_index.search(query, len(self.pids))
+        s = np.full(len(self.pids), -np.inf, dtype=np.float32)
+        s[indices[0]] = scores[0]
         s[n] = -np.inf  # bỏ chính nó
         # ~16-20% sản phẩm có ảnh trùng hệt sản phẩm khác (kiểm định dữ liệu): gợi ý bản sao ảnh không có ích,
         # nên bỏ các sản phẩm có cosine >= ngưỡng trùng hệt (cùng IDENTICAL_THR với evaluate.py).
