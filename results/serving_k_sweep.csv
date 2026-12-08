@@ -1,0 +1,5 @@
+﻿device,gallery,K1,NDCG@10,Recall@10,MRR@10,judged@10,latency_median_ms,latency_P95_ms,n_queries,n_queries_total,n_reranked
+cuda:NVIDIA GeForce MX550,test,10,0.4224,0.2875,0.7261,0.9990,1180.8,1412.4,200,200,200
+cuda:NVIDIA GeForce MX550,test,20,0.4405,0.2674,0.7455,0.8205,2136.6,3248.6,200,200,200
+cuda:NVIDIA GeForce MX550,test,30,0.4967,0.2987,0.7850,0.8295,3279.9,6276.2,200,200,200
+cuda:NVIDIA GeForce MX550,test,50,0.5144,0.3087,0.7726,0.9980,7314.9,8077.1,200,200,200
